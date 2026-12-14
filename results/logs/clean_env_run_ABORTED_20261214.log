@@ -1,0 +1,572 @@
+=== audit ===
+C_A      2012 data       ok=True C2012_A.zip
+C_A      2012 dictionary ok=True C2012_A_Dict.zip
+C_A      2013 data       ok=True C2013_A.zip
+C_A      2013 dictionary ok=True C2013_A_Dict.zip
+C_A      2014 data       ok=True C2014_A.zip
+C_A      2014 dictionary ok=True C2014_A_Dict.zip
+C_A      2015 data       ok=True C2015_A.zip
+C_A      2015 dictionary ok=True C2015_A_Dict.zip
+C_A      2016 data       ok=True C2016_A.zip
+C_A      2016 dictionary ok=True C2016_A_Dict.zip
+C_A      2017 data       ok=True C2017_A.zip
+C_A      2017 dictionary ok=True C2017_A_Dict.zip
+C_A      2018 data       ok=True C2018_A.zip
+C_A      2018 dictionary ok=True C2018_A_Dict.zip
+C_A      2019 data       ok=True C2019_A.zip
+C_A      2019 dictionary ok=True C2019_A_Dict.zip
+C_A      2020 data       ok=True C2020_A.zip
+C_A      2020 dictionary ok=True C2020_A_Dict.zip
+C_A      2021 data       ok=True C2021_A.zip
+C_A      2021 dictionary ok=True C2021_A_Dict.zip
+C_A      2022 data       ok=True C2022_A.zip
+C_A      2022 dictionary ok=True C2022_A_Dict.zip
+C_A      2023 data       ok=True C2023_A.zip
+C_A      2023 dictionary ok=True C2023_A_Dict.zip
+C_A      2024 data       ok=True C2024_A.zip
+C_A      2024 dictionary ok=True C2024_A_Dict.zip
+C_A      2025 data       ok=True C2025_A.zip
+C_A      2025 dictionary ok=True C2025_A_Dict.zip
+DRVEF12  2021 data       ok=True DRVEF122021.zip
+DRVEF12  2021 dictionary ok=True DRVEF122021_Dict.zip
+DRVEF12  2022 data       ok=True DRVEF122022.zip
+DRVEF12  2022 dictionary ok=True DRVEF122022_Dict.zip
+DRVEF12  2023 data       ok=True DRVEF122023.zip
+DRVEF12  2023 dictionary ok=True DRVEF122023_Dict.zip
+DRVEF12  2024 data       ok=True DRVEF122024.zip
+DRVEF12  2024 dictionary ok=True DRVEF122024_Dict.zip
+DRVEF12  2025 data       ok=True DRVEF122025.zip
+DRVEF12  2025 dictionary ok=True DRVEF122025_Dict.zip
+EF_A     2012 data       ok=True EF2012A.zip
+EF_A     2012 dictionary ok=True EF2012A_Dict.zip
+EF_A     2013 data       ok=True EF2013A.zip
+EF_A     2013 dictionary ok=True EF2013A_Dict.zip
+EF_A     2014 data       ok=True EF2014A.zip
+EF_A     2014 dictionary ok=True EF2014A_Dict.zip
+EF_A     2015 data       ok=True EF2015A.zip
+EF_A     2015 dictionary ok=True EF2015A_Dict.zip
+EF_A     2016 data       ok=True EF2016A.zip
+EF_A     2016 dictionary ok=True EF2016A_Dict.zip
+EF_A     2017 data       ok=True EF2017A.zip
+EF_A     2017 dictionary ok=True EF2017A_Dict.zip
+EF_A     2018 data       ok=True EF2018A.zip
+EF_A     2018 dictionary ok=True EF2018A_Dict.zip
+EF_A     2019 data       ok=True EF2019A.zip
+EF_A     2019 dictionary ok=True EF2019A_Dict.zip
+EF_A     2020 data       ok=True EF2020A.zip
+EF_A     2020 dictionary ok=True EF2020A_Dict.zip
+EF_A     2021 data       ok=True EF2021A.zip
+EF_A     2021 dictionary ok=True EF2021A_Dict.zip
+EF_A     2022 data       ok=True EF2022A.zip
+EF_A     2022 dictionary ok=True EF2022A_Dict.zip
+EF_A     2023 data       ok=True EF2023A.zip
+EF_A     2023 dictionary ok=True EF2023A_Dict.zip
+EF_A     2024 data       ok=True EF2024A.zip
+EF_A     2024 dictionary ok=True EF2024A_Dict.zip
+EFFY     2012 data       ok=True EFFY2012.zip
+EFFY     2012 dictionary ok=True EFFY2012_Dict.zip
+EFFY     2013 data       ok=True EFFY2013.zip
+EFFY     2013 dictionary ok=True EFFY2013_Dict.zip
+EFFY     2014 data       ok=True EFFY2014.zip
+EFFY     2014 dictionary ok=True EFFY2014_Dict.zip
+EFFY     2015 data       ok=True EFFY2015.zip
+EFFY     2015 dictionary ok=True EFFY2015_Dict.zip
+EFFY     2016 data       ok=True EFFY2016.zip
+EFFY     2016 dictionary ok=True EFFY2016_Dict.zip
+EFFY     2017 data       ok=True EFFY2017.zip
+EFFY     2017 dictionary ok=True EFFY2017_Dict.zip
+EFFY     2018 data       ok=True EFFY2018.zip
+EFFY     2018 dictionary ok=True EFFY2018_Dict.zip
+EFFY     2019 data       ok=True EFFY2019.zip
+EFFY     2019 dictionary ok=True EFFY2019_Dict.zip
+EFFY     2020 data       ok=True EFFY2020.zip
+EFFY     2020 dictionary ok=True EFFY2020_Dict.zip
+EFFY     2021 data       ok=True EFFY2021.zip
+EFFY     2021 dictionary ok=True EFFY2021_Dict.zip
+EFFY     2022 data       ok=True EFFY2022.zip
+EFFY     2022 dictionary ok=True EFFY2022_Dict.zip
+EFFY     2023 data       ok=True EFFY2023.zip
+EFFY     2023 dictionary ok=True EFFY2023_Dict.zip
+EFFY     2024 data       ok=True EFFY2024.zip
+EFFY     2024 dictionary ok=True EFFY2024_Dict.zip
+EFFY     2025 data       ok=True EFFY2025.zip
+EFFY     2025 data       ok=False EFFY2025.zip
+EFFY     2025 dictionary ok=True EFFY2025_Dict.zip
+F2       2012 data       ok=True F1112_F2.zip
+F2       2012 dictionary ok=True F1112_F2_Dict.zip
+F2       2013 data       ok=True F1213_F2.zip
+F2       2013 dictionary ok=True F1213_F2_Dict.zip
+F2       2014 data       ok=True F1314_F2.zip
+F2       2014 dictionary ok=True F1314_F2_Dict.zip
+F2       2015 data       ok=True F1415_F2.zip
+F2       2015 dictionary ok=True F1415_F2_Dict.zip
+F2       2016 data       ok=True F1516_F2.zip
+F2       2016 dictionary ok=True F1516_F2_Dict.zip
+F2       2017 data       ok=True F1617_F2.zip
+F2       2017 dictionary ok=True F1617_F2_Dict.zip
+F2       2018 data       ok=True F1718_F2.zip
+F2       2018 dictionary ok=True F1718_F2_Dict.zip
+F2       2019 data       ok=True F1819_F2.zip
+F2       2019 dictionary ok=True F1819_F2_Dict.zip
+F2       2020 data       ok=True F1920_F2.zip
+F2       2020 dictionary ok=True F1920_F2_Dict.zip
+F2       2021 data       ok=True F2021_F2.zip
+F2       2021 dictionary ok=True F2021_F2_Dict.zip
+F2       2022 data       ok=True F2122_F2.zip
+F2       2022 dictionary ok=True F2122_F2_Dict.zip
+F2       2023 data       ok=True F2223_F2.zip
+F2       2023 dictionary ok=True F2223_F2_Dict.zip
+F2       2024 data       ok=True F2324_F2.zip
+F2       2024 dictionary ok=True F2324_F2_Dict.zip
+FLAGS    2012 data       ok=True FLAGS2012.zip
+FLAGS    2012 dictionary ok=True FLAGS2012_Dict.zip
+FLAGS    2013 data       ok=True FLAGS2013.zip
+FLAGS    2013 dictionary ok=True FLAGS2013_Dict.zip
+FLAGS    2014 data       ok=True FLAGS2014.zip
+FLAGS    2014 dictionary ok=True FLAGS2014_Dict.zip
+FLAGS    2015 data       ok=True FLAGS2015.zip
+FLAGS    2015 dictionary ok=True FLAGS2015_Dict.zip
+FLAGS    2016 data       ok=True FLAGS2016.zip
+FLAGS    2016 dictionary ok=True FLAGS2016_Dict.zip
+FLAGS    2017 data       ok=True FLAGS2017.zip
+FLAGS    2017 dictionary ok=True FLAGS2017_Dict.zip
+FLAGS    2018 data       ok=True FLAGS2018.zip
+FLAGS    2018 dictionary ok=True FLAGS2018_Dict.zip
+FLAGS    2019 data       ok=True FLAGS2019.zip
+FLAGS    2019 dictionary ok=True FLAGS2019_Dict.zip
+FLAGS    2020 data       ok=True FLAGS2020.zip
+FLAGS    2020 dictionary ok=True FLAGS2020_Dict.zip
+FLAGS    2021 data       ok=True FLAGS2021.zip
+FLAGS    2021 dictionary ok=True FLAGS2021_Dict.zip
+FLAGS    2022 data       ok=True FLAGS2022.zip
+FLAGS    2022 dictionary ok=True FLAGS2022_Dict.zip
+FLAGS    2023 data       ok=True FLAGS2023.zip
+FLAGS    2023 dictionary ok=True FLAGS2023_Dict.zip
+FLAGS    2024 data       ok=True FLAGS2024.zip
+FLAGS    2024 dictionary ok=True FLAGS2024_Dict.zip
+FLAGS    2025 data       ok=True FLAGS2025.zip
+FLAGS    2025 dictionary ok=True FLAGS2025_Dict.zip
+HD       2012 data       ok=True HD2012.zip
+HD       2012 dictionary ok=True HD2012_Dict.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2013 dictionary ok=True HD2013_Dict.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2014 dictionary ok=True HD2014_Dict.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2015 dictionary ok=True HD2015_Dict.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2016 dictionary ok=True HD2016_Dict.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2017 dictionary ok=True HD2017_Dict.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2018 dictionary ok=True HD2018_Dict.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2019 dictionary ok=True HD2019_Dict.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2020 dictionary ok=True HD2020_Dict.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2021 dictionary ok=True HD2021_Dict.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2022 dictionary ok=True HD2022_Dict.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2023 dictionary ok=True HD2023_Dict.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2024 dictionary ok=True HD2024_Dict.zip
+HD       2025 data       ok=True HD2025.zip
+HD       2025 dictionary ok=True HD2025_Dict.zip
+IC       2012 data       ok=True IC2012.zip
+IC       2012 dictionary ok=True IC2012_Dict.zip
+IC       2013 data       ok=True IC2013.zip
+IC       2013 dictionary ok=True IC2013_Dict.zip
+IC       2014 data       ok=True IC2014.zip
+IC       2014 dictionary ok=True IC2014_Dict.zip
+IC       2015 data       ok=True IC2015.zip
+IC       2015 dictionary ok=True IC2015_Dict.zip
+IC       2016 data       ok=True IC2016.zip
+IC       2016 dictionary ok=True IC2016_Dict.zip
+IC       2017 data       ok=True IC2017.zip
+IC       2017 dictionary ok=True IC2017_Dict.zip
+IC       2018 data       ok=True IC2018.zip
+IC       2018 dictionary ok=True IC2018_Dict.zip
+IC       2019 data       ok=True IC2019.zip
+IC       2019 dictionary ok=True IC2019_Dict.zip
+IC       2020 data       ok=True IC2020.zip
+IC       2020 dictionary ok=True IC2020_Dict.zip
+IC       2021 data       ok=True IC2021.zip
+IC       2021 dictionary ok=True IC2021_Dict.zip
+IC       2022 data       ok=True IC2022.zip
+IC       2022 dictionary ok=True IC2022_Dict.zip
+IC       2023 data       ok=True IC2023.zip
+IC       2023 dictionary ok=True IC2023_Dict.zip
+IC       2024 data       ok=True IC2024.zip
+IC       2024 dictionary ok=True IC2024_Dict.zip
+IC       2025 data       ok=True IC2025.zip
+IC       2025 dictionary ok=True IC2025_Dict.zip
+C_A      2025 data       ok=True c2025_a.csv
+ADM      2014 data       ok=True ADM2014.zip
+ADM      2015 data       ok=True ADM2015.zip
+ADM      2016 data       ok=True ADM2016.zip
+ADM      2017 data       ok=True ADM2017.zip
+ADM      2018 data       ok=True ADM2018.zip
+ADM      2019 data       ok=True ADM2019.zip
+ADM      2020 data       ok=True ADM2020.zip
+ADM      2021 data       ok=True ADM2021.zip
+ADM      2022 data       ok=True ADM2022.zip
+ADM      2023 data       ok=True ADM2023.zip
+ADM      2014 data       ok=True ADM2014.zip
+ADM      2015 data       ok=True ADM2015.zip
+ADM      2016 data       ok=True ADM2016.zip
+ADM      2017 data       ok=True ADM2017.zip
+ADM      2018 data       ok=True ADM2018.zip
+ADM      2019 data       ok=True ADM2019.zip
+ADM      2020 data       ok=True ADM2020.zip
+ADM      2021 data       ok=True ADM2021.zip
+ADM      2022 data       ok=True ADM2022.zip
+ADM      2023 data       ok=True ADM2023.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F3       2012 data       ok=True F1112_F3.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F3       2013 data       ok=True F1213_F3.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F3       2014 data       ok=True F1314_F3.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F3       2015 data       ok=True F1415_F3.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F3       2016 data       ok=True F1516_F3.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F3       2017 data       ok=True F1617_F3.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F3       2018 data       ok=True F1718_F3.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F3       2019 data       ok=True F1819_F3.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F3       2020 data       ok=True F1920_F3.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F3       2021 data       ok=True F2021_F3.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F3       2022 data       ok=True F2122_F3.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+F3       2023 data       ok=True F2223_F3.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F3       2012 data       ok=True F1112_F3.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F3       2013 data       ok=True F1213_F3.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F3       2014 data       ok=True F1314_F3.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F3       2015 data       ok=True F1415_F3.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F3       2016 data       ok=True F1516_F3.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F3       2017 data       ok=True F1617_F3.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F3       2018 data       ok=True F1718_F3.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F3       2019 data       ok=True F1819_F3.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F3       2020 data       ok=True F1920_F3.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F3       2021 data       ok=True F2021_F3.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F3       2022 data       ok=True F2122_F3.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+F3       2023 data       ok=True F2223_F3.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+DRVEF12  2025 data       ok=True drvef122025.csv
+DRVEF12  2025 data       ok=True drvef122025.xlsx
+EFFY     2025 data       ok=True effy2025.csv
+EFFY     2025 data       ok=True effy2025.xlsx
+F2       2024 data       ok=True f2324_f2.csv
+F2       2024 data       ok=True f2324_f2.xlsx
+FLAGS    2025 data       ok=True flags2025.csv
+HD       2025 data       ok=True hd2025.csv
+IC       2025 data       ok=True ic2025.csv
+year       2012    2013    2014    2015    2016    2017    2018    2019    2020    2021    2022    2023    2024    2025
+family                                                                                                                 
+C_A      D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+DRVEF12       -       -       -       -       -       -       -       -       -  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+EFFY     D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+EF_A     D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict     n/a
+F2       D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict     n/a
+FLAGS    D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+HD       D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+IC       D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+
+433 files, 250 distinct, 1 unreadable, 9 family-years incomplete
+=== extract ===
+hd           rows=  96128 unitids=9447
+flags        rows=  96131 unitids=9450
+f2           rows=  23952 unitids=2221
+ef           rows=  85499 unitids=8725
+effy         rows=  92295 unitids=8851
+drvef12      rows=  29752 unitids=6359
+completions  rows=  92340 unitids=8861
+unverified F2 codes: 0
+completions: CIP99 total vs bucket sum, share exact match: 1.0
+=== panel ===
+/Users/solipuram.rohanreddy/Documents/financial_distress_research/src/preprocessing/panel.py:105: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  p["excl_branch_name"] = nm.str.contains(BRANCH_REGEX, regex=True)
+      pnp4_institutions  with_f2  with_fall_enrollment  with_completions  with_effy  finance_child  in_size_band  eligible
+year                                                                                                                      
+2012               1666     1593                  1645              1652       1652            108          1139       853
+2013               1697     1625                  1676              1681       1680            107          1159       861
+2014               1699     1625                  1671              1684       1681            113          1162       861
+2015               1721     1638                  1681              1689       1688            109          1164       867
+2016               1709     1624                  1663              1672       1672            105          1145       858
+2017               1705     1629                  1668              1677       1674            103          1141       852
+2018               1691     1610                  1659              1667       1665            104          1126       844
+2019               1688     1608                  1649              1659       1660            102          1109       836
+2020               1676     1596                  1636              1646       1645            101          1095       829
+2021               1658     1585                  1625              1631       1628             97          1086       829
+2022               1659     1581                  1623              1635       1631             98          1090       833
+2023               1642     1567                  1608              1619       1616             96          1079       830
+2024               1621     1550                  1590              1592       1592             98          1070       819
+2025               1604        0                     0              1585       1582              0          1059         0
+source  completions  drvef12      ef    effy      f2  flags
+year                                                       
+2012         0.9916   0.0000  0.9874  0.9916  0.9562    1.0
+2013         0.9906   0.0000  0.9876  0.9900  0.9576    1.0
+2014         0.9912   0.0000  0.9835  0.9894  0.9564    1.0
+2015         0.9814   0.0000  0.9768  0.9808  0.9518    1.0
+2016         0.9783   0.0000  0.9731  0.9783  0.9503    1.0
+2017         0.9836   0.0000  0.9783  0.9818  0.9554    1.0
+2018         0.9858   0.0000  0.9811  0.9846  0.9521    1.0
+2019         0.9828   0.0000  0.9769  0.9834  0.9526    1.0
+2020         0.9821   0.0000  0.9761  0.9815  0.9523    1.0
+2021         0.9837   0.9819  0.9801  0.9819  0.9560    1.0
+2022         0.9855   0.9831  0.9783  0.9831  0.9530    1.0
+2023         0.9860   0.9842  0.9793  0.9842  0.9543    1.0
+2024         0.9821   0.9821  0.9809  0.9821  0.9562    1.0
+2025         0.9882   0.9863  0.0000  0.9863  0.0000    1.0
+=== events ===
+verified events (PNP 4yr universe): 237; among ever-eligible: 107
+event_type  closure  merger_absorbed
+event_year                          
+2014              4                2
+2015              4                0
+2016              6                2
+2017              3                1
+2018              6                3
+2019              7                2
+2020              7                3
+2021              5                1
+2022              5                3
+2023             11                0
+2024             17                0
+2025              6                3
+2026              5                1
+verification_status
+verified_ipeds_hd              66
+verified_prior_adjudication    24
+verified_completed             17
+candidates among ever-eligible: 54
+=== features ===
+/private/tmp/claude-501/s/727025671960/scratchpad/cleanenv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+year                         2012   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024
+operating_margin             1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+tuition_dependence           1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+log_endowment                0.94  0.948  0.944  0.934  0.944  0.953  0.955  0.957  0.963  0.960  0.954  0.942  0.940
+stem_share                   1.00  1.000  0.998  0.980  0.990  0.995  0.993  0.989  0.993  0.995  0.996  0.987  0.985
+business_share               1.00  1.000  0.998  0.980  0.990  0.995  0.993  0.989  0.993  0.995  0.996  0.987  0.985
+health_share                 1.00  1.000  0.998  0.980  0.990  0.995  0.993  0.989  0.993  0.995  0.996  0.987  0.985
+log_enrollment               1.00  1.000  0.995  0.978  0.988  0.994  0.991  0.988  0.993  0.995  0.994  0.986  0.987
+enroll_decline_streak        1.00  1.000  0.995  0.978  0.988  0.994  0.991  0.988  0.993  0.995  0.994  0.986  0.987
+deficit_streak               1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+net_tuition_per_student      1.00  1.000  0.995  0.978  0.988  0.993  0.991  0.988  0.993  0.995  0.994  0.983  0.987
+core_operating_margin        1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+core_margin_volatility_3y    0.00  0.000  0.992  0.972  0.980  0.986  0.985  0.981  0.987  0.988  0.984  0.978  0.984
+cumulative_core_deficit_3y   0.00  0.000  0.992  0.972  0.980  0.986  0.985  0.981  0.987  0.988  0.984  0.978  0.984
+liabilities_to_assets        1.00  1.000  0.997  0.978  0.990  0.993  0.991  0.988  0.993  0.994  0.994  0.983  0.987
+unrestricted_na_to_expenses  1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+endowment_to_expenses        0.94  0.948  0.944  0.934  0.944  0.953  0.955  0.957  0.963  0.960  0.954  0.942  0.940
+revenue_expense_growth_gap   0.00  0.997  0.997  0.972  0.986  0.989  0.988  0.984  0.990  0.990  0.989  0.983  0.984
+tuition_discount_rate        1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+enroll_change_3y             0.00  0.000  0.000  0.969  0.979  0.981  0.981  0.977  0.983  0.984  0.982  0.976  0.979
+first_time_change_1y         0.00  0.976  0.972  0.947  0.962  0.966  0.966  0.962  0.965  0.965  0.966  0.963  0.961
+annual_enrollment_change_1y  0.00  0.997  0.998  0.975  0.986  0.993  0.989  0.986  0.992  0.992  0.992  0.987  0.983
+                               count          mean           50%        min            max
+operating_margin             10878.0      0.038377      0.048180 -44.270191      11.240062
+tuition_dependence           10878.0      0.534121      0.540004  -2.572508       7.384960
+log_endowment                10410.0     17.359436     17.456376   0.000000      22.165194
+stem_share                   10889.0      0.146792      0.103448   0.000000       1.000000
+business_share               10889.0      0.177067      0.161009   0.000000       1.000000
+health_share                 10889.0      0.145970      0.063536   0.000000       1.000000
+log_enrollment               10878.0      7.299494      7.363280   3.737670      10.162693
+enroll_decline_streak        10878.0      1.358246      1.000000   0.000000      12.000000
+deficit_streak               10878.0      0.574095      0.000000   0.000000      12.000000
+net_tuition_per_student      10875.0  15259.800533  13644.952323  33.104442  227673.414634
+core_operating_margin        10878.0     -0.041937     -0.011737  -3.914126       0.961415
+core_margin_volatility_3y     9104.0      0.085201      0.059775   0.000524       2.463845
+cumulative_core_deficit_3y    9104.0     -0.019159     -0.013271  -2.175518      27.086580
+liabilities_to_assets        10876.0      0.319475      0.279752   0.000000      17.668682
+unrestricted_na_to_expenses  10878.0      1.248677      1.025750  -3.376872      22.012439
+endowment_to_expenses        10410.0      1.609808      0.936230   0.000000      28.221830
+revenue_expense_growth_gap    9993.0     -0.007757     -0.007555  -2.714979       2.552390
+tuition_discount_rate        10878.0      0.377778      0.398192   0.000000       0.992515
+enroll_change_3y              8222.0     -0.035687     -0.030635  -2.378002       3.095714
+first_time_change_1y          9756.0     -0.009419     -0.007958  -3.308107       3.135494
+annual_enrollment_change_1y  10007.0     -0.008399     -0.009950  -1.180087       1.770583
+=== labels ===
+lag=1: rows=10817 known2=10777 pos2=182 inst_with_pos=95 prevalence=0.0169
+origin_year   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025   2026
+rows         853.0  853.0  851.0  841.0  843.0  837.0  829.0  822.0  819.0  819.0  815.0  799.0  796.0
+pos            8.0   11.0   10.0   12.0   17.0   16.0   10.0   12.0   19.0   25.0   22.0   14.0    6.0
+unknown2 by origin: {2015: 3, 2016: 3, 2017: 14, 2018: 3, 2019: 3, 2020: 2, 2021: 1, 2024: 2, 2025: 5, 2026: 4}
+lag=0: rows=10904 known2=10875 pos2=181 inst_with_pos=97 prevalence=0.0166
+origin_year   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025
+rows         853.0  861.0  856.0  849.0  848.0  846.0  837.0  827.0  824.0  825.0  828.0  817.0  804.0
+pos            5.0    9.0   11.0   11.0   12.0   17.0   14.0    9.0   13.0   17.0   25.0   24.0   14.0
+unknown2 by origin: {2015: 2, 2016: 13, 2017: 2, 2018: 2, 2019: 2, 2020: 1, 2024: 3, 2025: 4}
+=== experiments_lag1 ===

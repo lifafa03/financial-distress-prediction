@@ -1,0 +1,47 @@
+item,check,result,detail
+1 Censoring,"among evaluated rows, truncated two-year windows occur only for origin 2025, observed to the analysis date",PASS,"799 truncated rows; origins [2025]; obs_end [datetime.date(2026, 12, 13)]"
+1 Censoring,no window ending after 31 Dec 2026 treated as a known negative,PASS,0 rows
+1 Censoring,complete-follow-up AP of E4_Hazard_enhanced recomputed independently,PASS,0.197248 vs 0.197248; rows 5784
+1 Censoring,complete-follow-up AP of E1_HGB_baseline recomputed independently,PASS,0.120825 vs 0.120825; rows 5784
+1 Censoring,origin-2025 observed days,PASS,712 of 730
+3 Negative revenue,AP of E4_primary recomputed independently,PASS,0.177100 vs 0.177100
+3 Negative revenue,AP of E4_nonpos_revenue_ratios_missing recomputed independently,PASS,0.177117 vs 0.177117
+3 Negative revenue,AP of E1_primary recomputed independently,PASS,0.110346 vs 0.110346
+3 Negative revenue,AP of E1_nonpos_revenue_ratios_missing recomputed independently,PASS,0.106341 vs 0.106341
+3 Negative revenue,E4_primary re-fit equals published predictions (same rows),PASS,max |diff| 0.00e+00
+3 Negative revenue,E1_primary re-fit equals published predictions (same rows),PASS,max |diff| 0.00e+00
+3 Negative revenue,treatment applied to E1 and E4 on identical cohorts,PASS,6583 rows each
+3 Negative revenue,affected rows = risk rows with total revenue <= 0,PASS,"16 rows; exposure {'risk_rows_nonpositive_revenue': 16, 'distinct_institution_years': 16, 'test_rows_affected': 14, 'test_event_rows_affected': 0}"
+7 Reproducibility,feature_group_ablation.csv: AP and Brier of A0_baseline recomputed independently,PASS,AP 0.121586 vs 0.121586; Brier 0.019694
+7 Reproducibility,feature_group_ablation.csv: AP and Brier of A1_profitability recomputed independently,PASS,AP 0.117115 vs 0.117115; Brier 0.019751
+7 Reproducibility,feature_group_ablation.csv: AP and Brier of A2_balance_sheet recomputed independently,PASS,AP 0.171866 vs 0.171866; Brier 0.018815
+7 Reproducibility,feature_group_ablation.csv: AP and Brier of A3_growth_pricing recomputed independently,PASS,AP 0.116379 vs 0.116379; Brier 0.019783
+7 Reproducibility,feature_group_ablation.csv: AP and Brier of A4_demand recomputed independently,PASS,AP 0.134296 vs 0.134296; Brier 0.019665
+7 Reproducibility,feature_group_ablation.csv: AP and Brier of A5_all21 recomputed independently,PASS,AP 0.177100 vs 0.177100; Brier 0.018884
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E4_P0_primary recomputed independently,PASS,AP 0.177100 vs 0.177100; Brier 0.018884
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E4_P1_no_winsor recomputed independently,PASS,AP 0.152573 vs 0.152573; Brier 0.020218
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E4_P2_winsor_0.5_99.5 recomputed independently,PASS,AP 0.171567 vs 0.171567; Brier 0.019017
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E4_P3_endowment_A_as_zero recomputed independently,PASS,AP 0.180474 vs 0.180474; Brier 0.018804
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E1_P0_primary recomputed independently,PASS,AP 0.110346 vs 0.110346; Brier 0.019707
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E1_P1_no_winsor recomputed independently,PASS,AP 0.110557 vs 0.110557; Brier 0.019706
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E1_P2_winsor_0.5_99.5 recomputed independently,PASS,AP 0.110135 vs 0.110135; Brier 0.019704
+7 Reproducibility,preprocessing_sensitivity.csv: AP and Brier of E1_P3_endowment_A_as_zero recomputed independently,PASS,AP 0.109911 vs 0.109911; Brier 0.019826
+5-6 Wording,no superseded phrase in reports/data_audit.md,PASS,none
+5-6 Wording,no superseded phrase in reports/data_sources.md,PASS,none
+5-6 Wording,no superseded phrase in reports/evaluation_results.md,PASS,none
+5-6 Wording,no superseded phrase in reports/event_label_methodology.md,PASS,none
+5-6 Wording,no superseded phrase in reports/executive_summary.md,PASS,none
+5-6 Wording,no superseded phrase in reports/feature_engineering.md,PASS,none
+5-6 Wording,no superseded phrase in reports/feature_engineering_sensitivity.md,PASS,none
+5-6 Wording,no superseded phrase in reports/final_data_quality_audit.md,PASS,none
+5-6 Wording,no superseded phrase in reports/final_research_report.md,PASS,none
+5-6 Wording,no superseded phrase in reports/model_methodology.md,PASS,none
+5-6 Wording,no superseded phrase in reports/panel_construction.md,PASS,none
+5-6 Wording,no superseded phrase in reports/research_limitations.md,PASS,none
+5-6 Wording,no superseded phrase in README.md,PASS,none
+5-6 Wording,no superseded phrase in src/app/template.html,PASS,none
+7 Run IDs,run IDs cited in reports/evaluation_results.md are current,PASS,"cited ['ablation_overlap_lag0_20261214_000850', 'ablation_overlap_lag1_20261214_000906', 'lag0_20261214_000715', 'lag1_20261214_000632']"
+7 Run IDs,run IDs cited in reports/final_research_report.md are current,PASS,"cited ['lag0_20261214_000715', 'lag1_20261214_000632']"
+7 Run IDs,run IDs cited in README.md are current,PASS,"cited ['ablation_overlap_lag0_20261214_000850', 'ablation_overlap_lag1_20261214_000906', 'lag0_20261214_000715', 'lag1_20261214_000632']"
+7 Run IDs,LATEST_lag0 is CURRENT in RUNS_INDEX,PASS,lag0_20261214_000715
+7 Run IDs,LATEST_lag1 is CURRENT in RUNS_INDEX,PASS,lag1_20261214_000632

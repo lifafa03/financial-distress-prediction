@@ -1,0 +1,22 @@
+feature,group,definition,transformation,set
+operating_margin,Baseline (Nischal),"(F2D16 - F2E131) / F2D16. NOTE: F2D16 includes investment return, so this is a total margin, not a pure operating margin.",winsorized 1/99 pct (train),baseline
+tuition_dependence,Baseline (Nischal),F2D01 (net tuition & fees) / F2D16,winsorized 1/99 pct (train),baseline
+log_endowment,Baseline (Nischal),"ln(1 + max(F2H02, 0)); missing if F2H02 not reported",,baseline
+stem_share,Baseline (Nischal),first-major completions in DHS STEM CIPs / all first-major completions (CIP 99 excluded),,baseline
+business_share,Baseline (Nischal),CIP 52 completions / total,,baseline
+health_share,Baseline (Nischal),CIP 51 completions / total,,baseline
+log_enrollment,Baseline (Nischal),ln(1 + fall enrollment EFTOTLT at EFALEVEL=1),,baseline
+enroll_decline_streak,Baseline (Nischal),consecutive years up to t with fall enrollment below prior year (gap breaks streak),,baseline
+deficit_streak,Baseline (Nischal),consecutive years up to t with F2D16 - F2E131 < 0 (gap breaks streak),,baseline
+net_tuition_per_student,Baseline (Nischal),"F2D01 / fall enrollment, USD",winsorized 1/99 pct (train),baseline
+core_operating_margin,Enhanced: profitability,(F2D16 - F2D10 - F2E131) / (F2D16 - F2D10): margin excluding investment return,winsorized 1/99 pct (train),enhanced
+core_margin_volatility_3y,Enhanced: profitability,std. dev. of core_operating_margin over t-2..t (all 3 years required),winsorized 1/99 pct (train),enhanced
+cumulative_core_deficit_3y,Enhanced: profitability,sum over t-2..t of (core revenue - expenses) / expenses_t (all 3 years required),winsorized 1/99 pct (train),enhanced
+liabilities_to_assets,Enhanced: leverage/solvency,F2A03 / F2A02,winsorized 1/99 pct (train),enhanced
+unrestricted_na_to_expenses,Enhanced: liquidity PROXY,"F2A04 / F2E131. Unrestricted net assets include net plant, so this is a solvency-based PROXY for available resources, not cash liquidity",winsorized 1/99 pct (train),enhanced
+endowment_to_expenses,Enhanced: cushion,F2H02 / F2E131 (missing endowment -> NaN),winsorized 1/99 pct (train),enhanced
+revenue_expense_growth_gap,Enhanced: growth,"log growth of core revenue (F2D16-F2D10) minus log growth of F2E131, t vs t-1",winsorized 1/99 pct (train),enhanced
+tuition_discount_rate,Enhanced: revenue,F2C08 / (F2D01 + F2C08): institutional allowances as share of gross tuition,winsorized 1/99 pct (train),enhanced
+enroll_change_3y,Enhanced: demand,ln(fall_t / fall_{t-3}),winsorized 1/99 pct (train),enhanced
+first_time_change_1y,Enhanced: demand,"ln((1+first-time fall_t) / (1+first-time fall_{t-1})), EFALEVEL=4",winsorized 1/99 pct (train),enhanced
+annual_enrollment_change_1y,Enhanced: demand,"ln(EFFY_t / EFFY_{t-1}): 12-month headcount (July-June), kept separate from fall enrollment",winsorized 1/99 pct (train),enhanced

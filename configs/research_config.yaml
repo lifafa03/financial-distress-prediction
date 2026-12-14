@@ -1,0 +1,46 @@
+# Research configuration — Predicting Financial Distress in Private Nonprofit Colleges
+# All paths are relative to the project root unless absolute.
+project:
+  title: "Predicting Financial Distress in Private Nonprofit Colleges"
+  seed: 42
+
+sources:
+  # Read-only locations scanned by the audit. Originals are never modified.
+  scan_dirs:
+    - ~/Downloads
+  prior_research_dir: ~/Downloads/college_project
+  manifests:
+    - ~/Downloads/IPEDS_2012_2022_manifest.json
+    - ~/Downloads/IPEDS_2023_2025_manifest.json
+
+release_policy:
+  # IPEDS zips ship an original CSV and (for older years) a revised "_rv" CSV.
+  # Primary analysis uses the revised file when present (final, most complete).
+  # This is a RETROSPECTIVE vintage; it is not identical to what was available in real time.
+  prefer: revised
+
+population:
+  control: 2              # CONTROL=2 private not-for-profit (HD dictionary)
+  four_year_iclevel: 1    # ICLEVEL=1 four or more years
+  min_enroll: 250
+  max_enroll: 5000
+  # point-in-time eligibility: trailing median of fall enrollment over years <= t
+  eligibility_window: 3
+
+labels:
+  horizon_years: 2
+  positive_types: [closure, merger_absorbed]
+  event_coverage_through: 2026-12-31
+
+modeling:
+  first_origin_year: 2012
+  last_feature_year: 2024
+  # Informational (set in src/evaluation/run_experiments.py): test origins run from 2018 (lag 1) or
+  # 2017 (lag 0) to the last origin whose two-year window ends by 2026-12-31 (2025 for both designs).
+  test_origins_lag1: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  test_origins_lag0: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  hgb:
+    max_depth: 3
+    max_iter: 200
+    learning_rate: 0.05
+    l2_regularization: 1.0

@@ -1,0 +1,800 @@
+=== audit ===
+C_A      2012 data       ok=True C2012_A.zip
+C_A      2012 dictionary ok=True C2012_A_Dict.zip
+C_A      2013 data       ok=True C2013_A.zip
+C_A      2013 dictionary ok=True C2013_A_Dict.zip
+C_A      2014 data       ok=True C2014_A.zip
+C_A      2014 dictionary ok=True C2014_A_Dict.zip
+C_A      2015 data       ok=True C2015_A.zip
+C_A      2015 dictionary ok=True C2015_A_Dict.zip
+C_A      2016 data       ok=True C2016_A.zip
+C_A      2016 dictionary ok=True C2016_A_Dict.zip
+C_A      2017 data       ok=True C2017_A.zip
+C_A      2017 dictionary ok=True C2017_A_Dict.zip
+C_A      2018 data       ok=True C2018_A.zip
+C_A      2018 dictionary ok=True C2018_A_Dict.zip
+C_A      2019 data       ok=True C2019_A.zip
+C_A      2019 dictionary ok=True C2019_A_Dict.zip
+C_A      2020 data       ok=True C2020_A.zip
+C_A      2020 dictionary ok=True C2020_A_Dict.zip
+C_A      2021 data       ok=True C2021_A.zip
+C_A      2021 dictionary ok=True C2021_A_Dict.zip
+C_A      2022 data       ok=True C2022_A.zip
+C_A      2022 dictionary ok=True C2022_A_Dict.zip
+C_A      2023 data       ok=True C2023_A.zip
+C_A      2023 dictionary ok=True C2023_A_Dict.zip
+C_A      2024 data       ok=True C2024_A.zip
+C_A      2024 dictionary ok=True C2024_A_Dict.zip
+C_A      2025 data       ok=True C2025_A.zip
+C_A      2025 dictionary ok=True C2025_A_Dict.zip
+DRVEF12  2021 data       ok=True DRVEF122021.zip
+DRVEF12  2021 dictionary ok=True DRVEF122021_Dict.zip
+DRVEF12  2022 data       ok=True DRVEF122022.zip
+DRVEF12  2022 dictionary ok=True DRVEF122022_Dict.zip
+DRVEF12  2023 data       ok=True DRVEF122023.zip
+DRVEF12  2023 dictionary ok=True DRVEF122023_Dict.zip
+DRVEF12  2024 data       ok=True DRVEF122024.zip
+DRVEF12  2024 dictionary ok=True DRVEF122024_Dict.zip
+DRVEF12  2025 data       ok=True DRVEF122025.zip
+DRVEF12  2025 dictionary ok=True DRVEF122025_Dict.zip
+EF_A     2012 data       ok=True EF2012A.zip
+EF_A     2012 dictionary ok=True EF2012A_Dict.zip
+EF_A     2013 data       ok=True EF2013A.zip
+EF_A     2013 dictionary ok=True EF2013A_Dict.zip
+EF_A     2014 data       ok=True EF2014A.zip
+EF_A     2014 dictionary ok=True EF2014A_Dict.zip
+EF_A     2015 data       ok=True EF2015A.zip
+EF_A     2015 dictionary ok=True EF2015A_Dict.zip
+EF_A     2016 data       ok=True EF2016A.zip
+EF_A     2016 dictionary ok=True EF2016A_Dict.zip
+EF_A     2017 data       ok=True EF2017A.zip
+EF_A     2017 dictionary ok=True EF2017A_Dict.zip
+EF_A     2018 data       ok=True EF2018A.zip
+EF_A     2018 dictionary ok=True EF2018A_Dict.zip
+EF_A     2019 data       ok=True EF2019A.zip
+EF_A     2019 dictionary ok=True EF2019A_Dict.zip
+EF_A     2020 data       ok=True EF2020A.zip
+EF_A     2020 dictionary ok=True EF2020A_Dict.zip
+EF_A     2021 data       ok=True EF2021A.zip
+EF_A     2021 dictionary ok=True EF2021A_Dict.zip
+EF_A     2022 data       ok=True EF2022A.zip
+EF_A     2022 dictionary ok=True EF2022A_Dict.zip
+EF_A     2023 data       ok=True EF2023A.zip
+EF_A     2023 dictionary ok=True EF2023A_Dict.zip
+EF_A     2024 data       ok=True EF2024A.zip
+EF_A     2024 dictionary ok=True EF2024A_Dict.zip
+EFFY     2012 data       ok=True EFFY2012.zip
+EFFY     2012 dictionary ok=True EFFY2012_Dict.zip
+EFFY     2013 data       ok=True EFFY2013.zip
+EFFY     2013 dictionary ok=True EFFY2013_Dict.zip
+EFFY     2014 data       ok=True EFFY2014.zip
+EFFY     2014 dictionary ok=True EFFY2014_Dict.zip
+EFFY     2015 data       ok=True EFFY2015.zip
+EFFY     2015 dictionary ok=True EFFY2015_Dict.zip
+EFFY     2016 data       ok=True EFFY2016.zip
+EFFY     2016 dictionary ok=True EFFY2016_Dict.zip
+EFFY     2017 data       ok=True EFFY2017.zip
+EFFY     2017 dictionary ok=True EFFY2017_Dict.zip
+EFFY     2018 data       ok=True EFFY2018.zip
+EFFY     2018 dictionary ok=True EFFY2018_Dict.zip
+EFFY     2019 data       ok=True EFFY2019.zip
+EFFY     2019 dictionary ok=True EFFY2019_Dict.zip
+EFFY     2020 data       ok=True EFFY2020.zip
+EFFY     2020 dictionary ok=True EFFY2020_Dict.zip
+EFFY     2021 data       ok=True EFFY2021.zip
+EFFY     2021 dictionary ok=True EFFY2021_Dict.zip
+EFFY     2022 data       ok=True EFFY2022.zip
+EFFY     2022 dictionary ok=True EFFY2022_Dict.zip
+EFFY     2023 data       ok=True EFFY2023.zip
+EFFY     2023 dictionary ok=True EFFY2023_Dict.zip
+EFFY     2024 data       ok=True EFFY2024.zip
+EFFY     2024 dictionary ok=True EFFY2024_Dict.zip
+EFFY     2025 data       ok=True EFFY2025.zip
+EFFY     2025 data       ok=False EFFY2025.zip
+EFFY     2025 dictionary ok=True EFFY2025_Dict.zip
+F2       2012 data       ok=True F1112_F2.zip
+F2       2012 dictionary ok=True F1112_F2_Dict.zip
+F2       2013 data       ok=True F1213_F2.zip
+F2       2013 dictionary ok=True F1213_F2_Dict.zip
+F2       2014 data       ok=True F1314_F2.zip
+F2       2014 dictionary ok=True F1314_F2_Dict.zip
+F2       2015 data       ok=True F1415_F2.zip
+F2       2015 dictionary ok=True F1415_F2_Dict.zip
+F2       2016 data       ok=True F1516_F2.zip
+F2       2016 dictionary ok=True F1516_F2_Dict.zip
+F2       2017 data       ok=True F1617_F2.zip
+F2       2017 dictionary ok=True F1617_F2_Dict.zip
+F2       2018 data       ok=True F1718_F2.zip
+F2       2018 dictionary ok=True F1718_F2_Dict.zip
+F2       2019 data       ok=True F1819_F2.zip
+F2       2019 dictionary ok=True F1819_F2_Dict.zip
+F2       2020 data       ok=True F1920_F2.zip
+F2       2020 dictionary ok=True F1920_F2_Dict.zip
+F2       2021 data       ok=True F2021_F2.zip
+F2       2021 dictionary ok=True F2021_F2_Dict.zip
+F2       2022 data       ok=True F2122_F2.zip
+F2       2022 dictionary ok=True F2122_F2_Dict.zip
+F2       2023 data       ok=True F2223_F2.zip
+F2       2023 dictionary ok=True F2223_F2_Dict.zip
+F2       2024 data       ok=True F2324_F2.zip
+F2       2024 dictionary ok=True F2324_F2_Dict.zip
+FLAGS    2012 data       ok=True FLAGS2012.zip
+FLAGS    2012 dictionary ok=True FLAGS2012_Dict.zip
+FLAGS    2013 data       ok=True FLAGS2013.zip
+FLAGS    2013 dictionary ok=True FLAGS2013_Dict.zip
+FLAGS    2014 data       ok=True FLAGS2014.zip
+FLAGS    2014 dictionary ok=True FLAGS2014_Dict.zip
+FLAGS    2015 data       ok=True FLAGS2015.zip
+FLAGS    2015 dictionary ok=True FLAGS2015_Dict.zip
+FLAGS    2016 data       ok=True FLAGS2016.zip
+FLAGS    2016 dictionary ok=True FLAGS2016_Dict.zip
+FLAGS    2017 data       ok=True FLAGS2017.zip
+FLAGS    2017 dictionary ok=True FLAGS2017_Dict.zip
+FLAGS    2018 data       ok=True FLAGS2018.zip
+FLAGS    2018 dictionary ok=True FLAGS2018_Dict.zip
+FLAGS    2019 data       ok=True FLAGS2019.zip
+FLAGS    2019 dictionary ok=True FLAGS2019_Dict.zip
+FLAGS    2020 data       ok=True FLAGS2020.zip
+FLAGS    2020 dictionary ok=True FLAGS2020_Dict.zip
+FLAGS    2021 data       ok=True FLAGS2021.zip
+FLAGS    2021 dictionary ok=True FLAGS2021_Dict.zip
+FLAGS    2022 data       ok=True FLAGS2022.zip
+FLAGS    2022 dictionary ok=True FLAGS2022_Dict.zip
+FLAGS    2023 data       ok=True FLAGS2023.zip
+FLAGS    2023 dictionary ok=True FLAGS2023_Dict.zip
+FLAGS    2024 data       ok=True FLAGS2024.zip
+FLAGS    2024 dictionary ok=True FLAGS2024_Dict.zip
+FLAGS    2025 data       ok=True FLAGS2025.zip
+FLAGS    2025 dictionary ok=True FLAGS2025_Dict.zip
+HD       2012 data       ok=True HD2012.zip
+HD       2012 dictionary ok=True HD2012_Dict.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2013 dictionary ok=True HD2013_Dict.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2014 dictionary ok=True HD2014_Dict.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2015 dictionary ok=True HD2015_Dict.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2016 dictionary ok=True HD2016_Dict.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2017 dictionary ok=True HD2017_Dict.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2018 dictionary ok=True HD2018_Dict.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2019 dictionary ok=True HD2019_Dict.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2020 dictionary ok=True HD2020_Dict.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2021 dictionary ok=True HD2021_Dict.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2022 dictionary ok=True HD2022_Dict.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2023 dictionary ok=True HD2023_Dict.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2024 dictionary ok=True HD2024_Dict.zip
+HD       2025 data       ok=True HD2025.zip
+HD       2025 dictionary ok=True HD2025_Dict.zip
+IC       2012 data       ok=True IC2012.zip
+IC       2012 dictionary ok=True IC2012_Dict.zip
+IC       2013 data       ok=True IC2013.zip
+IC       2013 dictionary ok=True IC2013_Dict.zip
+IC       2014 data       ok=True IC2014.zip
+IC       2014 dictionary ok=True IC2014_Dict.zip
+IC       2015 data       ok=True IC2015.zip
+IC       2015 dictionary ok=True IC2015_Dict.zip
+IC       2016 data       ok=True IC2016.zip
+IC       2016 dictionary ok=True IC2016_Dict.zip
+IC       2017 data       ok=True IC2017.zip
+IC       2017 dictionary ok=True IC2017_Dict.zip
+IC       2018 data       ok=True IC2018.zip
+IC       2018 dictionary ok=True IC2018_Dict.zip
+IC       2019 data       ok=True IC2019.zip
+IC       2019 dictionary ok=True IC2019_Dict.zip
+IC       2020 data       ok=True IC2020.zip
+IC       2020 dictionary ok=True IC2020_Dict.zip
+IC       2021 data       ok=True IC2021.zip
+IC       2021 dictionary ok=True IC2021_Dict.zip
+IC       2022 data       ok=True IC2022.zip
+IC       2022 dictionary ok=True IC2022_Dict.zip
+IC       2023 data       ok=True IC2023.zip
+IC       2023 dictionary ok=True IC2023_Dict.zip
+IC       2024 data       ok=True IC2024.zip
+IC       2024 dictionary ok=True IC2024_Dict.zip
+IC       2025 data       ok=True IC2025.zip
+IC       2025 dictionary ok=True IC2025_Dict.zip
+C_A      2025 data       ok=True c2025_a.csv
+ADM      2014 data       ok=True ADM2014.zip
+ADM      2015 data       ok=True ADM2015.zip
+ADM      2016 data       ok=True ADM2016.zip
+ADM      2017 data       ok=True ADM2017.zip
+ADM      2018 data       ok=True ADM2018.zip
+ADM      2019 data       ok=True ADM2019.zip
+ADM      2020 data       ok=True ADM2020.zip
+ADM      2021 data       ok=True ADM2021.zip
+ADM      2022 data       ok=True ADM2022.zip
+ADM      2023 data       ok=True ADM2023.zip
+ADM      2014 data       ok=True ADM2014.zip
+ADM      2015 data       ok=True ADM2015.zip
+ADM      2016 data       ok=True ADM2016.zip
+ADM      2017 data       ok=True ADM2017.zip
+ADM      2018 data       ok=True ADM2018.zip
+ADM      2019 data       ok=True ADM2019.zip
+ADM      2020 data       ok=True ADM2020.zip
+ADM      2021 data       ok=True ADM2021.zip
+ADM      2022 data       ok=True ADM2022.zip
+ADM      2023 data       ok=True ADM2023.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F3       2012 data       ok=True F1112_F3.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F3       2013 data       ok=True F1213_F3.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F3       2014 data       ok=True F1314_F3.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F3       2015 data       ok=True F1415_F3.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F3       2016 data       ok=True F1516_F3.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F3       2017 data       ok=True F1617_F3.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F3       2018 data       ok=True F1718_F3.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F3       2019 data       ok=True F1819_F3.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F3       2020 data       ok=True F1920_F3.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F3       2021 data       ok=True F2021_F3.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F3       2022 data       ok=True F2122_F3.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+F3       2023 data       ok=True F2223_F3.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F3       2012 data       ok=True F1112_F3.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F3       2013 data       ok=True F1213_F3.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F3       2014 data       ok=True F1314_F3.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F3       2015 data       ok=True F1415_F3.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F3       2016 data       ok=True F1516_F3.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F3       2017 data       ok=True F1617_F3.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F3       2018 data       ok=True F1718_F3.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F3       2019 data       ok=True F1819_F3.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F3       2020 data       ok=True F1920_F3.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F3       2021 data       ok=True F2021_F3.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F3       2022 data       ok=True F2122_F3.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+F3       2023 data       ok=True F2223_F3.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+F1A      2012 data       ok=True F1112_F1A.zip
+F2       2012 data       ok=True F1112_F2.zip
+F1A      2013 data       ok=True F1213_F1A.zip
+F2       2013 data       ok=True F1213_F2.zip
+F1A      2014 data       ok=True F1314_F1A.zip
+F2       2014 data       ok=True F1314_F2.zip
+F1A      2015 data       ok=True F1415_F1A.zip
+F2       2015 data       ok=True F1415_F2.zip
+F1A      2016 data       ok=True F1516_F1A.zip
+F2       2016 data       ok=True F1516_F2.zip
+F1A      2017 data       ok=True F1617_F1A.zip
+F2       2017 data       ok=True F1617_F2.zip
+F1A      2018 data       ok=True F1718_F1A.zip
+F2       2018 data       ok=True F1718_F2.zip
+F1A      2019 data       ok=True F1819_F1A.zip
+F2       2019 data       ok=True F1819_F2.zip
+F1A      2020 data       ok=True F1920_F1A.zip
+F2       2020 data       ok=True F1920_F2.zip
+F1A      2021 data       ok=True F2021_F1A.zip
+F2       2021 data       ok=True F2021_F2.zip
+F1A      2022 data       ok=True F2122_F1A.zip
+F2       2022 data       ok=True F2122_F2.zip
+F1A      2023 data       ok=True F2223_F1A.zip
+F2       2023 data       ok=True F2223_F2.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+HD       2013 data       ok=True HD2013.zip
+HD       2014 data       ok=True HD2014.zip
+HD       2015 data       ok=True HD2015.zip
+HD       2016 data       ok=True HD2016.zip
+HD       2017 data       ok=True HD2017.zip
+HD       2018 data       ok=True HD2018.zip
+HD       2019 data       ok=True HD2019.zip
+HD       2020 data       ok=True HD2020.zip
+HD       2021 data       ok=True HD2021.zip
+HD       2022 data       ok=True HD2022.zip
+HD       2023 data       ok=True HD2023.zip
+HD       2024 data       ok=True HD2024.zip
+DRVEF12  2025 data       ok=True drvef122025.csv
+DRVEF12  2025 data       ok=True drvef122025.xlsx
+EFFY     2025 data       ok=True effy2025.csv
+EFFY     2025 data       ok=True effy2025.xlsx
+F2       2024 data       ok=True f2324_f2.csv
+F2       2024 data       ok=True f2324_f2.xlsx
+FLAGS    2025 data       ok=True flags2025.csv
+HD       2025 data       ok=True hd2025.csv
+IC       2025 data       ok=True ic2025.csv
+year       2012    2013    2014    2015    2016    2017    2018    2019    2020    2021    2022    2023    2024    2025
+family                                                                                                                 
+C_A      D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+DRVEF12       -       -       -       -       -       -       -       -       -  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+EFFY     D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+EF_A     D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict     n/a
+F2       D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict     n/a
+FLAGS    D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+HD       D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+IC       D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict  D+Dict
+
+433 files, 250 distinct, 1 unreadable, 9 family-years incomplete
+=== extract ===
+hd           rows=  96128 unitids=9447
+flags        rows=  96131 unitids=9450
+f2           rows=  23952 unitids=2221
+ef           rows=  85499 unitids=8725
+effy         rows=  92295 unitids=8851
+drvef12      rows=  29752 unitids=6359
+completions  rows=  92340 unitids=8861
+unverified F2 codes: 0
+completions: CIP99 total vs bucket sum, share exact match: 1.0
+=== panel ===
+/Users/solipuram.rohanreddy/Documents/financial_distress_research/src/preprocessing/panel.py:105: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  p["excl_branch_name"] = nm.str.contains(BRANCH_REGEX, regex=True)
+      pnp4_institutions  with_f2  with_fall_enrollment  with_completions  with_effy  finance_child  in_size_band  eligible
+year                                                                                                                      
+2012               1666     1593                  1645              1652       1652            108          1139       853
+2013               1697     1625                  1676              1681       1680            107          1159       861
+2014               1699     1625                  1671              1684       1681            113          1162       861
+2015               1721     1638                  1681              1689       1688            109          1164       867
+2016               1709     1624                  1663              1672       1672            105          1145       858
+2017               1705     1629                  1668              1677       1674            103          1141       852
+2018               1691     1610                  1659              1667       1665            104          1126       844
+2019               1688     1608                  1649              1659       1660            102          1109       836
+2020               1676     1596                  1636              1646       1645            101          1095       829
+2021               1658     1585                  1625              1631       1628             97          1086       829
+2022               1659     1581                  1623              1635       1631             98          1090       833
+2023               1642     1567                  1608              1619       1616             96          1079       830
+2024               1621     1550                  1590              1592       1592             98          1070       819
+2025               1604        0                     0              1585       1582              0          1059         0
+source  completions  drvef12      ef    effy      f2  flags
+year                                                       
+2012         0.9916   0.0000  0.9874  0.9916  0.9562    1.0
+2013         0.9906   0.0000  0.9876  0.9900  0.9576    1.0
+2014         0.9912   0.0000  0.9835  0.9894  0.9564    1.0
+2015         0.9814   0.0000  0.9768  0.9808  0.9518    1.0
+2016         0.9783   0.0000  0.9731  0.9783  0.9503    1.0
+2017         0.9836   0.0000  0.9783  0.9818  0.9554    1.0
+2018         0.9858   0.0000  0.9811  0.9846  0.9521    1.0
+2019         0.9828   0.0000  0.9769  0.9834  0.9526    1.0
+2020         0.9821   0.0000  0.9761  0.9815  0.9523    1.0
+2021         0.9837   0.9819  0.9801  0.9819  0.9560    1.0
+2022         0.9855   0.9831  0.9783  0.9831  0.9530    1.0
+2023         0.9860   0.9842  0.9793  0.9842  0.9543    1.0
+2024         0.9821   0.9821  0.9809  0.9821  0.9562    1.0
+2025         0.9882   0.9863  0.0000  0.9863  0.0000    1.0
+=== events ===
+verified events (PNP 4yr universe): 237; among ever-eligible: 107
+event_type  closure  merger_absorbed
+event_year                          
+2014              4                2
+2015              4                0
+2016              6                2
+2017              3                1
+2018              6                3
+2019              7                2
+2020              7                3
+2021              5                1
+2022              5                3
+2023             11                0
+2024             17                0
+2025              6                3
+2026              5                1
+verification_status
+verified_ipeds_hd              66
+verified_prior_adjudication    24
+verified_completed             17
+candidates among ever-eligible: 54
+=== features ===
+/private/tmp/claude-501/s/727025671960/scratchpad/cleanenv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+year                         2012   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024
+operating_margin             1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+tuition_dependence           1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+log_endowment                0.94  0.948  0.944  0.934  0.944  0.953  0.955  0.957  0.963  0.960  0.954  0.942  0.940
+stem_share                   1.00  1.000  0.998  0.980  0.990  0.995  0.993  0.989  0.993  0.995  0.996  0.987  0.985
+business_share               1.00  1.000  0.998  0.980  0.990  0.995  0.993  0.989  0.993  0.995  0.996  0.987  0.985
+health_share                 1.00  1.000  0.998  0.980  0.990  0.995  0.993  0.989  0.993  0.995  0.996  0.987  0.985
+log_enrollment               1.00  1.000  0.995  0.978  0.988  0.994  0.991  0.988  0.993  0.995  0.994  0.986  0.987
+enroll_decline_streak        1.00  1.000  0.995  0.978  0.988  0.994  0.991  0.988  0.993  0.995  0.994  0.986  0.987
+deficit_streak               1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+net_tuition_per_student      1.00  1.000  0.995  0.978  0.988  0.993  0.991  0.988  0.993  0.995  0.994  0.983  0.987
+core_operating_margin        1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+core_margin_volatility_3y    0.00  0.000  0.992  0.972  0.980  0.986  0.985  0.981  0.987  0.988  0.984  0.978  0.984
+cumulative_core_deficit_3y   0.00  0.000  0.992  0.972  0.980  0.986  0.985  0.981  0.987  0.988  0.984  0.978  0.984
+liabilities_to_assets        1.00  1.000  0.997  0.978  0.990  0.993  0.991  0.988  0.993  0.994  0.994  0.983  0.987
+unrestricted_na_to_expenses  1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+endowment_to_expenses        0.94  0.948  0.944  0.934  0.944  0.953  0.955  0.957  0.963  0.960  0.954  0.942  0.940
+revenue_expense_growth_gap   0.00  0.997  0.997  0.972  0.986  0.989  0.988  0.984  0.990  0.990  0.989  0.983  0.984
+tuition_discount_rate        1.00  1.000  0.997  0.978  0.990  0.993  0.992  0.988  0.993  0.995  0.994  0.983  0.987
+enroll_change_3y             0.00  0.000  0.000  0.969  0.979  0.981  0.981  0.977  0.983  0.984  0.982  0.976  0.979
+first_time_change_1y         0.00  0.976  0.972  0.947  0.962  0.966  0.966  0.962  0.965  0.965  0.966  0.963  0.961
+annual_enrollment_change_1y  0.00  0.997  0.998  0.975  0.986  0.993  0.989  0.986  0.992  0.992  0.992  0.987  0.983
+                               count          mean           50%        min            max
+operating_margin             10878.0      0.038377      0.048180 -44.270191      11.240062
+tuition_dependence           10878.0      0.534121      0.540004  -2.572508       7.384960
+log_endowment                10410.0     17.359436     17.456376   0.000000      22.165194
+stem_share                   10889.0      0.146792      0.103448   0.000000       1.000000
+business_share               10889.0      0.177067      0.161009   0.000000       1.000000
+health_share                 10889.0      0.145970      0.063536   0.000000       1.000000
+log_enrollment               10878.0      7.299494      7.363280   3.737670      10.162693
+enroll_decline_streak        10878.0      1.358246      1.000000   0.000000      12.000000
+deficit_streak               10878.0      0.574095      0.000000   0.000000      12.000000
+net_tuition_per_student      10875.0  15259.800533  13644.952323  33.104442  227673.414634
+core_operating_margin        10878.0     -0.041937     -0.011737  -3.914126       0.961415
+core_margin_volatility_3y     9104.0      0.085201      0.059775   0.000524       2.463845
+cumulative_core_deficit_3y    9104.0     -0.019159     -0.013271  -2.175518      27.086580
+liabilities_to_assets        10876.0      0.319475      0.279752   0.000000      17.668682
+unrestricted_na_to_expenses  10878.0      1.248677      1.025750  -3.376872      22.012439
+endowment_to_expenses        10410.0      1.609808      0.936230   0.000000      28.221830
+revenue_expense_growth_gap    9993.0     -0.007757     -0.007555  -2.714979       2.552390
+tuition_discount_rate        10878.0      0.377778      0.398192   0.000000       0.992515
+enroll_change_3y              8222.0     -0.035687     -0.030635  -2.378002       3.095714
+first_time_change_1y          9756.0     -0.009419     -0.007958  -3.308107       3.135494
+annual_enrollment_change_1y  10007.0     -0.008399     -0.009950  -1.180087       1.770583
+=== labels ===
+lag=1: rows=10817 known2=9987 pos2=182 inst_with_pos=95 prevalence=0.0182
+origin_year   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025  2026
+rows         853.0  853.0  851.0  841.0  843.0  837.0  829.0  822.0  819.0  819.0  815.0  799.0   6.0
+pos            8.0   11.0   10.0   12.0   17.0   16.0   10.0   12.0   19.0   25.0   22.0   14.0   6.0
+unknown2 by origin: {2015: 3, 2016: 3, 2017: 14, 2018: 3, 2019: 3, 2020: 2, 2021: 1, 2024: 2, 2025: 5, 2026: 794}
+lag=0: rows=10904 known2=10875 pos2=181 inst_with_pos=97 prevalence=0.0166
+origin_year   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025
+rows         853.0  861.0  856.0  849.0  848.0  846.0  837.0  827.0  824.0  825.0  828.0  817.0  804.0
+pos            5.0    9.0   11.0   11.0   12.0   17.0   14.0    9.0   13.0   17.0   25.0   24.0   14.0
+unknown2 by origin: {2015: 2, 2016: 13, 2017: 2, 2018: 2, 2019: 2, 2020: 1, 2024: 3, 2025: 4}
+=== experiments_lag1 ===
+                    model            design  n_rows  n_pos  average_precision  pr_auc_trapezoid  roc_auc   brier  recall_top10  inst_capture_top10  mean_per_origin_ap  cv_fold_ap_mean  cv_fold_ap_sd
+0         E1_HGB_baseline    rolling_origin    6583    135             0.1103            0.1062   0.7966  0.0197        0.4444              0.5333              0.1461              NaN            NaN
+1         E2_HGB_enhanced    rolling_origin    6583    135             0.1480            0.1438   0.8684  0.0192        0.5185              0.6133              0.1938              NaN            NaN
+2      E3_Hazard_baseline    rolling_origin    6583    135             0.1216            0.1170   0.8376  0.0197        0.5037              0.6400              0.1898              NaN            NaN
+3      E4_Hazard_enhanced    rolling_origin    6583    135             0.1771            0.1716   0.8759  0.0189        0.6074              0.7467              0.2542              NaN            NaN
+4   E3b_HazardL2_baseline    rolling_origin    6583    135             0.1094            0.1063   0.8298  0.0196        0.5407              0.6800              0.1813              NaN            NaN
+5   E4b_HazardL2_enhanced    rolling_origin    6583    135             0.1648            0.1595   0.8838  0.0188        0.6296              0.7467              0.2672              NaN            NaN
+6         E1_HGB_baseline  grouped_cv_5fold    9981    176             0.1794            0.1764   0.8174  0.0158        0.5057              0.6000                 NaN           0.1960         0.0698
+7         E2_HGB_enhanced  grouped_cv_5fold    9981    176             0.1765            0.1740   0.8886  0.0161        0.6080              0.6842                 NaN           0.2031         0.0569
+8      E3_Hazard_baseline  grouped_cv_5fold    9981    176             0.1199            0.1170   0.8507  0.0169        0.5057              0.6316                 NaN           0.1480         0.0601
+9      E4_Hazard_enhanced  grouped_cv_5fold    9981    176             0.1634            0.1605   0.8789  0.0163        0.5852              0.7158                 NaN           0.1789         0.0665
+10  E3b_HazardL2_baseline  grouped_cv_5fold    9981    176             0.1160            0.1135   0.8515  0.0168        0.5170              0.6421                 NaN           0.1468         0.0608
+11  E4b_HazardL2_enhanced  grouped_cv_5fold    9981    176             0.1380            0.1345   0.8778  0.0166        0.5852              0.7053                 NaN           0.1675         0.0560
+                                                model                   metric      lo      hi      sd  share_positive
+0                                     E1_HGB_baseline        average_precision  0.0704  0.1743  0.0265             NaN
+1                                     E1_HGB_baseline                  roc_auc  0.7448  0.8424  0.0239             NaN
+2                                     E2_HGB_enhanced        average_precision  0.1013  0.2250  0.0306             NaN
+3                                     E2_HGB_enhanced                  roc_auc  0.8394  0.8985  0.0154             NaN
+4                                  E3_Hazard_baseline        average_precision  0.0793  0.1924  0.0285             NaN
+5                                  E3_Hazard_baseline                  roc_auc  0.8031  0.8715  0.0173             NaN
+6                                  E4_Hazard_enhanced        average_precision  0.1161  0.2692  0.0378             NaN
+7                                  E4_Hazard_enhanced                  roc_auc  0.8458  0.9034  0.0148             NaN
+8                               E3b_HazardL2_baseline        average_precision  0.0748  0.1729  0.0242             NaN
+9                               E3b_HazardL2_baseline                  roc_auc  0.7931  0.8647  0.0182             NaN
+10                              E4b_HazardL2_enhanced        average_precision  0.1115  0.2441  0.0345             NaN
+11                              E4b_HazardL2_enhanced                  roc_auc  0.8584  0.9083  0.0129             NaN
+12              E2_HGB_enhanced minus E1_HGB_baseline  delta_average_precision -0.0030  0.0844  0.0217           0.969
+13           E3_Hazard_baseline minus E1_HGB_baseline  delta_average_precision -0.0351  0.0616  0.0237           0.729
+14           E4_Hazard_enhanced minus E1_HGB_baseline  delta_average_precision  0.0078  0.1399  0.0339           0.987
+15        E3b_HazardL2_baseline minus E1_HGB_baseline  delta_average_precision -0.0435  0.0404  0.0210           0.531
+16        E4b_HazardL2_enhanced minus E1_HGB_baseline  delta_average_precision  0.0006  0.1198  0.0306           0.975
+17           E3_Hazard_baseline minus E2_HGB_enhanced  delta_average_precision -0.0753  0.0186  0.0240           0.126
+18           E4_Hazard_enhanced minus E2_HGB_enhanced  delta_average_precision -0.0153  0.0800  0.0254           0.891
+19        E3b_HazardL2_baseline minus E2_HGB_enhanced  delta_average_precision -0.0869  0.0021  0.0233           0.034
+20        E4b_HazardL2_enhanced minus E2_HGB_enhanced  delta_average_precision -0.0252  0.0635  0.0226           0.787
+21        E4_Hazard_enhanced minus E3_Hazard_baseline  delta_average_precision  0.0078  0.1107  0.0259           0.992
+22     E3b_HazardL2_baseline minus E3_Hazard_baseline  delta_average_precision -0.0352  0.0025  0.0097           0.058
+23     E4b_HazardL2_enhanced minus E3_Hazard_baseline  delta_average_precision  0.0051  0.0861  0.0209           0.983
+24     E3b_HazardL2_baseline minus E4_Hazard_enhanced  delta_average_precision -0.1248 -0.0213  0.0274           0.005
+25     E4b_HazardL2_enhanced minus E4_Hazard_enhanced  delta_average_precision -0.0387  0.0070  0.0117           0.115
+26  E4b_HazardL2_enhanced minus E3b_HazardL2_baseline  delta_average_precision  0.0149  0.1008  0.0221           0.998
+   test_origin  hgb_train_rows  hgb_train_pos hgb_train_origins  hazard_train_intervals  hazard_train_events hazard_train_years  test_rows  test_pos
+0         2018            2557             29         2014-2016                    3403                   20          2014-2017        843        17
+1         2019            3398             41         2014-2017                    4247                   28          2014-2018        837        16
+2         2020            4241             58         2014-2018                    5085                   37          2014-2019        829        10
+3         2021            5078             74         2014-2019                    5914                   43          2014-2020        822        12
+4         2022            5907             84         2014-2020                    6736                   47          2014-2021        819        19
+5         2023            6729             96         2014-2021                    7555                   55          2014-2022        819        25
+6         2024            7548            115         2014-2022                    8374                   66          2014-2023        815        22
+7         2025            8367            140         2014-2023                    9191                   80          2014-2024        799        14
+=== experiments_lag0 ===
+                    model            design  n_rows  n_pos  average_precision  pr_auc_trapezoid  roc_auc   brier  recall_top10  inst_capture_top10  mean_per_origin_ap  cv_fold_ap_mean  cv_fold_ap_sd
+0         E1_HGB_baseline    rolling_origin    7456    145             0.1355            0.1315   0.8270  0.0183        0.5379              0.6543              0.1661              NaN            NaN
+1         E2_HGB_enhanced    rolling_origin    7456    145             0.1840            0.1815   0.8787  0.0179        0.5862              0.7407              0.2336              NaN            NaN
+2      E3_Hazard_baseline    rolling_origin    7456    145             0.1369            0.1327   0.8394  0.0188        0.5310              0.6667              0.1884              NaN            NaN
+3      E4_Hazard_enhanced    rolling_origin    7456    145             0.1966            0.1922   0.8835  0.0186        0.6828              0.8148              0.2603              NaN            NaN
+4   E3b_HazardL2_baseline    rolling_origin    7456    145             0.1092            0.1057   0.8267  0.0185        0.5379              0.6543              0.1872              NaN            NaN
+5   E4b_HazardL2_enhanced    rolling_origin    7456    145             0.1799            0.1753   0.8857  0.0179        0.6552              0.7778              0.2812              NaN            NaN
+6         E1_HGB_baseline  grouped_cv_5fold   10875    181             0.1615            0.1587   0.8463  0.0152        0.5635              0.6392                 NaN           0.1886         0.0530
+7         E2_HGB_enhanced  grouped_cv_5fold   10875    181             0.1902            0.1872   0.8836  0.0151        0.6077              0.7216                 NaN           0.2385         0.0943
+8      E3_Hazard_baseline  grouped_cv_5fold   10875    181             0.1513            0.1491   0.8413  0.0154        0.5414              0.6495                 NaN           0.1826         0.0627
+9      E4_Hazard_enhanced  grouped_cv_5fold   10875    181             0.2083            0.2059   0.8757  0.0149        0.6409              0.7629                 NaN           0.2439         0.0752
+10  E3b_HazardL2_baseline  grouped_cv_5fold   10875    181             0.1514            0.1491   0.8469  0.0153        0.5414              0.6495                 NaN           0.1796         0.0587
+11  E4b_HazardL2_enhanced  grouped_cv_5fold   10875    181             0.2033            0.2009   0.8757  0.0148        0.6464              0.7629                 NaN           0.2365         0.0533
+                                                model                   metric      lo      hi      sd  share_positive
+0                                     E1_HGB_baseline        average_precision  0.0927  0.1961  0.0269             NaN
+1                                     E1_HGB_baseline                  roc_auc  0.7772  0.8704  0.0234             NaN
+2                                     E2_HGB_enhanced        average_precision  0.1246  0.2587  0.0343             NaN
+3                                     E2_HGB_enhanced                  roc_auc  0.8427  0.9104  0.0173             NaN
+4                                  E3_Hazard_baseline        average_precision  0.0897  0.2184  0.0336             NaN
+5                                  E3_Hazard_baseline                  roc_auc  0.7997  0.8752  0.0191             NaN
+6                                  E4_Hazard_enhanced        average_precision  0.1342  0.2746  0.0358             NaN
+7                                  E4_Hazard_enhanced                  roc_auc  0.8532  0.9102  0.0148             NaN
+8                               E3b_HazardL2_baseline        average_precision  0.0738  0.1735  0.0253             NaN
+9                               E3b_HazardL2_baseline                  roc_auc  0.7909  0.8623  0.0178             NaN
+10                              E4b_HazardL2_enhanced        average_precision  0.1269  0.2528  0.0331             NaN
+11                              E4b_HazardL2_enhanced                  roc_auc  0.8525  0.9132  0.0154             NaN
+12              E2_HGB_enhanced minus E1_HGB_baseline  delta_average_precision  0.0021  0.0979  0.0243           0.979
+13           E3_Hazard_baseline minus E1_HGB_baseline  delta_average_precision -0.0459  0.0618  0.0281           0.533
+14           E4_Hazard_enhanced minus E1_HGB_baseline  delta_average_precision -0.0035  0.1203  0.0320           0.971
+15        E3b_HazardL2_baseline minus E1_HGB_baseline  delta_average_precision -0.0723  0.0224  0.0235           0.128
+16        E4b_HazardL2_enhanced minus E1_HGB_baseline  delta_average_precision -0.0106  0.0986  0.0290           0.931
+17           E3_Hazard_baseline minus E2_HGB_enhanced  delta_average_precision -0.1025  0.0250  0.0319           0.091
+18           E4_Hazard_enhanced minus E2_HGB_enhanced  delta_average_precision -0.0417  0.0691  0.0280           0.687
+19        E3b_HazardL2_baseline minus E2_HGB_enhanced  delta_average_precision -0.1332 -0.0214  0.0286           0.002
+20        E4b_HazardL2_enhanced minus E2_HGB_enhanced  delta_average_precision -0.0554  0.0489  0.0261           0.464
+21        E4_Hazard_enhanced minus E3_Hazard_baseline  delta_average_precision  0.0039  0.1084  0.0258           0.983
+22     E3b_HazardL2_baseline minus E3_Hazard_baseline  delta_average_precision -0.0661 -0.0049  0.0153           0.006
+23     E4b_HazardL2_enhanced minus E3_Hazard_baseline  delta_average_precision -0.0103  0.0874  0.0241           0.947
+24     E3b_HazardL2_baseline minus E4_Hazard_enhanced  delta_average_precision -0.1383 -0.0399  0.0247           0.000
+25     E4b_HazardL2_enhanced minus E4_Hazard_enhanced  delta_average_precision -0.0380  0.0055  0.0111           0.073
+26  E4b_HazardL2_enhanced minus E3b_HazardL2_baseline  delta_average_precision  0.0291  0.1148  0.0219           1.000
+   test_origin  hgb_train_rows  hgb_train_pos hgb_train_origins  hazard_train_intervals  hazard_train_events hazard_train_years  test_rows  test_pos
+0         2017            2570             25         2013-2015                    3422                   16          2013-2016        848        12
+1         2018            3419             36         2013-2016                    4271                   20          2013-2017        846        17
+2         2019            4267             48         2013-2017                    5117                   28          2013-2018        837        14
+3         2020            5113             65         2013-2018                    5954                   36          2013-2019        827         9
+4         2021            5950             79         2013-2019                    6781                   41          2013-2020        824        13
+5         2022            6777             88         2013-2020                    7605                   46          2013-2021        825        17
+6         2023            7601            101         2013-2021                    8430                   52          2013-2022        828        25
+7         2024            8426            118         2013-2022                    9258                   63          2013-2023        817        24
+8         2025            9254            143         2013-2023                   10077                   79          2013-2024        804        14
+=== interpret ===
+intervals=10788 events=94 years=2014-2026
+E3_baseline converged: True llf: -434.23 AIC: 892.5
+                          coef  odds_ratio  or_ci_low  or_ci_high  p_value
+const                   -5.714       0.003      0.002       0.005    0.000
+time_trend_per_5y       -0.013       0.987      0.702       1.388    0.941
+operating_margin        -0.579       0.560      0.466       0.673    0.000
+tuition_dependence      -0.155       0.856      0.659       1.112    0.244
+log_endowment           -0.414       0.661      0.532       0.821    0.000
+stem_share              -0.300       0.741      0.426       1.288    0.287
+business_share           0.086       1.090      0.887       1.339    0.414
+health_share             0.083       1.086      0.880       1.341    0.441
+log_enrollment          -0.592       0.553      0.426       0.718    0.000
+enroll_decline_streak    0.321       1.379      1.159       1.642    0.000
+deficit_streak           0.282       1.326      1.149       1.530    0.000
+net_tuition_per_student  0.162       1.175      0.912       1.515    0.212
+E4_enhanced converged: True llf: -389.1 AIC: 824.2
+                              coef  odds_ratio  or_ci_low  or_ci_high  p_value
+const                       -7.035       0.001      0.000       0.002    0.000
+time_trend_per_5y            0.135       1.144      0.788       1.661    0.478
+operating_margin            -0.600       0.549      0.340       0.886    0.014
+tuition_dependence          -0.041       0.960      0.679       1.356    0.815
+log_endowment                0.090       1.094      0.754       1.587    0.636
+stem_share                  -0.120       0.887      0.558       1.411    0.613
+business_share               0.035       1.036      0.800       1.341    0.789
+health_share                 0.083       1.087      0.840       1.406    0.526
+log_enrollment              -0.603       0.547      0.401       0.745    0.000
+enroll_decline_streak        0.102       1.108      0.861       1.424    0.425
+deficit_streak               0.035       1.036      0.875       1.226    0.683
+net_tuition_per_student      0.025       1.025      0.775       1.356    0.861
+core_operating_margin        0.006       1.006      0.577       1.754    0.983
+core_margin_volatility_3y   -0.072       0.931      0.743       1.165    0.531
+cumulative_core_deficit_3y  -0.453       0.636      0.395       1.023    0.062
+liabilities_to_assets       -0.085       0.918      0.702       1.202    0.535
+unrestricted_na_to_expenses -1.041       0.353      0.205       0.609    0.000
+endowment_to_expenses       -2.492       0.083      0.020       0.348    0.001
+revenue_expense_growth_gap   0.184       1.202      0.859       1.681    0.283
+tuition_discount_rate        0.172       1.187      0.909       1.550    0.207
+enroll_change_3y            -0.326       0.722      0.564       0.925    0.010
+first_time_change_1y        -0.089       0.915      0.776       1.078    0.289
+annual_enrollment_change_1y -0.094       0.911      0.757       1.095    0.321
+                   feature  mean_abs_shap  mean_shap_sign_corr  permutation_ap_drop_in_sample
+2            log_endowment         0.7238              -0.8945                         0.3916
+0         operating_margin         0.5048              -0.8907                         0.3497
+6           log_enrollment         0.4478              -0.9302                         0.1494
+3               stem_share         0.3128              -0.4528                         0.1737
+9  net_tuition_per_student         0.2707               0.5930                         0.1804
+1       tuition_dependence         0.1693              -0.7619                         0.1123
+7    enroll_decline_streak         0.1669               0.8648                         0.1210
+5             health_share         0.1635               0.6566                         0.0807
+4           business_share         0.0612               0.3050                         0.0521
+8           deficit_streak         0.0480               0.7586                         0.0408
+                        feature  mean_abs_shap  mean_shap_sign_corr  permutation_ap_drop_in_sample
+14  unrestricted_na_to_expenses         0.5471              -0.8354                         0.2234
+15        endowment_to_expenses         0.3871              -0.7698                         0.0656
+2                 log_endowment         0.3315              -0.8823                         0.1597
+6                log_enrollment         0.2994              -0.9282                         0.0771
+18             enroll_change_3y         0.2425              -0.8950                         0.1103
+12   cumulative_core_deficit_3y         0.2282              -0.8265                         0.0694
+3                    stem_share         0.2143              -0.5377                         0.1270
+10        core_operating_margin         0.2066              -0.7978                         0.0402
+19         first_time_change_1y         0.1981              -0.3403                         0.0756
+9       net_tuition_per_student         0.1862               0.5335                         0.1323
+17        tuition_discount_rate         0.1289               0.6359                         0.1036
+11    core_margin_volatility_3y         0.1213               0.6955                         0.0235
+13        liabilities_to_assets         0.1194               0.6150                         0.0710
+4                business_share         0.1010              -0.2466                         0.0540
+0              operating_margin         0.0782              -0.8083                         0.0147
+20  annual_enrollment_change_1y         0.0761              -0.7456                         0.0245
+7         enroll_decline_streak         0.0699               0.6959                         0.0572
+5                  health_share         0.0696               0.7939                         0.0344
+1            tuition_dependence         0.0463              -0.2232                         0.0207
+16   revenue_expense_growth_gap         0.0230               0.2534                         0.0149
+8                deficit_streak         0.0086               0.5354                        -0.0008
+=== ablation_lag0 ===
+ablation_overlap_lag0_20261214_000850
+                                             model  average_precision  mean_per_origin_ap   roc_auc
+0                       E1_cutoff_O-2_(this_study)           0.135457            0.166056  0.826984
+1  E1_cutoff_O-1_(prior_study,_overlapping_labels)           0.206918            0.240783  0.864729
+                                                                              model                   metric        lo        hi        sd  share_positive
+0                                                        E1_cutoff_O-2_(this_study)        average_precision  0.092684  0.196130  0.026899             NaN
+1                                                        E1_cutoff_O-2_(this_study)                  roc_auc  0.777220  0.870369  0.023445             NaN
+2                                   E1_cutoff_O-1_(prior_study,_overlapping_labels)        average_precision  0.141068  0.287950  0.038001             NaN
+3                                   E1_cutoff_O-1_(prior_study,_overlapping_labels)                  roc_auc  0.824185  0.900394  0.019588             NaN
+4  E1_cutoff_O-1_(prior_study,_overlapping_labels) minus E1_cutoff_O-2_(this_study)  delta_average_precision  0.041402  0.104581  0.016159             1.0
+=== ablation_lag1 ===
+ablation_overlap_lag1_20261214_000906
+                                             model  average_precision  mean_per_origin_ap   roc_auc
+0                       E1_cutoff_O-2_(this_study)           0.110346            0.146070  0.796642
+1  E1_cutoff_O-1_(prior_study,_overlapping_labels)           0.182124            0.221337  0.849700
+                                                                              model                   metric        lo        hi        sd  share_positive
+0                                                        E1_cutoff_O-2_(this_study)        average_precision  0.070350  0.174298  0.026501             NaN
+1                                                        E1_cutoff_O-2_(this_study)                  roc_auc  0.744804  0.842409  0.023885             NaN
+2                                   E1_cutoff_O-1_(prior_study,_overlapping_labels)        average_precision  0.120890  0.267709  0.037502             NaN
+3                                   E1_cutoff_O-1_(prior_study,_overlapping_labels)                  roc_auc  0.806955  0.888617  0.019931             NaN
+4  E1_cutoff_O-1_(prior_study,_overlapping_labels) minus E1_cutoff_O-2_(this_study)  delta_average_precision  0.041125  0.110901  0.018080             1.0
+=== error_analysis ===
+                model  flagged_negative_rows  flagged_negative_institutions  of_which_later_event_outside_window  of_which_no_event_through_analysis_date  event_institutions  captured_A_in_window  captured_B_any_prior
+0     E1_HGB_baseline                    601                            258                                   32                                      226                  75                    40                    47
+1     E2_HGB_enhanced                    591                            252                                   37                                      215                  75                    46                    56
+2  E3_Hazard_baseline                    593                            250                                   37                                      213                  75                    48                    55
+3  E4_Hazard_enhanced                    579                            221                                   37                                      184                  75                    56                    60
+                                            quantity  prior_study_frozen_2026_08_07  this_study_lag0  this_study_lag1_primary                                                                                              note
+0                       Institution-years (universe)                     10762.0000              NaN                      NaN                                        Prior: all panel rows to cutoff 2022; here: evaluated rows
+1  Grouped 5-fold CV average precision, HGB baseline                         0.1710         0.161549                 0.179357                           Pooled out-of-fold AP. Grouped CV mixes calendar years (not a forecast)
+2    Rolling-origin mean per-origin AP, HGB baseline                         0.2385         0.166056                 0.146070  Prior design trained on labels overlapping the test window; different origins (prior: 2019-2023)
+3      Out-of-time AP (prior: single 2023 test year)                         0.3357              NaN                      NaN                                     No single-year equivalent reported here; see per-origin table
+4         Institution capture, top 10%, HGB baseline                         0.6875         0.654321                 0.533333      Prior: pooled across grouped-CV predictions; here: yearly watch lists in rolling-origin test
+5     Rolling-origin pooled AP, Hazard enhanced (E4)                            NaN         0.196615                 0.177100                                                                                 New in this study
+=== figures ===
+figures written: 15
+=== tests ===
+...................................                                      [100%]
+=============================== warnings summary ===============================
+tests/test_pipeline.py::test_ratio_and_streak_features
+tests/test_pipeline.py::test_rolling_features_do_not_use_future
+tests/test_pipeline.py::test_rolling_features_do_not_use_future
+tests/test_pipeline.py::test_gap_breaks_lags
+  /private/tmp/claude-501/s/727025671960/scratchpad/cleanenv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+    var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 4 warnings in 2.24s
+=== app ===
+/Users/solipuram.rohanreddy/Documents/financial_distress_research/deliverables/financial_distress_study.html (4.4 MB)
+/Users/solipuram.rohanreddy/Documents/financial_distress_research/deliverables/financial_distress_study_bundle.zip (362 files, 33.4 MB)

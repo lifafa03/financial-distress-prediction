@@ -1,0 +1,139 @@
+{
+  "run_id": "controlled_variants_lag1_20261214_001421",
+  "based_on": "lag1_20261214_000632",
+  "test_origins": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "bootstrap_B": 1000,
+  "seed": 42,
+  "groups": {
+    "A0_baseline": [],
+    "A1_profitability": [
+      "core_operating_margin",
+      "core_margin_volatility_3y",
+      "cumulative_core_deficit_3y"
+    ],
+    "A2_balance_sheet": [
+      "liabilities_to_assets",
+      "unrestricted_na_to_expenses",
+      "endowment_to_expenses"
+    ],
+    "A3_growth_pricing": [
+      "revenue_expense_growth_gap",
+      "tuition_discount_rate"
+    ],
+    "A4_demand": [
+      "enroll_change_3y",
+      "first_time_change_1y",
+      "annual_enrollment_change_1y"
+    ],
+    "A5_all21": [
+      "core_operating_margin",
+      "core_margin_volatility_3y",
+      "cumulative_core_deficit_3y",
+      "liabilities_to_assets",
+      "unrestricted_na_to_expenses",
+      "endowment_to_expenses",
+      "revenue_expense_growth_gap",
+      "tuition_discount_rate",
+      "enroll_change_3y",
+      "first_time_change_1y",
+      "annual_enrollment_change_1y"
+    ]
+  },
+  "sensitivity": {
+    "E4_P0_primary": {
+      "model": "hazard",
+      "n_features": 21,
+      "prep": [
+        0.01,
+        0.99
+      ],
+      "data": "primary"
+    },
+    "E4_P1_no_winsor": {
+      "model": "hazard",
+      "n_features": 21,
+      "prep": null,
+      "data": "primary"
+    },
+    "E4_P2_winsor_0.5_99.5": {
+      "model": "hazard",
+      "n_features": 21,
+      "prep": [
+        0.005,
+        0.995
+      ],
+      "data": "primary"
+    },
+    "E4_P3_endowment_A_as_zero": {
+      "model": "hazard",
+      "n_features": 21,
+      "prep": [
+        0.01,
+        0.99
+      ],
+      "data": "endow_A_zero"
+    },
+    "E1_P0_primary": {
+      "model": "hgb",
+      "n_features": 10,
+      "prep": [
+        0.01,
+        0.99
+      ],
+      "data": "primary"
+    },
+    "E1_P1_no_winsor": {
+      "model": "hgb",
+      "n_features": 10,
+      "prep": null,
+      "data": "primary"
+    },
+    "E1_P2_winsor_0.5_99.5": {
+      "model": "hgb",
+      "n_features": 10,
+      "prep": [
+        0.005,
+        0.995
+      ],
+      "data": "primary"
+    },
+    "E1_P3_endowment_A_as_zero": {
+      "model": "hgb",
+      "n_features": 10,
+      "prep": [
+        0.01,
+        0.99
+      ],
+      "data": "endow_A_zero"
+    }
+  },
+  "reproduction_checks": {
+    "A5_all21": {
+      "max_abs_risk_diff": 0.0,
+      "same_rows": true
+    },
+    "A0_baseline": {
+      "max_abs_risk_diff": 0.0,
+      "same_rows": true
+    },
+    "E4_P0_primary": {
+      "max_abs_risk_diff": 0.0,
+      "same_rows": true
+    },
+    "E1_P0_primary": {
+      "max_abs_risk_diff": 0.0,
+      "same_rows": true
+    }
+  },
+  "purpose": "exploratory; not used for selection (D-34)",
+  "created": "2026-12-14T00:14:55.862343"
+}

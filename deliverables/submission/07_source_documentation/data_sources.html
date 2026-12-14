@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Data sources</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Data Sources</h1>
+<p>All sources are public. No paid services were used. Original downloads in <code>~/Downloads</code> were never
+modified; canonical copies live under <code>data/raw/</code> and their SHA-256 hashes are in
+<code>data/manifests/dataset_inventory.csv</code>.</p>
+<h2>1. IPEDS (National Center for Education Statistics)</h2>
+<p>Downloaded from the IPEDS Data Center complete data files. The exact URL of every file is recorded in
+the two acquisition manifests (<code>data/manifests/IPEDS_2012_2022_manifest.json</code>,
+<code>data/manifests/IPEDS_2023_2025_manifest.json</code>).
+- 2012–2022: <code>https://nces.ed.gov/ipeds/datacenter/data/&lt;FILE&gt;.zip</code>
+- 2023–2025: <code>https://nces.ed.gov/ipeds/complete-data-files/&lt;FILE&gt;.zip</code></p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Survey component</th>
+<th>Files used</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HD</td>
+<td>Institutional characteristics: directory</td>
+<td>HD2012–HD2025</td>
+<td>Control, level, name, state, <code>CLOSEDAT</code>, <code>NEWID</code>, <code>INSTCAT</code>, presence in the universe</td>
+</tr>
+<tr>
+<td>IC</td>
+<td>Institutional characteristics</td>
+<td>IC2012–IC2025</td>
+<td>Audited; not used as a model feature</td>
+</tr>
+<tr>
+<td>FLAGS</td>
+<td>Response status</td>
+<td>FLAGS2012–FLAGS2025</td>
+<td><code>PRCH_F</code> (parent/child finance reporting), form type</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Finance, FASB (private nonprofit)</td>
+<td>F1112_F2 … F2324_F2 (FY2012–FY2024)</td>
+<td>Revenue, expenses, balance sheet, endowment</td>
+</tr>
+<tr>
+<td>EF_A</td>
+<td>Fall enrollment by level</td>
+<td>EF2012A–EF2024A</td>
+<td>Fall headcount, first-time students</td>
+</tr>
+<tr>
+<td>EFFY</td>
+<td>12-month unduplicated headcount</td>
+<td>EFFY2012–EFFY2025</td>
+<td>Annual enrollment change</td>
+</tr>
+<tr>
+<td>DRVEF12</td>
+<td>Derived 12-month enrollment</td>
+<td>DRVEF122021–DRVEF122025</td>
+<td>Audited; too short to use as a feature</td>
+</tr>
+<tr>
+<td>C_A</td>
+<td>Completions by CIP and award level</td>
+<td>C2012_A–C2025_A</td>
+<td>Program mix (STEM, business, health shares)</td>
+</tr>
+</tbody>
+</table>
+<p>The release metadata (<code>IPEDS202425Tablesdoc.xlsx</code>, sheet <code>tables24</code>) confirms that F2324_F2 and EF2024A
+are <strong>provisional</strong> releases. FY2025 finance and fall 2025 enrollment were not listed as released on the
+NCES schedule when checked (14 December 2026). NCES IPEDS Data Release Schedule
+(https://nces.ed.gov/ipeds/survey-components/data-release-schedule): The current schedule shows one date per collection year (its latest status). For the Spring
+collection (finance, fall enrollment) it lists one provisional release, 2024-25 (FY2024, fall 2024):
+6 January 2026, and final releases for 2018-19 (FY2018): 2 February 2021; 2019-20: 10 November 2021;
+2020-21: 17 November 2022; 2021-22: 12 December 2023; 2022-23: 5 December 2024; 2023-24: 6 January
+2026. The provisional-release memos for 2018-19 to 2024-25 give collection periods but no release
+dates. Earlier provisional release dates were therefore <strong>not verified</strong> (D-37).
+This motivates the primary design's one-year information lag (D-03), an approximate publication-lag
+convention described as a publication-lag-adjusted retrospective evaluation (D-28, D-37); the values
+used are mostly final releases.</p>
+<p><strong>Accounting standard (D-38).</strong> NACUBO/NCES, <em>Crosswalk of ASU 2016-14 (new reporting model) to IPEDS
+Finance Survey for FY17 through FY19</em> (https://nces.ed.gov/ipeds/pdf/Crosswalk_FASB_ASU201614.pdf), and
+the IPEDS F2 survey packages for 2017-18, 2018-19, 2019-20 and 2023-24
+(https://nces.ed.gov/ipeds/use-the-data/download-survey-material/), were read for the definition of
+line A04.</p>
+<p>Dictionaries (<code>*_Dict.zip</code>) were used for every variable mapping. Each variable code's title was
+checked against each year's dictionary (<code>reports/variable_dictionary.csv</code>).</p>
+<h2>2. Prior research (Nischal)</h2>
+<p>Copied from <code>~/Downloads/college_project/</code> into <code>data/raw/prior_research/</code>:
+- the paper <em>Predicting Closure and Merger Risk in U.S. Private Nonprofit Colleges: An Interpretable
+  Early-Warning System</em> (PDF) and README;
+- 11 notebooks (Steps 1–8 and the dashboard);
+- dated panels (2026-08-07, 2026-10-16) and frozen results (<code>table1.json</code>, <code>risk_scores.parquet</code>);
+- reference files: <code>label_adjudication_worksheet.csv</code>, <code>closure_overrides.csv</code>,
+  <code>closures_recent_seed.csv</code>, <code>teachout_ground_truth*.csv</code>, <code>stem_cip_dhs.csv</code> (DHS STEM CIP list),
+  <code>fsa_closed_raw.xlsx</code>, <code>financialhealth_jun26.xlsx</code>, <code>relaffil.parquet</code>, <code>wiche_hs_grads.xlsx</code>.</p>
+<p>Used for:
+- reconstructing the baseline features;
+- the curated structural exclusions;
+- cited event adjudications (layer 2 of the event hierarchy);
+- the comparison numbers.</p>
+<p>The prior study's own Kelchen closure-list copy (<code>closures_sep24.xlsx</code>) was not present locally.</p>
+<h2>3. External event verification (layer 3)</h2>
+<p><code>data/raw/closures_mergers/external_event_verification.csv</code> records each event checked against
+public sources for this study. Every completed event has a source URL:</p>
+<table>
+<thead>
+<tr>
+<th>Institution</th>
+<th>Event</th>
+<th>Effective date</th>
+<th>Confidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Union Institute &amp; University</td>
+<td>closure</td>
+<td>2024-06-30</td>
+<td>high</td>
+<td><a href="https://www.wvxu.org/education/2024-06-20/union-institute-university-closes">WVXU</a></td>
+</tr>
+<tr>
+<td>Northland College</td>
+<td>closure</td>
+<td>2025-05-31</td>
+<td>high</td>
+<td><a href="https://www.northland.edu/news/northland-college-board-of-trustees-votes-to-close-the-college-at-end-of-academic-year">Northland College</a></td>
+</tr>
+<tr>
+<td>Fontbonne University</td>
+<td>closure</td>
+<td>2025-08-15</td>
+<td>high</td>
+<td><a href="https://www.highereddive.com/news/fontbonne-university-to-close-in-2025/710065/">Higher Ed Dive</a></td>
+</tr>
+<tr>
+<td>St. Andrews University</td>
+<td>closure</td>
+<td>2025-05-05</td>
+<td>high</td>
+<td><a href="https://sa.edu/closure">St. Andrews</a></td>
+</tr>
+<tr>
+<td>Eastern Nazarene College</td>
+<td>closure</td>
+<td>2025-05-31</td>
+<td>medium</td>
+<td><a href="https://mvnu.edu/enc/">MVNU</a></td>
+</tr>
+<tr>
+<td>Limestone University</td>
+<td>closure</td>
+<td>2025-05-31</td>
+<td>high</td>
+<td><a href="https://www.limestone.edu/node/52496">Limestone</a></td>
+</tr>
+<tr>
+<td>The King's College</td>
+<td>closure</td>
+<td>2023-08-31</td>
+<td>medium</td>
+<td><a href="https://www.highereddive.com/news/the-kings-college-closes-after-2-years-without-classes/752976/">Higher Ed Dive</a></td>
+</tr>
+<tr>
+<td>Bacone College</td>
+<td>closure</td>
+<td>2024-06-30 (year precision)</td>
+<td>medium</td>
+<td><a href="https://www.highereddive.com/news/bacone-college-shut-down-after-145-years-what-went-wrong/752742/">Higher Ed Dive</a></td>
+</tr>
+<tr>
+<td>Anna Maria College</td>
+<td>closure</td>
+<td>2026-05-10</td>
+<td>high</td>
+<td><a href="https://annamaria.edu/transition/">Anna Maria College</a></td>
+</tr>
+<tr>
+<td>Lourdes University</td>
+<td>closure</td>
+<td>2026-05-31</td>
+<td>high</td>
+<td><a href="https://www.highereddive.com/news/lourdes-university-ohio-closure/812164/">Higher Ed Dive</a></td>
+</tr>
+<tr>
+<td>Siena Heights University</td>
+<td>closure</td>
+<td>2026-05-31</td>
+<td>high</td>
+<td><a href="https://www.sienaheights.edu/siena-heights-university-announces-closure/">Siena Heights</a></td>
+</tr>
+<tr>
+<td>Trinity Christian College</td>
+<td>closure</td>
+<td>2026-05-31</td>
+<td>high</td>
+<td><a href="https://www.cbsnews.com/chicago/news/trinity-christian-college-palos-heights-closing">CBS Chicago</a></td>
+</tr>
+<tr>
+<td>University of Valley Forge</td>
+<td>closure</td>
+<td>2026-08-26</td>
+<td>high</td>
+<td><a href="https://www.msche.org/institutions/university-of-valley-forge-frequently-asked-questions-faq/">MSCHE</a></td>
+</tr>
+<tr>
+<td>Marymount Manhattan College</td>
+<td>merger (absorbed)</td>
+<td>2026-07-09</td>
+<td>high</td>
+<td><a href="https://news.northeastern.edu/2026/07/10/new-york-city-campus-launch/">Northeastern</a></td>
+</tr>
+<tr>
+<td>Peirce College</td>
+<td>merger (absorbed)</td>
+<td>2025-06-30</td>
+<td>medium</td>
+<td><a href="https://www.lackawanna.edu/lackawanna-peirce">Lackawanna College</a></td>
+</tr>
+<tr>
+<td>Cornish College of the Arts</td>
+<td>merger (absorbed)</td>
+<td>2025-06-02</td>
+<td>high</td>
+<td><a href="https://www.seattleu.edu/newsroom/2025/cornish-at-su-is-here.php">Seattle University</a></td>
+</tr>
+<tr>
+<td>Marlboro College</td>
+<td>merger (absorbed)</td>
+<td>2020-07-23</td>
+<td>high</td>
+<td><a href="https://today.emerson.edu/2020/07/23/emerson-college-and-marlboro-college-alliance-completed">Emerson College</a></td>
+</tr>
+</tbody>
+</table>
+<p>Announced but not completed at the analysis date. These are <strong>not</strong> positives (decision D-08):
+- Hampshire College, closure effective 2026-12-31 (<a href="https://hampshire.edu/closure-information">Hampshire College</a>);
+- Queens University of Charlotte, merger with Elon (<a href="https://www.elon.edu/u/news/2026/09/23/elon-and-queens-announce-four-pledges-to-charlotte-unveil-queens-college-name-and-structure/">Elon University</a>).</p>
+<p>Unverified: Reformed University and NationsUniversity. No source was found; both are censored.</p>
+<h2>4. Literature cited</h2>
+<p>Only works that were actually consulted, or that are cited in the prior paper and named as such, are
+listed. See <code>reports/final_research_report.md</code> §17.</p>
+<h2>5. Not used</h2>
+<ul>
+<li><strong>Federal regulatory data</strong> (heightened cash monitoring, financial-responsibility composite scores).
+  Only a single current snapshot (<code>financialhealth_jun26.xlsx</code>) is available locally. Point-in-time
+  history could not be assembled and validated, so E5 was not run (decision D-22).</li>
+<li><strong>DRVEF12:</strong> available only for 2021–2025.</li>
+</ul></body></html>

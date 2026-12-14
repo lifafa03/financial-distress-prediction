@@ -1,0 +1,668 @@
+block,canonical_field,ipeds_code,file_year,source_file,member,dictionary_title,in_data,title_verified,n_rows,n_nonmissing,note,coverage_pct_all_rows
+HD,institution_name,INSTNM,2012,HD2012,hd2012.csv,Institution (entity) name,True,True,7735,7735,,100.0
+HD,state,STABBR,2012,HD2012,hd2012.csv,State abbreviation,True,True,7735,7735,,100.0
+HD,opeid,OPEID,2012,HD2012,hd2012.csv,Office of Postsecondary Education (OPE) ID Number,True,True,7735,7735,,100.0
+HD,institution_control,CONTROL,2012,HD2012,hd2012.csv,Control of institution,True,True,7735,7735,,100.0
+HD,institution_level,ICLEVEL,2012,HD2012,hd2012.csv,Level of institution,True,True,7735,7735,,100.0
+HD,institution_sector,SECTOR,2012,HD2012,hd2012.csv,Sector of institution,True,True,7735,7735,,100.0
+HD,operating_status,CYACTIVE,2012,HD2012,hd2012.csv,Institution is active in current year,True,True,7735,7735,,100.0
+HD,closure_date,CLOSEDAT,2012,HD2012,hd2012.csv,Date institution closed,True,True,7735,7735,,100.0
+HD,successor_unitid,NEWID,2012,HD2012,hd2012.csv,UNITID for merged schools,True,True,7735,7735,,100.0
+HD,deletion_year,DEATHYR,2012,HD2012,hd2012.csv,Year institution was deleted from IPEDS,True,True,7735,7735,,100.0
+HD,postsecondary,POSTSEC,2012,HD2012,hd2012.csv,Primarily postsecondary indicator,True,True,7735,7735,,100.0
+HD,institution_category,INSTCAT,2012,HD2012,hd2012.csv,Institutional category,True,True,7735,7735,,100.0
+HD,degree_granting,DEGGRANT,2012,HD2012,hd2012.csv,Degree-granting status,True,True,7735,7735,,100.0
+HD,highest_level_offered,HLOFFER,2012,HD2012,hd2012.csv,Highest level of offering,True,True,7735,7735,,100.0
+HD,medical_degree,MEDICAL,2012,HD2012,hd2012.csv,Institution grants a medical degree,True,True,7735,7735,,100.0
+HD,system_code,F1SYSCOD,2012,HD2012,hd2012.csv,,False,False,7735,0,,0.0
+HD,institution_name,INSTNM,2013,HD2013,hd2013.csv,Institution (entity) name,True,True,7764,7764,,100.0
+HD,state,STABBR,2013,HD2013,hd2013.csv,State abbreviation,True,True,7764,7764,,100.0
+HD,opeid,OPEID,2013,HD2013,hd2013.csv,Office of Postsecondary Education (OPE) ID Number,True,True,7764,7764,,100.0
+HD,institution_control,CONTROL,2013,HD2013,hd2013.csv,Control of institution,True,True,7764,7764,,100.0
+HD,institution_level,ICLEVEL,2013,HD2013,hd2013.csv,Level of institution,True,True,7764,7764,,100.0
+HD,institution_sector,SECTOR,2013,HD2013,hd2013.csv,Sector of institution,True,True,7764,7764,,100.0
+HD,operating_status,CYACTIVE,2013,HD2013,hd2013.csv,Institution is active in current year,True,True,7764,7764,,100.0
+HD,closure_date,CLOSEDAT,2013,HD2013,hd2013.csv,Date institution closed,True,True,7764,7764,,100.0
+HD,successor_unitid,NEWID,2013,HD2013,hd2013.csv,UNITID for merged schools,True,True,7764,7764,,100.0
+HD,deletion_year,DEATHYR,2013,HD2013,hd2013.csv,Year institution was deleted from IPEDS,True,True,7764,7764,,100.0
+HD,postsecondary,POSTSEC,2013,HD2013,hd2013.csv,Primarily postsecondary indicator,True,True,7764,7764,,100.0
+HD,institution_category,INSTCAT,2013,HD2013,hd2013.csv,Institutional category,True,True,7764,7764,,100.0
+HD,degree_granting,DEGGRANT,2013,HD2013,hd2013.csv,Degree-granting status,True,True,7764,7764,,100.0
+HD,highest_level_offered,HLOFFER,2013,HD2013,hd2013.csv,Highest level of offering,True,True,7764,7764,,100.0
+HD,medical_degree,MEDICAL,2013,HD2013,hd2013.csv,Institution grants a medical degree,True,True,7764,7764,,100.0
+HD,system_code,F1SYSCOD,2013,HD2013,hd2013.csv,Identification number of multi-institution or multi-campus organization,True,True,7764,7764,,100.0
+HD,institution_name,INSTNM,2014,HD2014,hd2014.csv,Institution (entity) name,True,True,7687,7687,,100.0
+HD,state,STABBR,2014,HD2014,hd2014.csv,State abbreviation,True,True,7687,7687,,100.0
+HD,opeid,OPEID,2014,HD2014,hd2014.csv,Office of Postsecondary Education (OPE) ID Number,True,True,7687,7687,,100.0
+HD,institution_control,CONTROL,2014,HD2014,hd2014.csv,Control of institution,True,True,7687,7687,,100.0
+HD,institution_level,ICLEVEL,2014,HD2014,hd2014.csv,Level of institution,True,True,7687,7687,,100.0
+HD,institution_sector,SECTOR,2014,HD2014,hd2014.csv,Sector of institution,True,True,7687,7687,,100.0
+HD,operating_status,CYACTIVE,2014,HD2014,hd2014.csv,Institution is active in current year,True,True,7687,7687,,100.0
+HD,closure_date,CLOSEDAT,2014,HD2014,hd2014.csv,Date institution closed,True,True,7687,7687,,100.0
+HD,successor_unitid,NEWID,2014,HD2014,hd2014.csv,UNITID for merged schools,True,True,7687,7687,,100.0
+HD,deletion_year,DEATHYR,2014,HD2014,hd2014.csv,Year institution was deleted from IPEDS,True,True,7687,7687,,100.0
+HD,postsecondary,POSTSEC,2014,HD2014,hd2014.csv,Primarily postsecondary indicator,True,True,7687,7687,,100.0
+HD,institution_category,INSTCAT,2014,HD2014,hd2014.csv,Institutional category,True,True,7687,7687,,100.0
+HD,degree_granting,DEGGRANT,2014,HD2014,hd2014.csv,Degree-granting status,True,True,7687,7687,,100.0
+HD,highest_level_offered,HLOFFER,2014,HD2014,hd2014.csv,Highest level of offering,True,True,7687,7687,,100.0
+HD,medical_degree,MEDICAL,2014,HD2014,hd2014.csv,Institution grants a medical degree,True,True,7687,7687,,100.0
+HD,system_code,F1SYSCOD,2014,HD2014,hd2014.csv,Identification number of multi-institution or multi-campus organization,True,True,7687,7687,,100.0
+HD,institution_name,INSTNM,2015,HD2015,hd2015.csv,Institution (entity) name,True,True,7647,7647,,100.0
+HD,state,STABBR,2015,HD2015,hd2015.csv,State abbreviation,True,True,7647,7647,,100.0
+HD,opeid,OPEID,2015,HD2015,hd2015.csv,Office of Postsecondary Education (OPE) ID Number,True,True,7647,7647,,100.0
+HD,institution_control,CONTROL,2015,HD2015,hd2015.csv,Control of institution,True,True,7647,7647,,100.0
+HD,institution_level,ICLEVEL,2015,HD2015,hd2015.csv,Level of institution,True,True,7647,7647,,100.0
+HD,institution_sector,SECTOR,2015,HD2015,hd2015.csv,Sector of institution,True,True,7647,7647,,100.0
+HD,operating_status,CYACTIVE,2015,HD2015,hd2015.csv,Institution is active in current year,True,True,7647,7647,,100.0
+HD,closure_date,CLOSEDAT,2015,HD2015,hd2015.csv,Date institution closed,True,True,7647,7647,,100.0
+HD,successor_unitid,NEWID,2015,HD2015,hd2015.csv,UNITID for merged schools,True,True,7647,7647,,100.0
+HD,deletion_year,DEATHYR,2015,HD2015,hd2015.csv,Year institution was deleted from IPEDS,True,True,7647,7647,,100.0
+HD,postsecondary,POSTSEC,2015,HD2015,hd2015.csv,Primarily postsecondary indicator,True,True,7647,7647,,100.0
+HD,institution_category,INSTCAT,2015,HD2015,hd2015.csv,Institutional category,True,True,7647,7647,,100.0
+HD,degree_granting,DEGGRANT,2015,HD2015,hd2015.csv,Degree-granting status,True,True,7647,7647,,100.0
+HD,highest_level_offered,HLOFFER,2015,HD2015,hd2015.csv,Highest level of offering,True,True,7647,7647,,100.0
+HD,medical_degree,MEDICAL,2015,HD2015,hd2015.csv,Institution grants a medical degree,True,True,7647,7647,,100.0
+HD,system_code,F1SYSCOD,2015,HD2015,hd2015.csv,Identification number of multi-institution or multi-campus organization,True,True,7647,7647,,100.0
+HD,institution_name,INSTNM,2016,HD2016,hd2016.csv,Institution (entity) name,True,True,7521,7521,,100.0
+HD,state,STABBR,2016,HD2016,hd2016.csv,State abbreviation,True,True,7521,7521,,100.0
+HD,opeid,OPEID,2016,HD2016,hd2016.csv,Office of Postsecondary Education (OPE) ID Number,True,True,7521,7521,,100.0
+HD,institution_control,CONTROL,2016,HD2016,hd2016.csv,Control of institution,True,True,7521,7521,,100.0
+HD,institution_level,ICLEVEL,2016,HD2016,hd2016.csv,Level of institution,True,True,7521,7521,,100.0
+HD,institution_sector,SECTOR,2016,HD2016,hd2016.csv,Sector of institution,True,True,7521,7521,,100.0
+HD,operating_status,CYACTIVE,2016,HD2016,hd2016.csv,Institution is active in current year,True,True,7521,7521,,100.0
+HD,closure_date,CLOSEDAT,2016,HD2016,hd2016.csv,Date institution closed,True,True,7521,7521,,100.0
+HD,successor_unitid,NEWID,2016,HD2016,hd2016.csv,UNITID for merged schools,True,True,7521,7521,,100.0
+HD,deletion_year,DEATHYR,2016,HD2016,hd2016.csv,Year institution was deleted from IPEDS,True,True,7521,7521,,100.0
+HD,postsecondary,POSTSEC,2016,HD2016,hd2016.csv,Primarily postsecondary indicator,True,True,7521,7521,,100.0
+HD,institution_category,INSTCAT,2016,HD2016,hd2016.csv,Institutional category,True,True,7521,7521,,100.0
+HD,degree_granting,DEGGRANT,2016,HD2016,hd2016.csv,Degree-granting status,True,True,7521,7521,,100.0
+HD,highest_level_offered,HLOFFER,2016,HD2016,hd2016.csv,Highest level of offering,True,True,7521,7521,,100.0
+HD,medical_degree,MEDICAL,2016,HD2016,hd2016.csv,Institution grants a medical degree,True,True,7521,7521,,100.0
+HD,system_code,F1SYSCOD,2016,HD2016,hd2016.csv,Identification number of multi-institution or multi-campus organization,True,True,7521,7521,,100.0
+HD,institution_name,INSTNM,2017,HD2017,hd2017.csv,Institution (entity) name,True,True,7153,7153,,100.0
+HD,state,STABBR,2017,HD2017,hd2017.csv,State abbreviation,True,True,7153,7153,,100.0
+HD,opeid,OPEID,2017,HD2017,hd2017.csv,Office of Postsecondary Education (OPE) ID Number,True,True,7153,7153,,100.0
+HD,institution_control,CONTROL,2017,HD2017,hd2017.csv,Control of institution,True,True,7153,7153,,100.0
+HD,institution_level,ICLEVEL,2017,HD2017,hd2017.csv,Level of institution,True,True,7153,7153,,100.0
+HD,institution_sector,SECTOR,2017,HD2017,hd2017.csv,Sector of institution,True,True,7153,7153,,100.0
+HD,operating_status,CYACTIVE,2017,HD2017,hd2017.csv,Institution is active in current year,True,True,7153,7153,,100.0
+HD,closure_date,CLOSEDAT,2017,HD2017,hd2017.csv,Date institution closed,True,True,7153,7153,,100.0
+HD,successor_unitid,NEWID,2017,HD2017,hd2017.csv,UNITID for merged schools,True,True,7153,7153,,100.0
+HD,deletion_year,DEATHYR,2017,HD2017,hd2017.csv,Year institution was deleted from IPEDS,True,True,7153,7153,,100.0
+HD,postsecondary,POSTSEC,2017,HD2017,hd2017.csv,Primarily postsecondary indicator,True,True,7153,7153,,100.0
+HD,institution_category,INSTCAT,2017,HD2017,hd2017.csv,Institutional category,True,True,7153,7153,,100.0
+HD,degree_granting,DEGGRANT,2017,HD2017,hd2017.csv,Degree-granting status,True,True,7153,7153,,100.0
+HD,highest_level_offered,HLOFFER,2017,HD2017,hd2017.csv,Highest level of offering,True,True,7153,7153,,100.0
+HD,medical_degree,MEDICAL,2017,HD2017,hd2017.csv,Institution grants a medical degree,True,True,7153,7153,,100.0
+HD,system_code,F1SYSCOD,2017,HD2017,hd2017.csv,Identification number of multi-institution or multi-campus organization,True,True,7153,7153,,100.0
+HD,institution_name,INSTNM,2018,HD2018,hd2018.csv,Institution (entity) name,True,True,6857,6857,,100.0
+HD,state,STABBR,2018,HD2018,hd2018.csv,State abbreviation,True,True,6857,6857,,100.0
+HD,opeid,OPEID,2018,HD2018,hd2018.csv,Office of Postsecondary Education (OPE) ID Number,True,True,6857,6857,,100.0
+HD,institution_control,CONTROL,2018,HD2018,hd2018.csv,Control of institution,True,True,6857,6857,,100.0
+HD,institution_level,ICLEVEL,2018,HD2018,hd2018.csv,Level of institution,True,True,6857,6857,,100.0
+HD,institution_sector,SECTOR,2018,HD2018,hd2018.csv,Sector of institution,True,True,6857,6857,,100.0
+HD,operating_status,CYACTIVE,2018,HD2018,hd2018.csv,Institution is active in current year,True,True,6857,6857,,100.0
+HD,closure_date,CLOSEDAT,2018,HD2018,hd2018.csv,Date institution closed,True,True,6857,6857,,100.0
+HD,successor_unitid,NEWID,2018,HD2018,hd2018.csv,UNITID for merged schools,True,True,6857,6857,,100.0
+HD,deletion_year,DEATHYR,2018,HD2018,hd2018.csv,Year institution was deleted from IPEDS,True,True,6857,6857,,100.0
+HD,postsecondary,POSTSEC,2018,HD2018,hd2018.csv,Primarily postsecondary indicator,True,True,6857,6857,,100.0
+HD,institution_category,INSTCAT,2018,HD2018,hd2018.csv,Institutional category,True,True,6857,6857,,100.0
+HD,degree_granting,DEGGRANT,2018,HD2018,hd2018.csv,Degree-granting status,True,True,6857,6857,,100.0
+HD,highest_level_offered,HLOFFER,2018,HD2018,hd2018.csv,Highest level of offering,True,True,6857,6857,,100.0
+HD,medical_degree,MEDICAL,2018,HD2018,hd2018.csv,Institution grants a medical degree,True,True,6857,6857,,100.0
+HD,system_code,F1SYSCOD,2018,HD2018,hd2018.csv,Identification number of multi-institution or multi-campus organization,True,True,6857,6857,,100.0
+HD,institution_name,INSTNM,2019,HD2019,hd2019.csv,Institution (entity) name,True,True,6559,6559,,100.0
+HD,state,STABBR,2019,HD2019,hd2019.csv,State abbreviation,True,True,6559,6559,,100.0
+HD,opeid,OPEID,2019,HD2019,hd2019.csv,Office of Postsecondary Education (OPE) ID Number,True,True,6559,6559,,100.0
+HD,institution_control,CONTROL,2019,HD2019,hd2019.csv,Control of institution,True,True,6559,6559,,100.0
+HD,institution_level,ICLEVEL,2019,HD2019,hd2019.csv,Level of institution,True,True,6559,6559,,100.0
+HD,institution_sector,SECTOR,2019,HD2019,hd2019.csv,Sector of institution,True,True,6559,6559,,100.0
+HD,operating_status,CYACTIVE,2019,HD2019,hd2019.csv,Institution is active in current year,True,True,6559,6559,,100.0
+HD,closure_date,CLOSEDAT,2019,HD2019,hd2019.csv,Date institution closed,True,True,6559,6559,,100.0
+HD,successor_unitid,NEWID,2019,HD2019,hd2019.csv,UNITID for merged schools,True,True,6559,6559,,100.0
+HD,deletion_year,DEATHYR,2019,HD2019,hd2019.csv,Year institution was deleted from IPEDS,True,True,6559,6559,,100.0
+HD,postsecondary,POSTSEC,2019,HD2019,hd2019.csv,Primarily postsecondary indicator,True,True,6559,6559,,100.0
+HD,institution_category,INSTCAT,2019,HD2019,hd2019.csv,Institutional category,True,True,6559,6559,,100.0
+HD,degree_granting,DEGGRANT,2019,HD2019,hd2019.csv,Degree-granting status,True,True,6559,6559,,100.0
+HD,highest_level_offered,HLOFFER,2019,HD2019,hd2019.csv,Highest level of offering,True,True,6559,6559,,100.0
+HD,medical_degree,MEDICAL,2019,HD2019,hd2019.csv,Institution grants a medical degree,True,True,6559,6559,,100.0
+HD,system_code,F1SYSCOD,2019,HD2019,hd2019.csv,Identification number of multi-institution or multi-campus organization,True,True,6559,6559,,100.0
+HD,institution_name,INSTNM,2020,HD2020,hd2020.csv,Institution (entity) name,True,True,6440,6440,,100.0
+HD,state,STABBR,2020,HD2020,hd2020.csv,State abbreviation,True,True,6440,6440,,100.0
+HD,opeid,OPEID,2020,HD2020,hd2020.csv,Office of Postsecondary Education (OPE) ID Number,True,True,6440,6440,,100.0
+HD,institution_control,CONTROL,2020,HD2020,hd2020.csv,Control of institution,True,True,6440,6440,,100.0
+HD,institution_level,ICLEVEL,2020,HD2020,hd2020.csv,Level of institution,True,True,6440,6440,,100.0
+HD,institution_sector,SECTOR,2020,HD2020,hd2020.csv,Sector of institution,True,True,6440,6440,,100.0
+HD,operating_status,CYACTIVE,2020,HD2020,hd2020.csv,Institution is active in current year,True,True,6440,6440,,100.0
+HD,closure_date,CLOSEDAT,2020,HD2020,hd2020.csv,Date institution closed,True,True,6440,6440,,100.0
+HD,successor_unitid,NEWID,2020,HD2020,hd2020.csv,UNITID for merged schools,True,True,6440,6440,,100.0
+HD,deletion_year,DEATHYR,2020,HD2020,hd2020.csv,Year institution was deleted from IPEDS,True,True,6440,6440,,100.0
+HD,postsecondary,POSTSEC,2020,HD2020,hd2020.csv,Primarily postsecondary indicator,True,True,6440,6440,,100.0
+HD,institution_category,INSTCAT,2020,HD2020,hd2020.csv,Institutional category,True,True,6440,6440,,100.0
+HD,degree_granting,DEGGRANT,2020,HD2020,hd2020.csv,Degree-granting status,True,True,6440,6440,,100.0
+HD,highest_level_offered,HLOFFER,2020,HD2020,hd2020.csv,Highest level of offering,True,True,6440,6440,,100.0
+HD,medical_degree,MEDICAL,2020,HD2020,hd2020.csv,Institution grants a medical degree,True,True,6440,6440,,100.0
+HD,system_code,F1SYSCOD,2020,HD2020,hd2020.csv,Identification number of multi-institution or multi-campus organization,True,True,6440,6440,,100.0
+HD,institution_name,INSTNM,2021,HD2021,hd2021.csv,Institution (entity) name,True,True,6289,6289,,100.0
+HD,state,STABBR,2021,HD2021,hd2021.csv,State abbreviation,True,True,6289,6289,,100.0
+HD,opeid,OPEID,2021,HD2021,hd2021.csv,Office of Postsecondary Education (OPE) ID Number,True,True,6289,6289,,100.0
+HD,institution_control,CONTROL,2021,HD2021,hd2021.csv,Control of institution,True,True,6289,6289,,100.0
+HD,institution_level,ICLEVEL,2021,HD2021,hd2021.csv,Level of institution,True,True,6289,6289,,100.0
+HD,institution_sector,SECTOR,2021,HD2021,hd2021.csv,Sector of institution,True,True,6289,6289,,100.0
+HD,operating_status,CYACTIVE,2021,HD2021,hd2021.csv,Institution is active in current year,True,True,6289,6289,,100.0
+HD,closure_date,CLOSEDAT,2021,HD2021,hd2021.csv,Date institution closed,True,True,6289,6289,,100.0
+HD,successor_unitid,NEWID,2021,HD2021,hd2021.csv,UNITID for merged schools,True,True,6289,6289,,100.0
+HD,deletion_year,DEATHYR,2021,HD2021,hd2021.csv,Year institution was deleted from IPEDS,True,True,6289,6289,,100.0
+HD,postsecondary,POSTSEC,2021,HD2021,hd2021.csv,Primarily postsecondary indicator,True,True,6289,6289,,100.0
+HD,institution_category,INSTCAT,2021,HD2021,hd2021.csv,Institutional category,True,True,6289,6289,,100.0
+HD,degree_granting,DEGGRANT,2021,HD2021,hd2021.csv,Degree-granting status,True,True,6289,6289,,100.0
+HD,highest_level_offered,HLOFFER,2021,HD2021,hd2021.csv,Highest level of offering,True,True,6289,6289,,100.0
+HD,medical_degree,MEDICAL,2021,HD2021,hd2021.csv,Institution grants a medical degree,True,True,6289,6289,,100.0
+HD,system_code,F1SYSCOD,2021,HD2021,hd2021.csv,Identification number of multi-institution or multi-campus organization,True,True,6289,6289,,100.0
+HD,institution_name,INSTNM,2022,HD2022,hd2022.csv,Institution (entity) name,True,True,6256,6256,,100.0
+HD,state,STABBR,2022,HD2022,hd2022.csv,State abbreviation,True,True,6256,6256,,100.0
+HD,opeid,OPEID,2022,HD2022,hd2022.csv,Office of Postsecondary Education (OPE) ID Number,True,True,6256,6256,,100.0
+HD,institution_control,CONTROL,2022,HD2022,hd2022.csv,Control of institution,True,True,6256,6256,,100.0
+HD,institution_level,ICLEVEL,2022,HD2022,hd2022.csv,Level of institution,True,True,6256,6256,,100.0
+HD,institution_sector,SECTOR,2022,HD2022,hd2022.csv,Sector of institution,True,True,6256,6256,,100.0
+HD,operating_status,CYACTIVE,2022,HD2022,hd2022.csv,Institution is active in current year,True,True,6256,6256,,100.0
+HD,closure_date,CLOSEDAT,2022,HD2022,hd2022.csv,Date institution closed,True,True,6256,6256,,100.0
+HD,successor_unitid,NEWID,2022,HD2022,hd2022.csv,UNITID for merged schools,True,True,6256,6256,,100.0
+HD,deletion_year,DEATHYR,2022,HD2022,hd2022.csv,Year institution was deleted from IPEDS,True,True,6256,6256,,100.0
+HD,postsecondary,POSTSEC,2022,HD2022,hd2022.csv,Primarily postsecondary indicator,True,True,6256,6256,,100.0
+HD,institution_category,INSTCAT,2022,HD2022,hd2022.csv,Institutional category,True,True,6256,6256,,100.0
+HD,degree_granting,DEGGRANT,2022,HD2022,hd2022.csv,Degree-granting status,True,True,6256,6256,,100.0
+HD,highest_level_offered,HLOFFER,2022,HD2022,hd2022.csv,Highest level of offering,True,True,6256,6256,,100.0
+HD,medical_degree,MEDICAL,2022,HD2022,hd2022.csv,Institution grants a medical degree,True,True,6256,6256,,100.0
+HD,system_code,F1SYSCOD,2022,HD2022,hd2022.csv,Identification number of multi-institution or multi-campus organization,True,True,6256,6256,,100.0
+HD,institution_name,INSTNM,2023,HD2023,hd2023.csv,Institution (entity) name,True,True,6163,6163,,100.0
+HD,state,STABBR,2023,HD2023,hd2023.csv,State abbreviation,True,True,6163,6163,,100.0
+HD,opeid,OPEID,2023,HD2023,hd2023.csv,Office of Postsecondary Education (OPE) ID Number,True,True,6163,6163,,100.0
+HD,institution_control,CONTROL,2023,HD2023,hd2023.csv,Control of institution,True,True,6163,6163,,100.0
+HD,institution_level,ICLEVEL,2023,HD2023,hd2023.csv,Level of institution,True,True,6163,6163,,100.0
+HD,institution_sector,SECTOR,2023,HD2023,hd2023.csv,Sector of institution,True,True,6163,6163,,100.0
+HD,operating_status,CYACTIVE,2023,HD2023,hd2023.csv,Institution is active in current year,True,True,6163,6163,,100.0
+HD,closure_date,CLOSEDAT,2023,HD2023,hd2023.csv,Date institution closed,True,True,6163,6163,,100.0
+HD,successor_unitid,NEWID,2023,HD2023,hd2023.csv,UNITID for merged schools,True,True,6163,6163,,100.0
+HD,deletion_year,DEATHYR,2023,HD2023,hd2023.csv,Year institution was deleted from IPEDS,True,True,6163,6163,,100.0
+HD,postsecondary,POSTSEC,2023,HD2023,hd2023.csv,Primarily postsecondary indicator,True,True,6163,6163,,100.0
+HD,institution_category,INSTCAT,2023,HD2023,hd2023.csv,Institutional category,True,True,6163,6163,,100.0
+HD,degree_granting,DEGGRANT,2023,HD2023,hd2023.csv,Degree-granting status,True,True,6163,6163,,100.0
+HD,highest_level_offered,HLOFFER,2023,HD2023,hd2023.csv,Highest level of offering,True,True,6163,6163,,100.0
+HD,medical_degree,MEDICAL,2023,HD2023,hd2023.csv,Institution grants a medical degree,True,True,6163,6163,,100.0
+HD,system_code,F1SYSCOD,2023,HD2023,hd2023.csv,Identification number of multi-institution or multi-campus organization,True,True,6163,6163,,100.0
+HD,institution_name,INSTNM,2024,HD2024,hd2024.csv,Institution (entity) name,True,True,6072,6072,,100.0
+HD,state,STABBR,2024,HD2024,hd2024.csv,State abbreviation,True,True,6072,6072,,100.0
+HD,opeid,OPEID,2024,HD2024,hd2024.csv,Office of Postsecondary Education (OPE) ID Number,True,True,6072,6071,,100.0
+HD,institution_control,CONTROL,2024,HD2024,hd2024.csv,Control of institution,True,True,6072,6072,,100.0
+HD,institution_level,ICLEVEL,2024,HD2024,hd2024.csv,Level of institution,True,True,6072,6072,,100.0
+HD,institution_sector,SECTOR,2024,HD2024,hd2024.csv,Sector of institution,True,True,6072,6072,,100.0
+HD,operating_status,CYACTIVE,2024,HD2024,hd2024.csv,Institution is active in current year,True,True,6072,6072,,100.0
+HD,closure_date,CLOSEDAT,2024,HD2024,hd2024.csv,Date institution closed,True,True,6072,6072,,100.0
+HD,successor_unitid,NEWID,2024,HD2024,hd2024.csv,UNITID for merged schools,True,True,6072,6072,,100.0
+HD,deletion_year,DEATHYR,2024,HD2024,hd2024.csv,Year institution was deleted from IPEDS,True,True,6072,6072,,100.0
+HD,postsecondary,POSTSEC,2024,HD2024,hd2024.csv,Primarily postsecondary indicator,True,True,6072,6072,,100.0
+HD,institution_category,INSTCAT,2024,HD2024,hd2024.csv,Institutional category,True,True,6072,6072,,100.0
+HD,degree_granting,DEGGRANT,2024,HD2024,hd2024.csv,Degree-granting status,True,True,6072,6072,,100.0
+HD,highest_level_offered,HLOFFER,2024,HD2024,hd2024.csv,Highest level of offering,True,True,6072,6072,,100.0
+HD,medical_degree,MEDICAL,2024,HD2024,hd2024.csv,Institution grants a medical degree,True,True,6072,6072,,100.0
+HD,system_code,F1SYSCOD,2024,HD2024,hd2024.csv,Identification number of multi-institution or multi-campus organization,True,True,6072,6072,,100.0
+HD,institution_name,INSTNM,2025,HD2025,hd2025.csv,Institution (entity) name,True,True,5985,5985,,100.0
+HD,state,STABBR,2025,HD2025,hd2025.csv,State abbreviation,True,True,5985,5985,,100.0
+HD,opeid,OPEID,2025,HD2025,hd2025.csv,Office of Postsecondary Education (OPE) ID Number,True,True,5985,5984,,100.0
+HD,institution_control,CONTROL,2025,HD2025,hd2025.csv,Control of institution,True,True,5985,5985,,100.0
+HD,institution_level,ICLEVEL,2025,HD2025,hd2025.csv,Level of institution,True,True,5985,5985,,100.0
+HD,institution_sector,SECTOR,2025,HD2025,hd2025.csv,Sector of institution,True,True,5985,5985,,100.0
+HD,operating_status,CYACTIVE,2025,HD2025,hd2025.csv,Institution is active in current year,True,True,5985,5985,,100.0
+HD,closure_date,CLOSEDAT,2025,HD2025,hd2025.csv,Date institution closed,True,True,5985,5978,,99.9
+HD,successor_unitid,NEWID,2025,HD2025,hd2025.csv,UNITID for merged schools,True,True,5985,5985,,100.0
+HD,deletion_year,DEATHYR,2025,HD2025,hd2025.csv,Year institution was deleted from IPEDS,True,True,5985,5985,,100.0
+HD,postsecondary,POSTSEC,2025,HD2025,hd2025.csv,Primarily postsecondary indicator,True,True,5985,5985,,100.0
+HD,institution_category,INSTCAT,2025,HD2025,hd2025.csv,Institutional category,True,True,5985,5985,,100.0
+HD,degree_granting,DEGGRANT,2025,HD2025,hd2025.csv,Degree-granting status,True,True,5985,5985,,100.0
+HD,highest_level_offered,HLOFFER,2025,HD2025,hd2025.csv,Highest level of offering,True,True,5985,5985,,100.0
+HD,medical_degree,MEDICAL,2025,HD2025,hd2025.csv,Institution grants a medical degree,True,True,5985,5985,,100.0
+HD,system_code,F1SYSCOD,2025,HD2025,hd2025.csv,Identification number of multi-institution or multi-campus organization,True,True,5985,5985,,100.0
+FLAGS,finance_parent_child,PRCH_F,2012,FLAGS2012,flags2012.csv,Parent/child indicator for Finance survey,True,True,7735,7735,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2012,FLAGS2012,flags2012.csv,ID number of parent institution for Finance survey,True,True,7735,7735,,100.0
+FLAGS,finance_form,FORM_F,2012,FLAGS2012,flags2012.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,7735,7735,,100.0
+FLAGS,finance_response_status,STAT_F,2012,FLAGS2012,flags2012.csv,Response status for Finance survey,True,True,7735,7735,,100.0
+FLAGS,finance_imputation,IMP_F,2012,FLAGS2012,flags2012.csv,Type of imputation method Finance,True,True,7735,7735,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2012,FLAGS2012,flags2012.csv,Parent/child indicator f- Fall enrollment,True,True,7735,7735,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2012,FLAGS2012,flags2012.csv,Response status of institution - Fall enrollment,True,True,7735,7735,,100.0
+FLAGS,finance_parent_child,PRCH_F,2013,FLAGS2013,flags2013.csv,Parent/child indicator for Finance survey,True,True,7764,7764,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2013,FLAGS2013,flags2013.csv,ID number of parent institution for Finance survey,True,True,7764,7764,,100.0
+FLAGS,finance_form,FORM_F,2013,FLAGS2013,flags2013.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,7764,7764,,100.0
+FLAGS,finance_response_status,STAT_F,2013,FLAGS2013,flags2013.csv,Response status for Finance survey,True,True,7764,7764,,100.0
+FLAGS,finance_imputation,IMP_F,2013,FLAGS2013,flags2013.csv,Type of imputation method Finance,True,True,7764,7764,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2013,FLAGS2013,flags2013.csv,Parent/child indicator f- Fall enrollment,True,True,7764,7764,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2013,FLAGS2013,flags2013.csv,Response status of institution - Fall enrollment,True,True,7764,7764,,100.0
+FLAGS,finance_parent_child,PRCH_F,2014,FLAGS2014,flags2014.csv,Parent/child indicator for Finance survey,True,True,7687,7687,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2014,FLAGS2014,flags2014.csv,ID number of parent institution for Finance survey,True,True,7687,7687,,100.0
+FLAGS,finance_form,FORM_F,2014,FLAGS2014,flags2014.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,7687,7687,,100.0
+FLAGS,finance_response_status,STAT_F,2014,FLAGS2014,flags2014.csv,Response status for Finance survey,True,True,7687,7687,,100.0
+FLAGS,finance_imputation,IMP_F,2014,FLAGS2014,flags2014.csv,Type of imputation method Finance,True,True,7687,7687,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2014,FLAGS2014,flags2014.csv,Parent/child indicator f- Fall enrollment,True,True,7687,7687,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2014,FLAGS2014,flags2014.csv,Response status of institution - Fall enrollment,True,True,7687,7687,,100.0
+FLAGS,finance_parent_child,PRCH_F,2015,FLAGS2015,flags2015.csv,Parent/child indicator for Finance survey,True,True,7647,7647,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2015,FLAGS2015,flags2015.csv,ID number of parent institution for Finance survey,True,True,7647,7647,,100.0
+FLAGS,finance_form,FORM_F,2015,FLAGS2015,flags2015.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,7647,7647,,100.0
+FLAGS,finance_response_status,STAT_F,2015,FLAGS2015,flags2015.csv,Response status for Finance survey,True,True,7647,7647,,100.0
+FLAGS,finance_imputation,IMP_F,2015,FLAGS2015,flags2015.csv,Type of imputation method Finance,True,True,7647,7647,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2015,FLAGS2015,flags2015.csv,Parent/child indicator f- Fall enrollment,True,True,7647,7647,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2015,FLAGS2015,flags2015.csv,Response status of institution - Fall enrollment,True,True,7647,7647,,100.0
+FLAGS,finance_parent_child,PRCH_F,2016,FLAGS2016,flags2016.csv,Parent/child indicator - Finance,True,True,7521,7521,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2016,FLAGS2016,flags2016.csv,ID number of parent institution - Finance,True,True,7521,7519,,100.0
+FLAGS,finance_form,FORM_F,2016,FLAGS2016,flags2016.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,7521,7521,,100.0
+FLAGS,finance_response_status,STAT_F,2016,FLAGS2016,flags2016.csv,Response status for Finance survey,True,True,7521,7521,,100.0
+FLAGS,finance_imputation,IMP_F,2016,FLAGS2016,flags2016.csv,Type of imputation method Finance,True,True,7521,7521,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2016,FLAGS2016,flags2016.csv,Parent/child indicator f- Fall enrollment,True,True,7521,7521,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2016,FLAGS2016,flags2016.csv,Response status of institution - Fall enrollment,True,True,7521,7521,,100.0
+FLAGS,finance_parent_child,PRCH_F,2017,FLAGS2017,flags2017.csv,Parent/child indicator - Finance,True,True,7153,7153,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2017,FLAGS2017,flags2017.csv,ID number of parent institution - Finance,True,True,7153,7153,,100.0
+FLAGS,finance_form,FORM_F,2017,FLAGS2017,flags2017.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,7153,7153,,100.0
+FLAGS,finance_response_status,STAT_F,2017,FLAGS2017,flags2017.csv,Response status for Finance survey,True,True,7153,7153,,100.0
+FLAGS,finance_imputation,IMP_F,2017,FLAGS2017,flags2017.csv,Type of imputation method Finance,True,True,7153,7153,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2017,FLAGS2017,flags2017.csv,Parent/child indicator f- Fall enrollment,True,True,7153,7153,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2017,FLAGS2017,flags2017.csv,Response status of institution - Fall enrollment,True,True,7153,7153,,100.0
+FLAGS,finance_parent_child,PRCH_F,2018,FLAGS2018,flags2018.csv,Parent/child indicator - Finance,True,True,6857,6857,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2018,FLAGS2018,flags2018.csv,ID number of parent institution - Finance,True,True,6857,6857,,100.0
+FLAGS,finance_form,FORM_F,2018,FLAGS2018,flags2018.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,6857,6857,,100.0
+FLAGS,finance_response_status,STAT_F,2018,FLAGS2018,flags2018.csv,Response status for Finance survey,True,True,6857,6857,,100.0
+FLAGS,finance_imputation,IMP_F,2018,FLAGS2018,flags2018.csv,Type of imputation method Finance,True,True,6857,6857,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2018,FLAGS2018,flags2018.csv,Parent/child indicator f- Fall enrollment,True,True,6857,6857,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2018,FLAGS2018,flags2018.csv,Response status of institution - Fall enrollment,True,True,6857,6857,,100.0
+FLAGS,finance_parent_child,PRCH_F,2019,FLAGS2019,flags2019.csv,Parent/child indicator - Finance,True,True,6559,6559,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2019,FLAGS2019,flags2019.csv,ID number of parent institution - Finance,True,True,6559,6559,,100.0
+FLAGS,finance_form,FORM_F,2019,FLAGS2019,flags2019.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,6559,6559,,100.0
+FLAGS,finance_response_status,STAT_F,2019,FLAGS2019,flags2019.csv,Response status for Finance survey,True,True,6559,6559,,100.0
+FLAGS,finance_imputation,IMP_F,2019,FLAGS2019,flags2019.csv,Type of imputation method Finance,True,True,6559,6559,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2019,FLAGS2019,flags2019.csv,Parent/child indicator f- Fall enrollment,True,True,6559,6559,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2019,FLAGS2019,flags2019.csv,Response status of institution - Fall enrollment,True,True,6559,6559,,100.0
+FLAGS,finance_parent_child,PRCH_F,2020,FLAGS2020,flags2020.csv,Parent/child indicator - Finance,True,True,6440,6440,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2020,FLAGS2020,flags2020.csv,ID number of parent institution - Finance,True,True,6440,6440,,100.0
+FLAGS,finance_form,FORM_F,2020,FLAGS2020,flags2020.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,6440,6440,,100.0
+FLAGS,finance_response_status,STAT_F,2020,FLAGS2020,flags2020.csv,Response status for Finance survey,True,True,6440,6440,,100.0
+FLAGS,finance_imputation,IMP_F,2020,FLAGS2020,flags2020.csv,Type of imputation method Finance,True,True,6440,6440,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2020,FLAGS2020,flags2020.csv,Parent/child indicator f- Fall enrollment,True,True,6440,6440,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2020,FLAGS2020,flags2020.csv,Response status of institution - Fall enrollment,True,True,6440,6440,,100.0
+FLAGS,finance_parent_child,PRCH_F,2021,FLAGS2021,flags2021.csv,Parent/child indicator - Finance,True,True,6289,6289,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2021,FLAGS2021,flags2021.csv,ID number of parent institution - Finance,True,True,6289,6289,,100.0
+FLAGS,finance_form,FORM_F,2021,FLAGS2021,flags2021.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,6289,6289,,100.0
+FLAGS,finance_response_status,STAT_F,2021,FLAGS2021,flags2021.csv,Response status for Finance survey,True,True,6289,6289,,100.0
+FLAGS,finance_imputation,IMP_F,2021,FLAGS2021,flags2021.csv,Type of imputation method Finance,True,True,6289,6289,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2021,FLAGS2021,flags2021.csv,Parent/child indicator f- Fall enrollment,True,True,6289,6289,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2021,FLAGS2021,flags2021.csv,Response status of institution - Fall enrollment,True,True,6289,6289,,100.0
+FLAGS,finance_parent_child,PRCH_F,2022,FLAGS2022,flags2022.csv,Parent/child indicator - Finance,True,True,6256,6256,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2022,FLAGS2022,flags2022.csv,ID number of parent institution - Finance,True,True,6256,6256,,100.0
+FLAGS,finance_form,FORM_F,2022,FLAGS2022,flags2022.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,6256,6256,,100.0
+FLAGS,finance_response_status,STAT_F,2022,FLAGS2022,flags2022.csv,Response status for Finance survey,True,True,6256,6256,,100.0
+FLAGS,finance_imputation,IMP_F,2022,FLAGS2022,flags2022.csv,Type of imputation method Finance,True,True,6256,6256,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2022,FLAGS2022,flags2022.csv,Parent/child indicator f- Fall enrollment,True,True,6256,6256,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2022,FLAGS2022,flags2022.csv,Response status of institution - Fall enrollment,True,True,6256,6256,,100.0
+FLAGS,finance_parent_child,PRCH_F,2023,FLAGS2023,flags2023.csv,Parent/child indicator - Finance,True,True,6163,6163,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2023,FLAGS2023,flags2023.csv,ID number of parent institution - Finance,True,True,6163,6163,,100.0
+FLAGS,finance_form,FORM_F,2023,FLAGS2023,flags2023.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,6163,6163,,100.0
+FLAGS,finance_response_status,STAT_F,2023,FLAGS2023,flags2023.csv,Response status for Finance survey,True,True,6163,6163,,100.0
+FLAGS,finance_imputation,IMP_F,2023,FLAGS2023,flags2023.csv,Type of imputation method Finance,True,True,6163,6163,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2023,FLAGS2023,flags2023.csv,Parent/child indicator f- Fall enrollment,True,True,6163,6163,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2023,FLAGS2023,flags2023.csv,Response status of institution - Fall enrollment,True,True,6163,6163,,100.0
+FLAGS,finance_parent_child,PRCH_F,2024,FLAGS2024,flags2024.csv,Parent/child indicator - Finance,True,True,6072,6072,,100.0
+FLAGS,finance_parent_unitid,IDX_F,2024,FLAGS2024,flags2024.csv,ID number of parent institution - Finance,True,True,6072,6072,,100.0
+FLAGS,finance_form,FORM_F,2024,FLAGS2024,flags2024.csv,"Identifies reporting standards GASB, FASB, or modified FASB(for-profit institutions) used to report finance data",True,True,6072,6072,,100.0
+FLAGS,finance_response_status,STAT_F,2024,FLAGS2024,flags2024.csv,Response status for Finance survey,True,True,6072,6072,,100.0
+FLAGS,finance_imputation,IMP_F,2024,FLAGS2024,flags2024.csv,Type of imputation method Finance,True,True,6072,6072,,100.0
+FLAGS,enrollment_parent_child,PRCH_EF,2024,FLAGS2024,flags2024.csv,Parent/child indicator f- Fall enrollment,True,True,6072,6072,,100.0
+FLAGS,enrollment_response_status,STAT_EF,2024,FLAGS2024,flags2024.csv,Response status of institution - Fall enrollment,True,True,6072,6072,,100.0
+FLAGS,finance_parent_child,PRCH_F,2025,FLAGS2025,flags2025.csv,,False,False,5988,0,,0.0
+FLAGS,finance_parent_unitid,IDX_F,2025,FLAGS2025,flags2025.csv,,False,False,5988,0,,0.0
+FLAGS,finance_form,FORM_F,2025,FLAGS2025,flags2025.csv,,False,False,5988,0,,0.0
+FLAGS,finance_response_status,STAT_F,2025,FLAGS2025,flags2025.csv,,False,False,5988,0,,0.0
+FLAGS,finance_imputation,IMP_F,2025,FLAGS2025,flags2025.csv,,False,False,5988,0,,0.0
+FLAGS,enrollment_parent_child,PRCH_EF,2025,FLAGS2025,flags2025.csv,,False,False,5988,0,,0.0
+FLAGS,enrollment_response_status,STAT_EF,2025,FLAGS2025,flags2025.csv,,False,False,5988,0,,0.0
+F2,total_assets,F2A02,2012,F1112_F2,f1112_f2_rv.csv,Total assets,True,True,1878,1624,,86.5
+F2,total_liabilities,F2A03,2012,F1112_F2,f1112_f2_rv.csv,Total liabilities,True,True,1878,1624,,86.5
+F2,plant_debt,F2A03A,2012,F1112_F2,f1112_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1878,1624,,86.5
+F2,unrestricted_net_assets,F2A04,2012,F1112_F2,f1112_f2_rv.csv,Total unrestricted net assets,True,True,1878,1624,,86.5
+F2,total_net_assets,F2A06,2012,F1112_F2,f1112_f2_rv.csv,Total net assets,True,True,1878,1624,,86.5
+F2,long_term_investments,F2A01,2012,F1112_F2,f1112_f2_rv.csv,Long-term investments,True,True,1878,1624,,86.5
+F2,total_revenue,F2D16,2012,F1112_F2,f1112_f2_rv.csv,Total revenues and investment return - Total,True,True,1878,1878,,100.0
+F2,tuition_revenue_net,F2D01,2012,F1112_F2,f1112_f2_rv.csv,Tuition and fees - Total,True,True,1878,1878,,100.0
+F2,investment_return,F2D10,2012,F1112_F2,f1112_f2_rv.csv,Investment return - Total,True,True,1878,1878,,100.0
+F2,private_gifts_grants,F2D08,2012,F1112_F2,f1112_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1878,1878,,100.0
+F2,federal_grants_contracts,F2D05,2012,F1112_F2,f1112_f2_rv.csv,Federal grants and contracts - Total,True,True,1878,1878,,100.0
+F2,auxiliary_revenue,F2D12,2012,F1112_F2,f1112_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1878,1692,,90.1
+F2,total_expenses,F2E131,2012,F1112_F2,f1112_f2_rv.csv,Total expenses-Total amount,True,True,1878,1878,,100.0
+F2,interest_expense,F2E136,2012,F1112_F2,f1112_f2_rv.csv,Total expenses-Interest,True,True,1878,1878,,100.0
+F2,depreciation_expense,F2E135,2012,F1112_F2,f1112_f2_rv.csv,Total expenses-Depreciation,True,True,1878,1878,,100.0
+F2,tuition_allowances,F2C08,2012,F1112_F2,f1112_f2_rv.csv,Allowances applied to tuition and fees,True,True,1878,1875,,99.8
+F2,change_in_net_assets,F2B04,2012,F1112_F2,f1112_f2_rv.csv,Total change in net assets,True,True,1878,1624,,86.5
+F2,endowment_boy,F2H01,2012,F1112_F2,f1112_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1878,1382,,73.6
+F2,endowment_eoy,F2H02,2012,F1112_F2,f1112_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1878,1382,,73.6
+F2,expendable_net_assets,F2I05,2012,F1112_F2,f1112_f2_rv.csv,,False,False,1878,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2013,F1213_F2,f1213_f2_rv.csv,Total assets,True,True,1890,1645,,87.0
+F2,total_liabilities,F2A03,2013,F1213_F2,f1213_f2_rv.csv,Total liabilities,True,True,1890,1645,,87.0
+F2,plant_debt,F2A03A,2013,F1213_F2,f1213_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1890,1645,,87.0
+F2,unrestricted_net_assets,F2A04,2013,F1213_F2,f1213_f2_rv.csv,Total unrestricted net assets,True,True,1890,1645,,87.0
+F2,total_net_assets,F2A06,2013,F1213_F2,f1213_f2_rv.csv,Total net assets,True,True,1890,1645,,87.0
+F2,long_term_investments,F2A01,2013,F1213_F2,f1213_f2_rv.csv,Long-term investments,True,True,1890,1645,,87.0
+F2,total_revenue,F2D16,2013,F1213_F2,f1213_f2_rv.csv,Total revenues and investment return - Total,True,True,1890,1890,,100.0
+F2,tuition_revenue_net,F2D01,2013,F1213_F2,f1213_f2_rv.csv,Tuition and fees - Total,True,True,1890,1890,,100.0
+F2,investment_return,F2D10,2013,F1213_F2,f1213_f2_rv.csv,Investment return - Total,True,True,1890,1890,,100.0
+F2,private_gifts_grants,F2D08,2013,F1213_F2,f1213_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1890,1890,,100.0
+F2,federal_grants_contracts,F2D05,2013,F1213_F2,f1213_f2_rv.csv,Federal grants and contracts - Total,True,True,1890,1890,,100.0
+F2,auxiliary_revenue,F2D12,2013,F1213_F2,f1213_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1890,1715,,90.7
+F2,total_expenses,F2E131,2013,F1213_F2,f1213_f2_rv.csv,Total expenses-Total amount,True,True,1890,1890,,100.0
+F2,interest_expense,F2E136,2013,F1213_F2,f1213_f2_rv.csv,Total expenses-Interest,True,True,1890,1890,,100.0
+F2,depreciation_expense,F2E135,2013,F1213_F2,f1213_f2_rv.csv,Total expenses-Depreciation,True,True,1890,1890,,100.0
+F2,tuition_allowances,F2C08,2013,F1213_F2,f1213_f2_rv.csv,Allowances applied to tuition and fees,True,True,1890,1887,,99.8
+F2,change_in_net_assets,F2B04,2013,F1213_F2,f1213_f2_rv.csv,Total change in net assets,True,True,1890,1645,,87.0
+F2,endowment_boy,F2H01,2013,F1213_F2,f1213_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1890,1384,,73.2
+F2,endowment_eoy,F2H02,2013,F1213_F2,f1213_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1890,1384,,73.2
+F2,expendable_net_assets,F2I05,2013,F1213_F2,f1213_f2_rv.csv,,False,False,1890,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2014,F1314_F2,f1314_f2_rv.csv,Total assets,True,True,1883,1639,,87.0
+F2,total_liabilities,F2A03,2014,F1314_F2,f1314_f2_rv.csv,Total liabilities,True,True,1883,1639,,87.0
+F2,plant_debt,F2A03A,2014,F1314_F2,f1314_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1883,1639,,87.0
+F2,unrestricted_net_assets,F2A04,2014,F1314_F2,f1314_f2_rv.csv,Total unrestricted net assets,True,True,1883,1639,,87.0
+F2,total_net_assets,F2A06,2014,F1314_F2,f1314_f2_rv.csv,Total net assets,True,True,1883,1639,,87.0
+F2,long_term_investments,F2A01,2014,F1314_F2,f1314_f2_rv.csv,Long-term investments,True,True,1883,1639,,87.0
+F2,total_revenue,F2D16,2014,F1314_F2,f1314_f2_rv.csv,Total revenues and investment return - Total,True,True,1883,1883,,100.0
+F2,tuition_revenue_net,F2D01,2014,F1314_F2,f1314_f2_rv.csv,Tuition and fees - Total,True,True,1883,1883,,100.0
+F2,investment_return,F2D10,2014,F1314_F2,f1314_f2_rv.csv,Investment return - Total,True,True,1883,1883,,100.0
+F2,private_gifts_grants,F2D08,2014,F1314_F2,f1314_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1883,1883,,100.0
+F2,federal_grants_contracts,F2D05,2014,F1314_F2,f1314_f2_rv.csv,Federal grants and contracts - Total,True,True,1883,1883,,100.0
+F2,auxiliary_revenue,F2D12,2014,F1314_F2,f1314_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1883,1715,,91.1
+F2,total_expenses,F2E131,2014,F1314_F2,f1314_f2_rv.csv,Total expenses-Total amount,True,True,1883,1883,,100.0
+F2,interest_expense,F2E136,2014,F1314_F2,f1314_f2_rv.csv,Total expenses-Interest,True,True,1883,1883,,100.0
+F2,depreciation_expense,F2E135,2014,F1314_F2,f1314_f2_rv.csv,Total expenses-Depreciation,True,True,1883,1883,,100.0
+F2,tuition_allowances,F2C08,2014,F1314_F2,f1314_f2_rv.csv,Allowances applied to tuition and fees,True,True,1883,1880,,99.8
+F2,change_in_net_assets,F2B04,2014,F1314_F2,f1314_f2_rv.csv,Total change in net assets,True,True,1883,1639,,87.0
+F2,endowment_boy,F2H01,2014,F1314_F2,f1314_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1883,1376,,73.1
+F2,endowment_eoy,F2H02,2014,F1314_F2,f1314_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1883,1376,,73.1
+F2,expendable_net_assets,F2I05,2014,F1314_F2,f1314_f2_rv.csv,,False,False,1883,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2015,F1415_F2,f1415_f2_rv.csv,Total assets,True,True,1922,1672,,87.0
+F2,total_liabilities,F2A03,2015,F1415_F2,f1415_f2_rv.csv,Total liabilities,True,True,1922,1672,,87.0
+F2,plant_debt,F2A03A,2015,F1415_F2,f1415_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1922,1672,,87.0
+F2,unrestricted_net_assets,F2A04,2015,F1415_F2,f1415_f2_rv.csv,Total unrestricted net assets,True,True,1922,1672,,87.0
+F2,total_net_assets,F2A06,2015,F1415_F2,f1415_f2_rv.csv,Total net assets,True,True,1922,1672,,87.0
+F2,long_term_investments,F2A01,2015,F1415_F2,f1415_f2_rv.csv,Long-term investments,True,True,1922,1672,,87.0
+F2,total_revenue,F2D16,2015,F1415_F2,f1415_f2_rv.csv,Total revenues and investment return - Total,True,True,1922,1922,,100.0
+F2,tuition_revenue_net,F2D01,2015,F1415_F2,f1415_f2_rv.csv,Tuition and fees - Total,True,True,1922,1922,,100.0
+F2,investment_return,F2D10,2015,F1415_F2,f1415_f2_rv.csv,Investment return - Total,True,True,1922,1922,,100.0
+F2,private_gifts_grants,F2D08,2015,F1415_F2,f1415_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1922,1922,,100.0
+F2,federal_grants_contracts,F2D05,2015,F1415_F2,f1415_f2_rv.csv,Federal grants and contracts - Total,True,True,1922,1922,,100.0
+F2,auxiliary_revenue,F2D12,2015,F1415_F2,f1415_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1922,1752,,91.2
+F2,total_expenses,F2E131,2015,F1415_F2,f1415_f2_rv.csv,Total expenses-Total amount,True,True,1922,1922,,100.0
+F2,interest_expense,F2E136,2015,F1415_F2,f1415_f2_rv.csv,Total expenses-Interest,True,True,1922,1922,,100.0
+F2,depreciation_expense,F2E135,2015,F1415_F2,f1415_f2_rv.csv,Total expenses-Depreciation,True,True,1922,1922,,100.0
+F2,tuition_allowances,F2C08,2015,F1415_F2,f1415_f2_rv.csv,Allowances applied to tuition and fees,True,True,1922,1919,,99.8
+F2,change_in_net_assets,F2B04,2015,F1415_F2,f1415_f2_rv.csv,Total change in net assets,True,True,1922,1672,,87.0
+F2,endowment_boy,F2H01,2015,F1415_F2,f1415_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1922,1374,,71.5
+F2,endowment_eoy,F2H02,2015,F1415_F2,f1415_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1922,1374,,71.5
+F2,expendable_net_assets,F2I05,2015,F1415_F2,f1415_f2_rv.csv,,False,False,1922,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2016,F1516_F2,f1516_f2_rv.csv,Total assets,True,True,1888,1655,,87.7
+F2,total_liabilities,F2A03,2016,F1516_F2,f1516_f2_rv.csv,Total liabilities,True,True,1888,1655,,87.7
+F2,plant_debt,F2A03A,2016,F1516_F2,f1516_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1888,1655,,87.7
+F2,unrestricted_net_assets,F2A04,2016,F1516_F2,f1516_f2_rv.csv,Total unrestricted net assets,True,True,1888,1655,,87.7
+F2,total_net_assets,F2A06,2016,F1516_F2,f1516_f2_rv.csv,Total net assets,True,True,1888,1655,,87.7
+F2,long_term_investments,F2A01,2016,F1516_F2,f1516_f2_rv.csv,Long-term investments,True,True,1888,1655,,87.7
+F2,total_revenue,F2D16,2016,F1516_F2,f1516_f2_rv.csv,Total revenues and investment return - Total,True,True,1888,1888,,100.0
+F2,tuition_revenue_net,F2D01,2016,F1516_F2,f1516_f2_rv.csv,Tuition and fees - Total,True,True,1888,1888,,100.0
+F2,investment_return,F2D10,2016,F1516_F2,f1516_f2_rv.csv,Investment return - Total,True,True,1888,1888,,100.0
+F2,private_gifts_grants,F2D08,2016,F1516_F2,f1516_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1888,1888,,100.0
+F2,federal_grants_contracts,F2D05,2016,F1516_F2,f1516_f2_rv.csv,Federal grants and contracts - Total,True,True,1888,1888,,100.0
+F2,auxiliary_revenue,F2D12,2016,F1516_F2,f1516_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1888,1736,,91.9
+F2,total_expenses,F2E131,2016,F1516_F2,f1516_f2_rv.csv,Total expenses-Total amount,True,True,1888,1888,,100.0
+F2,interest_expense,F2E136,2016,F1516_F2,f1516_f2_rv.csv,Total expenses-Interest,True,True,1888,1888,,100.0
+F2,depreciation_expense,F2E135,2016,F1516_F2,f1516_f2_rv.csv,Total expenses-Depreciation,True,True,1888,1888,,100.0
+F2,tuition_allowances,F2C08,2016,F1516_F2,f1516_f2_rv.csv,Allowances applied to tuition and fees,True,True,1888,1885,,99.8
+F2,change_in_net_assets,F2B04,2016,F1516_F2,f1516_f2_rv.csv,Total change in net assets,True,True,1888,1655,,87.7
+F2,endowment_boy,F2H01,2016,F1516_F2,f1516_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1888,1370,,72.6
+F2,endowment_eoy,F2H02,2016,F1516_F2,f1516_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1888,1370,,72.6
+F2,expendable_net_assets,F2I05,2016,F1516_F2,f1516_f2_rv.csv,,False,False,1888,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2017,F1617_F2,f1617_f2_rv.csv,Total assets,True,True,1884,1660,,88.1
+F2,total_liabilities,F2A03,2017,F1617_F2,f1617_f2_rv.csv,Total liabilities,True,True,1884,1660,,88.1
+F2,plant_debt,F2A03A,2017,F1617_F2,f1617_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1884,1660,,88.1
+F2,unrestricted_net_assets,F2A04,2017,F1617_F2,f1617_f2_rv.csv,Total unrestricted net assets,True,True,1884,1660,,88.1
+F2,total_net_assets,F2A06,2017,F1617_F2,f1617_f2_rv.csv,Total net assets,True,True,1884,1660,,88.1
+F2,long_term_investments,F2A01,2017,F1617_F2,f1617_f2_rv.csv,Long-term investments,True,True,1884,1660,,88.1
+F2,total_revenue,F2D16,2017,F1617_F2,f1617_f2_rv.csv,Total revenues and investment return - Total,True,True,1884,1884,,100.0
+F2,tuition_revenue_net,F2D01,2017,F1617_F2,f1617_f2_rv.csv,Tuition and fees - Total,True,True,1884,1884,,100.0
+F2,investment_return,F2D10,2017,F1617_F2,f1617_f2_rv.csv,Investment return - Total,True,True,1884,1884,,100.0
+F2,private_gifts_grants,F2D08,2017,F1617_F2,f1617_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1884,1884,,100.0
+F2,federal_grants_contracts,F2D05,2017,F1617_F2,f1617_f2_rv.csv,Federal grants and contracts - Total,True,True,1884,1884,,100.0
+F2,auxiliary_revenue,F2D12,2017,F1617_F2,f1617_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1884,1739,,92.3
+F2,total_expenses,F2E131,2017,F1617_F2,f1617_f2_rv.csv,Total expenses-Total amount,True,True,1884,1884,,100.0
+F2,interest_expense,F2E136,2017,F1617_F2,f1617_f2_rv.csv,Total expenses-Interest,True,True,1884,1884,,100.0
+F2,depreciation_expense,F2E135,2017,F1617_F2,f1617_f2_rv.csv,Total expenses-Depreciation,True,True,1884,1884,,100.0
+F2,tuition_allowances,F2C08,2017,F1617_F2,f1617_f2_rv.csv,Allowances applied to tuition and fees,True,True,1884,1881,,99.8
+F2,change_in_net_assets,F2B04,2017,F1617_F2,f1617_f2_rv.csv,Total change in net assets,True,True,1884,1660,,88.1
+F2,endowment_boy,F2H01,2017,F1617_F2,f1617_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1884,1372,,72.8
+F2,endowment_eoy,F2H02,2017,F1617_F2,f1617_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1884,1372,,72.8
+F2,expendable_net_assets,F2I05,2017,F1617_F2,f1617_f2_rv.csv,,False,False,1884,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2018,F1718_F2,f1718_f2_rv.csv,Total assets,True,True,1849,1646,,89.0
+F2,total_liabilities,F2A03,2018,F1718_F2,f1718_f2_rv.csv,Total liabilities,True,True,1849,1646,,89.0
+F2,plant_debt,F2A03A,2018,F1718_F2,f1718_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1849,1646,,89.0
+F2,unrestricted_net_assets,F2A04,2018,F1718_F2,f1718_f2_rv.csv,Total unrestricted net assets,True,True,1849,1646,,89.0
+F2,total_net_assets,F2A06,2018,F1718_F2,f1718_f2_rv.csv,Total net assets,True,True,1849,1646,,89.0
+F2,long_term_investments,F2A01,2018,F1718_F2,f1718_f2_rv.csv,Long-term investments,True,True,1849,1646,,89.0
+F2,total_revenue,F2D16,2018,F1718_F2,f1718_f2_rv.csv,Total revenues and investment return - Total,True,True,1849,1849,,100.0
+F2,tuition_revenue_net,F2D01,2018,F1718_F2,f1718_f2_rv.csv,Tuition and fees - Total,True,True,1849,1849,,100.0
+F2,investment_return,F2D10,2018,F1718_F2,f1718_f2_rv.csv,Investment return - Total,True,True,1849,1849,,100.0
+F2,private_gifts_grants,F2D08,2018,F1718_F2,f1718_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1849,1849,,100.0
+F2,federal_grants_contracts,F2D05,2018,F1718_F2,f1718_f2_rv.csv,Federal grants and contracts - Total,True,True,1849,1849,,100.0
+F2,auxiliary_revenue,F2D12,2018,F1718_F2,f1718_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1849,1724,,93.2
+F2,total_expenses,F2E131,2018,F1718_F2,f1718_f2_rv.csv,Total expenses-Total amount,True,True,1849,1849,,100.0
+F2,interest_expense,F2E136,2018,F1718_F2,f1718_f2_rv.csv,Total expenses-Interest,True,True,1849,1849,,100.0
+F2,depreciation_expense,F2E135,2018,F1718_F2,f1718_f2_rv.csv,Total expenses-Depreciation,True,True,1849,1849,,100.0
+F2,tuition_allowances,F2C08,2018,F1718_F2,f1718_f2_rv.csv,Allowances applied to tuition and fees,True,True,1849,1847,,99.9
+F2,change_in_net_assets,F2B04,2018,F1718_F2,f1718_f2_rv.csv,Total change in net assets,True,True,1849,1646,,89.0
+F2,endowment_boy,F2H01,2018,F1718_F2,f1718_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1849,1366,,73.9
+F2,endowment_eoy,F2H02,2018,F1718_F2,f1718_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1849,1366,,73.9
+F2,expendable_net_assets,F2I05,2018,F1718_F2,f1718_f2_rv.csv,,False,False,1849,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2019,F1819_F2,f1819_f2_rv.csv,Total assets,True,True,1836,1637,,89.2
+F2,total_liabilities,F2A03,2019,F1819_F2,f1819_f2_rv.csv,Total liabilities,True,True,1836,1637,,89.2
+F2,plant_debt,F2A03A,2019,F1819_F2,f1819_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1836,1637,,89.2
+F2,unrestricted_net_assets,F2A04,2019,F1819_F2,f1819_f2_rv.csv,Total unrestricted net assets,True,True,1836,1637,,89.2
+F2,total_net_assets,F2A06,2019,F1819_F2,f1819_f2_rv.csv,Total net assets,True,True,1836,1637,,89.2
+F2,long_term_investments,F2A01,2019,F1819_F2,f1819_f2_rv.csv,Long-term investments,True,True,1836,1637,,89.2
+F2,total_revenue,F2D16,2019,F1819_F2,f1819_f2_rv.csv,Total revenues and investment return - Total,True,True,1836,1836,,100.0
+F2,tuition_revenue_net,F2D01,2019,F1819_F2,f1819_f2_rv.csv,Tuition and fees - Total,True,True,1836,1836,,100.0
+F2,investment_return,F2D10,2019,F1819_F2,f1819_f2_rv.csv,Investment return - Total,True,True,1836,1836,,100.0
+F2,private_gifts_grants,F2D08,2019,F1819_F2,f1819_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1836,1836,,100.0
+F2,federal_grants_contracts,F2D05,2019,F1819_F2,f1819_f2_rv.csv,Federal grants and contracts - Total,True,True,1836,1836,,100.0
+F2,auxiliary_revenue,F2D12,2019,F1819_F2,f1819_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1836,1716,,93.5
+F2,total_expenses,F2E131,2019,F1819_F2,f1819_f2_rv.csv,Total expenses-Total amount,True,True,1836,1836,,100.0
+F2,interest_expense,F2E136,2019,F1819_F2,f1819_f2_rv.csv,Total expenses-Interest,True,True,1836,1836,,100.0
+F2,depreciation_expense,F2E135,2019,F1819_F2,f1819_f2_rv.csv,Total expenses-Depreciation,True,True,1836,1836,,100.0
+F2,tuition_allowances,F2C08,2019,F1819_F2,f1819_f2_rv.csv,Allowances applied to tuition and fees,True,True,1836,1834,,99.9
+F2,change_in_net_assets,F2B04,2019,F1819_F2,f1819_f2_rv.csv,Total change in net assets,True,True,1836,1637,,89.2
+F2,endowment_boy,F2H01,2019,F1819_F2,f1819_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1836,1360,,74.1
+F2,endowment_eoy,F2H02,2019,F1819_F2,f1819_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1836,1360,,74.1
+F2,expendable_net_assets,F2I05,2019,F1819_F2,f1819_f2_rv.csv,,False,False,1836,0,FY2020-FY2024 only,0.0
+F2,total_assets,F2A02,2020,F1920_F2,f1920_f2_rv.csv,Total assets,True,True,1819,1620,,89.1
+F2,total_liabilities,F2A03,2020,F1920_F2,f1920_f2_rv.csv,Total liabilities,True,True,1819,1620,,89.1
+F2,plant_debt,F2A03A,2020,F1920_F2,f1920_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1819,1620,,89.1
+F2,unrestricted_net_assets,F2A04,2020,F1920_F2,f1920_f2_rv.csv,Total unrestricted net assets,True,True,1819,1620,,89.1
+F2,total_net_assets,F2A06,2020,F1920_F2,f1920_f2_rv.csv,Total net assets,True,True,1819,1620,,89.1
+F2,long_term_investments,F2A01,2020,F1920_F2,f1920_f2_rv.csv,Long-term investments,True,True,1819,1620,,89.1
+F2,total_revenue,F2D16,2020,F1920_F2,f1920_f2_rv.csv,Total revenues and investment return - Total,True,True,1819,1819,,100.0
+F2,tuition_revenue_net,F2D01,2020,F1920_F2,f1920_f2_rv.csv,Tuition and fees - Total,True,True,1819,1819,,100.0
+F2,investment_return,F2D10,2020,F1920_F2,f1920_f2_rv.csv,Investment return - Total,True,True,1819,1819,,100.0
+F2,private_gifts_grants,F2D08,2020,F1920_F2,f1920_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1819,1819,,100.0
+F2,federal_grants_contracts,F2D05,2020,F1920_F2,f1920_f2_rv.csv,Federal grants and contracts - Total,True,True,1819,1819,,100.0
+F2,auxiliary_revenue,F2D12,2020,F1920_F2,f1920_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1819,1699,,93.4
+F2,total_expenses,F2E131,2020,F1920_F2,f1920_f2_rv.csv,Total expenses-Total amount,True,True,1819,1819,,100.0
+F2,interest_expense,F2E136,2020,F1920_F2,f1920_f2_rv.csv,Total expenses-Interest,True,True,1819,1819,,100.0
+F2,depreciation_expense,F2E135,2020,F1920_F2,f1920_f2_rv.csv,Total expenses-Depreciation,True,True,1819,1819,,100.0
+F2,tuition_allowances,F2C08,2020,F1920_F2,f1920_f2_rv.csv,Allowances applied to tuition and fees,True,True,1819,1817,,99.9
+F2,change_in_net_assets,F2B04,2020,F1920_F2,f1920_f2_rv.csv,Total change in net assets,True,True,1819,1620,,89.1
+F2,endowment_boy,F2H01,2020,F1920_F2,f1920_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1819,1351,,74.3
+F2,endowment_eoy,F2H02,2020,F1920_F2,f1920_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1819,1351,,74.3
+F2,expendable_net_assets,F2I05,2020,F1920_F2,f1920_f2_rv.csv,Expendable net assets,True,True,1819,1620,FY2020-FY2024 only,89.1
+F2,total_assets,F2A02,2021,F2021_F2,f2021_f2_rv.csv,Total assets,True,True,1805,1608,,89.1
+F2,total_liabilities,F2A03,2021,F2021_F2,f2021_f2_rv.csv,Total liabilities,True,True,1805,1608,,89.1
+F2,plant_debt,F2A03A,2021,F2021_F2,f2021_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1805,1608,,89.1
+F2,unrestricted_net_assets,F2A04,2021,F2021_F2,f2021_f2_rv.csv,Total unrestricted net assets,True,True,1805,1608,,89.1
+F2,total_net_assets,F2A06,2021,F2021_F2,f2021_f2_rv.csv,Total net assets,True,True,1805,1608,,89.1
+F2,long_term_investments,F2A01,2021,F2021_F2,f2021_f2_rv.csv,Long-term investments,True,True,1805,1608,,89.1
+F2,total_revenue,F2D16,2021,F2021_F2,f2021_f2_rv.csv,Total revenues and investment return - Total,True,True,1805,1805,,100.0
+F2,tuition_revenue_net,F2D01,2021,F2021_F2,f2021_f2_rv.csv,Tuition and fees - Total,True,True,1805,1805,,100.0
+F2,investment_return,F2D10,2021,F2021_F2,f2021_f2_rv.csv,Investment return - Total,True,True,1805,1805,,100.0
+F2,private_gifts_grants,F2D08,2021,F2021_F2,f2021_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1805,1805,,100.0
+F2,federal_grants_contracts,F2D05,2021,F2021_F2,f2021_f2_rv.csv,Federal grants and contracts - Total,True,True,1805,1805,,100.0
+F2,auxiliary_revenue,F2D12,2021,F2021_F2,f2021_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1805,1684,,93.3
+F2,total_expenses,F2E131,2021,F2021_F2,f2021_f2_rv.csv,Total expenses-Total amount,True,True,1805,1805,,100.0
+F2,interest_expense,F2E136,2021,F2021_F2,f2021_f2_rv.csv,Total expenses-Interest,True,True,1805,1805,,100.0
+F2,depreciation_expense,F2E135,2021,F2021_F2,f2021_f2_rv.csv,Total expenses-Depreciation,True,True,1805,1805,,100.0
+F2,tuition_allowances,F2C08,2021,F2021_F2,f2021_f2_rv.csv,Allowances applied to tuition and fees,True,True,1805,1803,,99.9
+F2,change_in_net_assets,F2B04,2021,F2021_F2,f2021_f2_rv.csv,Total change in net assets,True,True,1805,1608,,89.1
+F2,endowment_boy,F2H01,2021,F2021_F2,f2021_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1805,1348,,74.7
+F2,endowment_eoy,F2H02,2021,F2021_F2,f2021_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1805,1348,,74.7
+F2,expendable_net_assets,F2I05,2021,F2021_F2,f2021_f2_rv.csv,Expendable net assets,True,True,1805,1608,FY2020-FY2024 only,89.1
+F2,total_assets,F2A02,2022,F2122_F2,f2122_f2_rv.csv,Total assets,True,True,1782,1598,,89.7
+F2,total_liabilities,F2A03,2022,F2122_F2,f2122_f2_rv.csv,Total liabilities,True,True,1782,1598,,89.7
+F2,plant_debt,F2A03A,2022,F2122_F2,f2122_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1782,1598,,89.7
+F2,unrestricted_net_assets,F2A04,2022,F2122_F2,f2122_f2_rv.csv,Total unrestricted net assets,True,True,1782,1598,,89.7
+F2,total_net_assets,F2A06,2022,F2122_F2,f2122_f2_rv.csv,Total net assets,True,True,1782,1598,,89.7
+F2,long_term_investments,F2A01,2022,F2122_F2,f2122_f2_rv.csv,Long-term investments,True,True,1782,1598,,89.7
+F2,total_revenue,F2D16,2022,F2122_F2,f2122_f2_rv.csv,Total revenues and investment return - Total,True,True,1782,1782,,100.0
+F2,tuition_revenue_net,F2D01,2022,F2122_F2,f2122_f2_rv.csv,Tuition and fees - Total,True,True,1782,1782,,100.0
+F2,investment_return,F2D10,2022,F2122_F2,f2122_f2_rv.csv,Investment return - Total,True,True,1782,1782,,100.0
+F2,private_gifts_grants,F2D08,2022,F2122_F2,f2122_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1782,1782,,100.0
+F2,federal_grants_contracts,F2D05,2022,F2122_F2,f2122_f2_rv.csv,Federal grants and contracts - Total,True,True,1782,1782,,100.0
+F2,auxiliary_revenue,F2D12,2022,F2122_F2,f2122_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1782,1670,,93.7
+F2,total_expenses,F2E131,2022,F2122_F2,f2122_f2_rv.csv,Total expenses-Total amount,True,True,1782,1782,,100.0
+F2,interest_expense,F2E136,2022,F2122_F2,f2122_f2_rv.csv,Total expenses-Interest,True,True,1782,1782,,100.0
+F2,depreciation_expense,F2E135,2022,F2122_F2,f2122_f2_rv.csv,Total expenses-Depreciation,True,True,1782,1782,,100.0
+F2,tuition_allowances,F2C08,2022,F2122_F2,f2122_f2_rv.csv,Allowances applied to tuition and fees,True,True,1782,1780,,99.9
+F2,change_in_net_assets,F2B04,2022,F2122_F2,f2122_f2_rv.csv,Total change in net assets,True,True,1782,1598,,89.7
+F2,endowment_boy,F2H01,2022,F2122_F2,f2122_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1782,1331,,74.7
+F2,endowment_eoy,F2H02,2022,F2122_F2,f2122_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1782,1331,,74.7
+F2,expendable_net_assets,F2I05,2022,F2122_F2,f2122_f2_rv.csv,Expendable net assets,True,True,1782,1598,FY2020-FY2024 only,89.7
+F2,total_assets,F2A02,2023,F2223_F2,f2223_f2_rv.csv,Total assets,True,True,1766,1586,,89.8
+F2,total_liabilities,F2A03,2023,F2223_F2,f2223_f2_rv.csv,Total liabilities,True,True,1766,1586,,89.8
+F2,plant_debt,F2A03A,2023,F2223_F2,f2223_f2_rv.csv,"Debt related to Property, Plant, and Equipment",True,True,1766,1586,,89.8
+F2,unrestricted_net_assets,F2A04,2023,F2223_F2,f2223_f2_rv.csv,Total unrestricted net assets,True,True,1766,1586,,89.8
+F2,total_net_assets,F2A06,2023,F2223_F2,f2223_f2_rv.csv,Total net assets,True,True,1766,1586,,89.8
+F2,long_term_investments,F2A01,2023,F2223_F2,f2223_f2_rv.csv,Long-term investments,True,True,1766,1586,,89.8
+F2,total_revenue,F2D16,2023,F2223_F2,f2223_f2_rv.csv,Total revenues and investment return - Total,True,True,1766,1766,,100.0
+F2,tuition_revenue_net,F2D01,2023,F2223_F2,f2223_f2_rv.csv,Tuition and fees - Total,True,True,1766,1766,,100.0
+F2,investment_return,F2D10,2023,F2223_F2,f2223_f2_rv.csv,Investment return - Total,True,True,1766,1766,,100.0
+F2,private_gifts_grants,F2D08,2023,F2223_F2,f2223_f2_rv.csv,"Private gifts, grants, and contracts - Total",True,True,1766,1766,,100.0
+F2,federal_grants_contracts,F2D05,2023,F2223_F2,f2223_f2_rv.csv,Federal grants and contracts - Total,True,True,1766,1766,,100.0
+F2,auxiliary_revenue,F2D12,2023,F2223_F2,f2223_f2_rv.csv,Sales and services of auxiliary enterprises - Total,True,True,1766,1658,,93.9
+F2,total_expenses,F2E131,2023,F2223_F2,f2223_f2_rv.csv,Total expenses-Total amount,True,True,1766,1766,,100.0
+F2,interest_expense,F2E136,2023,F2223_F2,f2223_f2_rv.csv,Total expenses-Interest,True,True,1766,1766,,100.0
+F2,depreciation_expense,F2E135,2023,F2223_F2,f2223_f2_rv.csv,Total expenses-Depreciation,True,True,1766,1766,,100.0
+F2,tuition_allowances,F2C08,2023,F2223_F2,f2223_f2_rv.csv,Allowances applied to tuition and fees,True,True,1766,1764,,99.9
+F2,change_in_net_assets,F2B04,2023,F2223_F2,f2223_f2_rv.csv,Total change in net assets,True,True,1766,1586,,89.8
+F2,endowment_boy,F2H01,2023,F2223_F2,f2223_f2_rv.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1766,1319,,74.7
+F2,endowment_eoy,F2H02,2023,F2223_F2,f2223_f2_rv.csv,Value of endowment assets at the end of the fiscal year,True,True,1766,1319,,74.7
+F2,expendable_net_assets,F2I05,2023,F2223_F2,f2223_f2_rv.csv,Expendable net assets,True,True,1766,1586,FY2020-FY2024 only,89.8
+F2,total_assets,F2A02,2024,F2324_F2,f2324_f2.csv,Total assets,True,True,1750,1568,,89.6
+F2,total_liabilities,F2A03,2024,F2324_F2,f2324_f2.csv,Total liabilities,True,True,1750,1568,,89.6
+F2,plant_debt,F2A03A,2024,F2324_F2,f2324_f2.csv,"Debt related to Property, Plant, and Equipment",True,True,1750,1568,,89.6
+F2,unrestricted_net_assets,F2A04,2024,F2324_F2,f2324_f2.csv,Total unrestricted net assets,True,True,1750,1568,,89.6
+F2,total_net_assets,F2A06,2024,F2324_F2,f2324_f2.csv,Total net assets,True,True,1750,1568,,89.6
+F2,long_term_investments,F2A01,2024,F2324_F2,f2324_f2.csv,Long-term investments,True,True,1750,1568,,89.6
+F2,total_revenue,F2D16,2024,F2324_F2,f2324_f2.csv,Total revenues and investment return - Total,True,True,1750,1750,,100.0
+F2,tuition_revenue_net,F2D01,2024,F2324_F2,f2324_f2.csv,Tuition and fees - Total,True,True,1750,1750,,100.0
+F2,investment_return,F2D10,2024,F2324_F2,f2324_f2.csv,Investment return - Total,True,True,1750,1750,,100.0
+F2,private_gifts_grants,F2D08,2024,F2324_F2,f2324_f2.csv,"Private gifts, grants, and contracts - Total",True,True,1750,1750,,100.0
+F2,federal_grants_contracts,F2D05,2024,F2324_F2,f2324_f2.csv,Federal grants and contracts - Total,True,True,1750,1750,,100.0
+F2,auxiliary_revenue,F2D12,2024,F2324_F2,f2324_f2.csv,Sales and services of auxiliary enterprises - Total,True,True,1750,1643,,93.9
+F2,total_expenses,F2E131,2024,F2324_F2,f2324_f2.csv,Total expenses-Total amount,True,True,1750,1750,,100.0
+F2,interest_expense,F2E136,2024,F2324_F2,f2324_f2.csv,Total expenses-Interest,True,True,1750,1750,,100.0
+F2,depreciation_expense,F2E135,2024,F2324_F2,f2324_f2.csv,Total expenses-Depreciation,True,True,1750,1750,,100.0
+F2,tuition_allowances,F2C08,2024,F2324_F2,f2324_f2.csv,Allowances applied to tuition and fees,True,True,1750,1748,,99.9
+F2,change_in_net_assets,F2B04,2024,F2324_F2,f2324_f2.csv,Total change in net assets,True,True,1750,1568,,89.6
+F2,endowment_boy,F2H01,2024,F2324_F2,f2324_f2.csv,Value of endowment assets at the beginning of the fiscal year,True,True,1750,1304,,74.5
+F2,endowment_eoy,F2H02,2024,F2324_F2,f2324_f2.csv,Value of endowment assets at the end of the fiscal year,True,True,1750,1304,,74.5
+F2,expendable_net_assets,F2I05,2024,F2324_F2,f2324_f2.csv,Expendable net assets,True,True,1750,1568,FY2020-FY2024 only,89.6
+EF_A,fall_enrollment,EFTOTLT,2012,EF2012A,ef2012a_rv.csv,Grand total,True,True,141849,7505,EFALEVEL == 1,5.3
+EF_A,fall_undergrad,EFTOTLT,2012,EF2012A,ef2012a_rv.csv,Grand total,True,True,141849,7165,EFALEVEL == 2,5.1
+EF_A,fall_first_time,EFTOTLT,2012,EF2012A,ef2012a_rv.csv,Grand total,True,True,141849,6939,EFALEVEL == 4,4.9
+EF_A,fall_full_time,EFTOTLT,2012,EF2012A,ef2012a_rv.csv,Grand total,True,True,141849,7454,EFALEVEL == 21,5.3
+EF_A,fall_enrollment,EFTOTLT,2013,EF2013A,ef2013a_rv.csv,Grand total,True,True,141334,7463,EFALEVEL == 1,5.3
+EF_A,fall_undergrad,EFTOTLT,2013,EF2013A,ef2013a_rv.csv,Grand total,True,True,141334,7153,EFALEVEL == 2,5.1
+EF_A,fall_first_time,EFTOTLT,2013,EF2013A,ef2013a_rv.csv,Grand total,True,True,141334,6872,EFALEVEL == 4,4.9
+EF_A,fall_full_time,EFTOTLT,2013,EF2013A,ef2013a_rv.csv,Grand total,True,True,141334,7413,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2014,EF2014A,ef2014a_rv.csv,Grand total,True,True,139715,7360,EFALEVEL == 1,5.3
+EF_A,fall_undergrad,EFTOTLT,2014,EF2014A,ef2014a_rv.csv,Grand total,True,True,139715,7051,EFALEVEL == 2,5.0
+EF_A,fall_first_time,EFTOTLT,2014,EF2014A,ef2014a_rv.csv,Grand total,True,True,139715,6773,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2014,EF2014A,ef2014a_rv.csv,Grand total,True,True,139715,7313,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2015,EF2015A,ef2015a_rv.csv,Grand total,True,True,137017,7229,EFALEVEL == 1,5.3
+EF_A,fall_undergrad,EFTOTLT,2015,EF2015A,ef2015a_rv.csv,Grand total,True,True,137017,6916,EFALEVEL == 2,5.0
+EF_A,fall_first_time,EFTOTLT,2015,EF2015A,ef2015a_rv.csv,Grand total,True,True,137017,6641,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2015,EF2015A,ef2015a_rv.csv,Grand total,True,True,137017,7182,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2016,EF2016A,ef2016a_rv.csv,Grand total,True,True,129919,6820,EFALEVEL == 1,5.2
+EF_A,fall_undergrad,EFTOTLT,2016,EF2016A,ef2016a_rv.csv,Grand total,True,True,129919,6511,EFALEVEL == 2,5.0
+EF_A,fall_first_time,EFTOTLT,2016,EF2016A,ef2016a_rv.csv,Grand total,True,True,129919,6196,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2016,EF2016A,ef2016a_rv.csv,Grand total,True,True,129919,6772,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2017,EF2017A,ef2017a_rv.csv,Grand total,True,True,127770,6676,EFALEVEL == 1,5.2
+EF_A,fall_undergrad,EFTOTLT,2017,EF2017A,ef2017a_rv.csv,Grand total,True,True,127770,6373,EFALEVEL == 2,5.0
+EF_A,fall_first_time,EFTOTLT,2017,EF2017A,ef2017a_rv.csv,Grand total,True,True,127770,6108,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2017,EF2017A,ef2017a_rv.csv,Grand total,True,True,127770,6636,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2018,EF2018A,ef2018a_rv.csv,Grand total,True,True,121842,6354,EFALEVEL == 1,5.2
+EF_A,fall_undergrad,EFTOTLT,2018,EF2018A,ef2018a_rv.csv,Grand total,True,True,121842,6054,EFALEVEL == 2,5.0
+EF_A,fall_first_time,EFTOTLT,2018,EF2018A,ef2018a_rv.csv,Grand total,True,True,121842,5801,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2018,EF2018A,ef2018a_rv.csv,Grand total,True,True,121842,6308,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2019,EF2019A,ef2019a_rv.csv,Grand total,True,True,118917,6179,EFALEVEL == 1,5.2
+EF_A,fall_undergrad,EFTOTLT,2019,EF2019A,ef2019a_rv.csv,Grand total,True,True,118917,5887,EFALEVEL == 2,5.0
+EF_A,fall_first_time,EFTOTLT,2019,EF2019A,ef2019a_rv.csv,Grand total,True,True,118917,5658,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2019,EF2019A,ef2019a_rv.csv,Grand total,True,True,118917,6135,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2020,EF2020A,ef2020a_rv.csv,Grand total,True,True,117881,6129,EFALEVEL == 1,5.2
+EF_A,fall_undergrad,EFTOTLT,2020,EF2020A,ef2020a_rv.csv,Grand total,True,True,117881,5843,EFALEVEL == 2,5.0
+EF_A,fall_first_time,EFTOTLT,2020,EF2020A,ef2020a_rv.csv,Grand total,True,True,117881,5603,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2020,EF2020A,ef2020a_rv.csv,Grand total,True,True,117881,6076,EFALEVEL == 21,5.2
+EF_A,fall_enrollment,EFTOTLT,2021,EF2021A,ef2021a_rv.csv,Grand total,True,True,116965,6050,EFALEVEL == 1,5.2
+EF_A,fall_undergrad,EFTOTLT,2021,EF2021A,ef2021a_rv.csv,Grand total,True,True,116965,5771,EFALEVEL == 2,4.9
+EF_A,fall_first_time,EFTOTLT,2021,EF2021A,ef2021a_rv.csv,Grand total,True,True,116965,5574,EFALEVEL == 4,4.8
+EF_A,fall_full_time,EFTOTLT,2021,EF2021A,ef2021a_rv.csv,Grand total,True,True,116965,5995,EFALEVEL == 21,5.1
+EF_A,fall_enrollment,EFTOTLT,2022,EF2022A,ef2022a_rv.csv,Grand total,True,True,116155,5978,EFALEVEL == 1,5.1
+EF_A,fall_undergrad,EFTOTLT,2022,EF2022A,ef2022a_rv.csv,Grand total,True,True,116155,5706,EFALEVEL == 2,4.9
+EF_A,fall_first_time,EFTOTLT,2022,EF2022A,ef2022a_rv.csv,Grand total,True,True,116155,5503,EFALEVEL == 4,4.7
+EF_A,fall_full_time,EFTOTLT,2022,EF2022A,ef2022a_rv.csv,Grand total,True,True,116155,5927,EFALEVEL == 21,5.1
+EF_A,fall_enrollment,EFTOTLT,2023,EF2023A,ef2023a_rv.csv,Grand total,True,True,115190,5914,EFALEVEL == 1,5.1
+EF_A,fall_undergrad,EFTOTLT,2023,EF2023A,ef2023a_rv.csv,Grand total,True,True,115190,5647,EFALEVEL == 2,4.9
+EF_A,fall_first_time,EFTOTLT,2023,EF2023A,ef2023a_rv.csv,Grand total,True,True,115190,5455,EFALEVEL == 4,4.7
+EF_A,fall_full_time,EFTOTLT,2023,EF2023A,ef2023a_rv.csv,Grand total,True,True,115190,5867,EFALEVEL == 21,5.1
+EF_A,fall_enrollment,EFTOTLT,2024,EF2024A,ef2024a.csv,Grand total,True,True,113833,5842,EFALEVEL == 1,5.1
+EF_A,fall_undergrad,EFTOTLT,2024,EF2024A,ef2024a.csv,Grand total,True,True,113833,5577,EFALEVEL == 2,4.9
+EF_A,fall_first_time,EFTOTLT,2024,EF2024A,ef2024a.csv,Grand total,True,True,113833,5388,EFALEVEL == 4,4.7
+EF_A,fall_full_time,EFTOTLT,2024,EF2024A,ef2024a.csv,Grand total,True,True,113833,5790,EFALEVEL == 21,5.1
+EFFY,annual_enrollment,EFYTOTLT,2012,EFFY2012,effy2012_rv.csv,Grand total,True,True,16898,7544,EFFYLEV == 1,44.6
+EFFY,annual_enrollment,EFYTOTLT,2013,EFFY2013,effy2013_rv.csv,Grand total,True,True,16881,7514,EFFYLEV == 1,44.5
+EFFY,annual_enrollment,EFYTOTLT,2014,EFFY2014,effy2014_rv.csv,Grand total,True,True,16687,7429,EFFYLEV == 1,44.5
+EFFY,annual_enrollment,EFYTOTLT,2015,EFFY2015,effy2015_rv.csv,Grand total,True,True,16475,7322,EFFYLEV == 1,44.4
+EFFY,annual_enrollment,EFYTOTLT,2016,EFFY2016,effy2016_rv.csv,Grand total,True,True,15727,6951,EFFYLEV == 1,44.2
+EFFY,annual_enrollment,EFYTOTLT,2017,EFFY2017,effy2017_rv.csv,Grand total,True,True,15395,6785,EFFYLEV == 1,44.1
+EFFY,annual_enrollment,EFYTOTLT,2018,EFFY2018,effy2018_rv.csv,Grand total,True,True,14944,6562,EFFYLEV == 1,43.9
+EFFY,annual_enrollment,EFYTOTLT,2019,EFFY2019,effy2019_rv.csv,Grand total,True,True,14326,6272,EFFYLEV == 1,43.8
+EFFY,annual_enrollment,EFYTOTLT,2020,EFFY2020,effy2020_rv.csv,Grand total,True,True,103723,6169,EFFYLEV == 1,5.9
+EFFY,annual_enrollment,EFYTOTLT,2021,EFFY2021,effy2021_rv.csv,Grand total,True,True,103615,6086,EFFYLEV == 1,5.9
+EFFY,annual_enrollment,EFYTOTLT,2022,EFFY2022,effy2022_rv.csv,Grand total,True,True,117543,6036,EFFYLEV == 1,5.1
+EFFY,annual_enrollment,EFYTOTLT,2023,EFFY2023,effy2023_RV.csv,Grand total,True,True,116437,5959,EFFYLEV == 1,5.1
+EFFY,annual_enrollment,EFYTOTLT,2024,EFFY2024,effy2024_rv.csv,Grand total,True,True,115037,5861,EFFYLEV == 1,5.1
+EFFY,annual_enrollment,EFYTOTLT,2025,EFFY2025,effy2025.csv,Grand total,True,True,114046,5805,EFFYLEV == 1,5.1
+DRVEF12,full_time_equivalent_enrollment,FTE12MN,2021,DRVEF122021,drvef122021_rv.csv,12-month full-time equivalent enrollment,True,True,6087,6087,,100.0
+DRVEF12,full_time_equivalent_enrollment,FTE12MN,2022,DRVEF122022,drvef122022_rv.csv,12-month full-time equivalent enrollment,True,True,6037,6037,,100.0
+DRVEF12,full_time_equivalent_enrollment,FTE12MN,2023,DRVEF122023,drvef122023_RV.csv,12-month full-time equivalent enrollment,True,True,5960,5960,,100.0
+DRVEF12,full_time_equivalent_enrollment,FTE12MN,2024,DRVEF122024,drvef122024_rv.csv,12-month full-time equivalent enrollment,True,True,5862,5862,,100.0
+DRVEF12,full_time_equivalent_enrollment,FTE12MN,2025,DRVEF122025,drvef122025.csv,12-month full-time equivalent enrollment,True,True,5806,5806,,100.0
+C_A,total_completions,CTOTALT,2012,C2012_A,c2012_a_rv.csv,Grand total,True,True,270217,7552,"MAJORNUM==1, CIP 99 excluded",2.8
+C_A,total_completions,CTOTALT,2013,C2013_A,c2013_a_rv.csv,Grand total,True,True,284937,7513,"MAJORNUM==1, CIP 99 excluded",2.6
+C_A,total_completions,CTOTALT,2014,C2014_A,c2014_a_rv.csv,Grand total,True,True,293274,7430,"MAJORNUM==1, CIP 99 excluded",2.5
+C_A,total_completions,CTOTALT,2015,C2015_A,c2015_a_rv.csv,Grand total,True,True,300263,7322,"MAJORNUM==1, CIP 99 excluded",2.4
+C_A,total_completions,CTOTALT,2016,C2016_A,c2016_a_rv.csv,Grand total,True,True,302043,6950,"MAJORNUM==1, CIP 99 excluded",2.3
+C_A,total_completions,CTOTALT,2017,C2017_A,c2017_a_rv.csv,Grand total,True,True,308882,6788,"MAJORNUM==1, CIP 99 excluded",2.2
+C_A,total_completions,CTOTALT,2018,C2018_A,c2018_a_rv.csv,Grand total,True,True,290149,6571,"MAJORNUM==1, CIP 99 excluded",2.3
+C_A,total_completions,CTOTALT,2019,C2019_A,c2019_a_rv.csv,Grand total,True,True,290972,6270,"MAJORNUM==1, CIP 99 excluded",2.2
+C_A,total_completions,CTOTALT,2020,C2020_A,c2020_a_rv.csv,Grand total,True,True,289833,6173,"MAJORNUM==1, CIP 99 excluded",2.1
+C_A,total_completions,CTOTALT,2021,C2021_A,c2021_a_rv.csv,Grand total,True,True,296365,6089,"MAJORNUM==1, CIP 99 excluded",2.1
+C_A,total_completions,CTOTALT,2022,C2022_A,c2022_a_rv.csv,Grand total,True,True,301055,6042,"MAJORNUM==1, CIP 99 excluded",2.0
+C_A,total_completions,CTOTALT,2023,C2023_A,c2023_a_RV.csv,Grand total,True,True,303460,5960,"MAJORNUM==1, CIP 99 excluded",2.0
+C_A,total_completions,CTOTALT,2024,C2024_A,c2024_a_rv.csv,Grand total,True,True,307825,5869,"MAJORNUM==1, CIP 99 excluded",1.9
+C_A,total_completions,CTOTALT,2025,C2025_A,c2025_a.csv,Grand total,True,True,313566,5811,"MAJORNUM==1, CIP 99 excluded",1.9

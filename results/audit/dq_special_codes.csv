@@ -1,0 +1,16 @@
+variable,missing,zero,negative,code_minus1,code_minus2,code_minus3
+total_assets,94,2,0,0,0,0
+total_liabilities,94,3,0,0,0,0
+unrestricted_net_assets,94,3,342,0,0,0
+total_net_assets,94,3,71,0,0,0
+total_revenue,94,0,16,0,0,0
+tuition_revenue_net,94,0,0,0,0,0
+investment_return,94,290,2026,0,0,0
+total_expenses,94,0,0,0,0,0
+tuition_allowances,94,298,0,0,0,0
+endowment_eoy,562,3,0,0,0,0
+change_in_net_assets,94,1,3494,0,0,0
+fall_enrollment,94,0,0,0,0,0
+annual_enrollment,80,0,0,0,0,0
+total_completions,80,3,0,0,0,0
+fall_first_time,337,0,0,0,0,0

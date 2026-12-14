@@ -1,0 +1,56 @@
+area,check,value,expectation,status,note
+0 source,financial features recomputed from the raw IPEDS F2 CSVs (200 random eligible institution-years x 8 features),1600/1600,all match,PASS,"independent of extract.py; revised (_rv) member used where present, as in the pipeline"
+1 values,infinite feature values (eligible rows),0,0,PASS,
+1 values,zero denominators reaching a ratio,11,0 (safe division returns missing),PASS,safe division (sdiv) sets the ratio to missing; counts are rows with a zero denominator
+1 values,negative total revenue (F2D16 < 0): operating_margin and tuition_dependence keep a sign-inverted ratio,16,0,FLAG,"rows: 16; F2D16 includes investment return, so large investment losses make it negative. The baseline (prior-study) definition is reproduced unchanged; values are clipped by winsorizing"
+1 values,non-positive core revenue: core_operating_margin set missing,0,documented,PASS,
+1 values,eligible rows with any enhanced feature missing,3240,imputed with training median,FLAG,share 0.295
+2 codes,IPEDS special codes (-1/-2/-3) in numeric inputs,0,0 (blank -> missing; never coerced to 0),PASS,IPEDS complete data files leave missing values blank and record status in X-flags
+2 codes,"negative values in non-negative quantities (assets, liabilities, expenses, endowment, enrollment, completions)",0,0,PASS,
+2 codes,"endowment flagged 'A' (not applicable) stored as missing, then median-imputed",468,genuine zero endowment should not be imputed as the median,FLAG,"104 institutions; median long-term investments $2,396 vs $42,323,284; two-year event rate 0.034 vs 0.017. Sensitivity (zero coding): preprocessing_sensitivity.csv"
+2 codes,implied zeros (flag Z) kept as reported zeros,131,kept as 0,PASS,investment_return: 117; tuition_allowances: 14
+3 imputation,eligible rows with any core F2 item NCES-imputed (flags B-P),10,small; disclosed,PASS,share 0.0009; by year max 0.0036; reported (R) share of total revenue 0.9909
+3 imputation,eligible rows with no F2 record,94,disclosed,FLAG,share 0.0086
+4 joins,"duplicate (unitid, year) in panel",0,0,PASS,
+4 joins,"duplicate (unitid, fiscal year) in F2",0,0,PASS,
+4 joins,"duplicate (unitid, year) in EF",0,0,PASS,
+4 joins,"duplicate (unitid, year) in EFFY",0,0,PASS,
+4 joins,"match rate of HD PNP 4-year rows to F2 / EF / C_A / EFFY, 2012-2024 (min)",0.9503,documented,PASS,completions: 0.978-0.992; ef: 0.973-0.988; effy: 0.978-0.992; f2: 0.950-0.958
+4 joins,C_A: sum of first-major completions over CIPs (excl. 99) equals the CIP-99 grand total,1.0,1.0,PASS,rows compared 10892
+4 joins,"fall enrollment uses EFALEVEL=1 (all students total) only, unique per institution-year",0,0,PASS,unit test test_enrollment_total_uses_level_1_not_sum
+4 joins,undergraduate enrollment exceeds total enrollment,0,0,PASS,
+4 joins,first-time students exceed undergraduate enrollment,0,0,PASS,
+5 timing,features for years <= 2015 identical when all data after 2015 are removed,True,True,PASS,
+5 timing,features for years <= 2018 identical when all data after 2018 are removed,True,True,PASS,
+5 timing,features for years <= 2021 identical when all data after 2021 are removed,True,True,PASS,
+5 timing,1-year change features defined across a missing calendar year (bridged gap),0,0,PASS,institution-years following a gap: 9
+5 timing,risk rows with origin after the institution's event (post-event observations),0,0,PASS,
+5 timing,latest covariate year relative to origin (lag 1),2,2,PASS,
+6 definitions,F2 code titles verified in every year's dictionary (excluding F2I05 before FY2020),252/252,all,PASS,
+6 definitions,"largest year-over-year change in the median of operating_margin, in pooled IQR units",1.753,< 0.5 IQR unless explained,FLAG,"year 2022; total margin includes investment return (F2D16), which swung with FY2021 market gains and FY2022 losses"
+6 definitions,"largest year-over-year change in the median of core_operating_margin, in pooled IQR units",0.514,< 0.5 IQR unless explained,FLAG,"year 2023; federal grants as a share of core revenue (median) 0.012 (2019), 0.090 (2022), 0.026 (2023): consistent with temporary federal pandemic relief ending, not a definitional break"
+6 definitions,"largest year-over-year change in the median of liabilities_to_assets, in pooled IQR units",0.21,< 0.5 IQR unless explained,PASS,year 2021
+6 definitions,"largest year-over-year change in the median of unrestricted_na_to_expenses, in pooled IQR units",0.165,< 0.5 IQR unless explained,PASS,year 2021
+6 definitions,"largest year-over-year change in the median of endowment_to_expenses, in pooled IQR units",0.158,< 0.5 IQR unless explained,PASS,year 2021
+6 definitions,"largest year-over-year change in the median of tuition_discount_rate, in pooled IQR units",0.054,< 0.5 IQR unless explained,PASS,year 2016
+6 definitions,"largest year-over-year change in the median of tuition_dependence, in pooled IQR units",0.607,< 0.5 IQR unless explained,FLAG,"year 2021; total margin includes investment return (F2D16), which swung with FY2021 market gains and FY2022 losses"
+7 accounting,"total assets - total liabilities != total net assets (F2A02 - F2A03 vs F2A06; tol max($1k, 0.5% of assets))",0 of 10878,flag; never delete,PASS,identity; rows listed in dq_accounting_flags.csv; observations retained
+7 accounting,unrestricted net assets exceed total net assets (restricted net assets negative),0 of 10878,flag; never delete,PASS,plausibility; rows listed in dq_accounting_flags.csv; observations retained
+7 accounting,change in net assets differs from revenue - expenses by > 2% of expenses (F2B04 includes 'other changes'; not an identity),1822 of 10878,flag; never delete,FLAG,reconciliation; rows listed in dq_accounting_flags.csv; observations retained
+7 accounting,endowment exceeds total assets (F2H02 includes affiliated foundations),1 of 10878,flag; never delete,FLAG,plausibility; rows listed in dq_accounting_flags.csv; observations retained
+7 accounting,liabilities exceed assets (negative net assets; genuine distress signal),71 of 10878,flag; never delete,FLAG,plausibility; rows listed in dq_accounting_flags.csv; observations retained
+8 sensitivity,E4_P1_no_winsor: AP 0.153; paired delta vs primary 95% CI,"[-0.064, 0.001]",report; no selection,PASS,PASS = primary result robust (interval includes 0)
+8 sensitivity,E4_P2_winsor_0.5_99.5: AP 0.172; paired delta vs primary 95% CI,"[-0.017, 0.006]",report; no selection,PASS,PASS = primary result robust (interval includes 0)
+8 sensitivity,E4_P3_endowment_A_as_zero: AP 0.180; paired delta vs primary 95% CI,"[-0.011, 0.021]",report; no selection,PASS,PASS = primary result robust (interval includes 0)
+8 sensitivity,E1_P1_no_winsor: AP 0.111; paired delta vs primary 95% CI,"[-0.002, 0.004]",report; no selection,PASS,PASS = primary result robust (interval includes 0)
+8 sensitivity,E1_P2_winsor_0.5_99.5: AP 0.110; paired delta vs primary 95% CI,"[-0.004, 0.003]",report; no selection,PASS,PASS = primary result robust (interval includes 0)
+8 sensitivity,E1_P3_endowment_A_as_zero: AP 0.110; paired delta vs primary 95% CI,"[-0.027, 0.019]",report; no selection,PASS,PASS = primary result robust (interval includes 0)
+8 sensitivity,winsorizing clips event rows more often than non-event rows at the distress tail,enroll_change_3y (low): 0.096 vs 0.008; liabilities_to_assets (high): 0.089 vs 0.008; unrestricted_na_to_expenses (low): 0.067 vs 0.009,disclose,FLAG,genuine extreme distress values are compressed to the training 1st/99th percentile
+9 collinearity,maximum VIF (enhanced set),5.31,< 10 (rule of thumb); > 5 noted,PASS,"core_operating_margin; features with VIF > 4: log_endowment, core_operating_margin, endowment_to_expenses"
+9 collinearity,condition number of the standardized enhanced design (eligible rows),6.1,< 30,PASS,
+9 collinearity,feature pairs with |Spearman rho| >= 0.6,6,interpret jointly,FLAG,operating_margin~deficit_streak -0.80; log_endowment~endowment_to_expenses 0.87; enroll_decline_streak~enroll_change_3y -0.67; core_operating_margin~cumulative_core_deficit_3y 0.79; liabilities_to_assets~unrestricted_na_to_expenses -0.65; enroll_change_3y~annual_enrollment_change_1y 0.63
+9 collinearity,correlated financial predictors: share of rolling windows with the final sign,core_operating_margin: 0.70; cumulative_core_deficit_3y: 1.00; endowment_to_expenses: 1.00; liabilities_to_assets: 0.50; log_endowment: 0.50; operating_margin: 1.00; unrestricted_na_to_expenses: 1.00,report,FLAG,dq_coefficient_stability_summary.csv
+10 censoring,administrative censoring date,2026-12-13,2026-12-13,PASS,
+10 censoring,verified events dated after the analysis date,0,0,PASS,
+10 censoring,rows treated as known negatives with a window ending after 2026,0,0,PASS,
+10 censoring,origin-2025 rows: known / total (window observed to the analysis date),799/804,unknowns are pending or lost to follow-up,PASS,

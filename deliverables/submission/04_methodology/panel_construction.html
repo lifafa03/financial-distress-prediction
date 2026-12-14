@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Panel construction</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Phase 2–3: Schema Mapping and Institution-Year Panel</h1>
+<p>Code: <code>src/preprocessing/dictionaries.py</code>, <code>src/preprocessing/extract.py</code>, <code>src/preprocessing/panel.py</code>.
+Mapping: <code>configs/feature_mapping.yaml</code>. Verification output: <code>reports/variable_dictionary.csv</code>.</p>
+<h2>1. Dictionary-driven schema mapping</h2>
+<ul>
+<li>Every IPEDS variable is selected by <strong>code</strong>, and its title is checked against <strong>each year's
+  dictionary</strong> with a regular expression. A code that is absent, or whose title does not match in some
+  year, is reported in <code>variable_dictionary.csv</code> rather than silently used.</li>
+<li>2012 dictionaries are legacy <code>.xls</code> files (read with <code>xlrd</code>).</li>
+<li>Revised <code>_rv</code> CSVs are used when the ZIP contains one (decision D-01).</li>
+</ul>
+<p><strong>Facts established from the dictionaries:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Finding</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liquidity</td>
+<td>The FASB F2 form has <strong>no</strong> cash, current-asset or current-liability items. <code>F2A01</code> is long-term investments.</td>
+<td>No true liquidity ratio can be built. <code>unrestricted_na_to_expenses</code> is a labelled proxy.</td>
+</tr>
+<tr>
+<td>Revenue</td>
+<td><code>F2D16</code> ("total revenues and investment return") includes <code>F2D10</code> investment return.</td>
+<td>The prior study's "operating margin" is a total margin. A core margin excluding <code>F2D10</code> was added.</td>
+</tr>
+<tr>
+<td>Tuition</td>
+<td><code>F2D01</code> is tuition and fees <strong>net</strong> of allowances; <code>F2C08</code> is allowances applied to tuition.</td>
+<td>Discount rate = <code>F2C08 / (F2D01 + F2C08)</code>.</td>
+</tr>
+<tr>
+<td>Expendable net assets</td>
+<td><code>F2I05</code> exists only for FY2020–FY2024.</td>
+<td>Not used as a model feature (it would be missing in all early training years).</td>
+</tr>
+<tr>
+<td>Fall enrollment</td>
+<td><code>EF_A</code> rows are by level. <code>EFALEVEL=1</code> is the institution total.</td>
+<td>Levels are never summed (tested).</td>
+</tr>
+<tr>
+<td>12-month enrollment</td>
+<td><code>EFFY</code> <code>EFFYLEV=1</code> covers July (<em>t</em>−1)–June <em>t</em> and is distinct from fall headcount.</td>
+<td>Kept as a separate feature.</td>
+</tr>
+<tr>
+<td>Completions</td>
+<td><code>C_A</code> contains a CIP <code>99</code> grand-total row.</td>
+<td>Excluded, first majors only. Bucket sums match the CIP-99 total in 100% of institution-years.</td>
+</tr>
+<tr>
+<td>Finance reporting</td>
+<td><code>FLAGS.PRCH_F</code> ∈ {2, 3, 5, 6} means finances are reported with a parent.</td>
+<td>Excluded from eligibility (decision D-04).</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Period alignment (decision D-02)</h2>
+<table>
+<thead>
+<tr>
+<th>Panel year <em>t</em></th>
+<th>Source</th>
+<th>Period covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HD <em>t</em></td>
+<td>Directory</td>
+<td>Status as of the <em>t</em>–<em>t</em>+1 collection</td>
+</tr>
+<tr>
+<td>F2 file F(<em>t</em>−1)(<em>t</em>)</td>
+<td>Finance</td>
+<td>Fiscal year ending in <em>t</em> (typically 30 June <em>t</em>)</td>
+</tr>
+<tr>
+<td>EF <em>t</em> A</td>
+<td>Fall enrollment</td>
+<td>Fall <em>t</em> census</td>
+</tr>
+<tr>
+<td>EFFY <em>t</em>, C <em>t</em> A</td>
+<td>12-month enrollment, completions</td>
+<td>July <em>t</em>−1 to June <em>t</em></td>
+</tr>
+</tbody>
+</table>
+<p>The temporal metadata columns are <code>observation_year</code>, <code>financial_fiscal_year</code>,
+<code>fall_enrollment_term</code>, <code>academic_year_12m</code> and <code>data_availability_date</code>.
+<code>data_availability_date</code> = 1 January <em>t</em>+2, an approximate publication-lag convention for when FY <em>t</em>
+finance and fall-<em>t</em> enrollment become public (close to the first, provisional NCES release where
+documented; not a guaranteed earliest date, D-37).</p>
+<h2>3. Joins</h2>
+<ul>
+<li>All joins are validated 1:1 left joins on (<code>unitid</code>, <code>year</code>) from the HD universe. A many-to-many
+  join raises an error (tested).</li>
+<li>Match rates are in <code>results/tables/merge_diagnostics.csv</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Match rate 2012–2024</th>
+<th>2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2</td>
+<td>95.0–95.8%</td>
+<td>0% (FY2025 not released)</td>
+</tr>
+<tr>
+<td>EF_A</td>
+<td>97.3–98.8%</td>
+<td>0% (fall 2025 not released)</td>
+</tr>
+<tr>
+<td>Completions</td>
+<td>97.8–99.2%</td>
+<td>98.8%</td>
+</tr>
+<tr>
+<td>EFFY</td>
+<td>97.8–99.2%</td>
+<td>98.6%</td>
+</tr>
+<tr>
+<td>FLAGS</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Unmatched F2 rows are mostly finance child records and non-respondents. They stay in the panel
+with missing finance and are not imputed at panel level.</p>
+<h2>4. Eligible population (decision D-04)</h2>
+<ul>
+<li><strong>Universe:</strong> HD <code>CONTROL=2</code> (private not-for-profit) and <code>ICLEVEL=1</code> (four-year or above).</li>
+<li><strong>Eligibility is evaluated point-in-time.</strong> An institution-year is eligible when:</li>
+<li>the trailing median of fall enrollment over years ≤ <em>t</em> (window of 3) is within 250–5,000;</li>
+<li>it passes the prior study's name-pattern, branch-name and curated exclusions;</li>
+<li>it is not graduate-only (<code>INSTCAT=1</code>);</li>
+<li>it is not a finance child record.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>PNP 4-year in HD</th>
+<th>With F2</th>
+<th>In size band</th>
+<th>Eligible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2012</td>
+<td>1,666</td>
+<td>1,593</td>
+<td>1,139</td>
+<td>853</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>1,721</td>
+<td>1,638</td>
+<td>1,164</td>
+<td>867</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>1,691</td>
+<td>1,610</td>
+<td>1,126</td>
+<td>844</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>1,658</td>
+<td>1,585</td>
+<td>1,086</td>
+<td>829</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>1,621</td>
+<td>1,550</td>
+<td>1,070</td>
+<td>819</td>
+</tr>
+</tbody>
+</table>
+<p>Full table: <code>results/tables/panel_coverage_by_year.csv</code> and Figure 2.</p>
+<ul>
+<li>990 distinct institutions are eligible in at least one year, giving 10,972 eligible institution-years
+  (2012–2024).</li>
+<li>The prior study reported 866–913 institutions per year (whole-period median, which uses future
+  enrollment).</li>
+<li>There is no collapse in 2014 counts in the NCES files.</li>
+</ul>
+<p>Output: <code>data/processed/institution_year_panel.parquet</code> (23,436 rows × 100 columns; all PNP 4-year
+institution-years 2012–2025, with an <code>eligible</code> flag).</p></body></html>

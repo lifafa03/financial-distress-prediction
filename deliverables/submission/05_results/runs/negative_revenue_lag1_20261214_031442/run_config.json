@@ -1,0 +1,47 @@
+{
+  "run_id": "negative_revenue_lag1_20261214_031442",
+  "based_on": "lag1_20261214_000632",
+  "test_origins": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "bootstrap_B": 1000,
+  "seed": 42,
+  "treatment": "operating_margin and tuition_dependence set to missing where total_revenue (F2D16) <= 0",
+  "exposure": {
+    "risk_rows_nonpositive_revenue": 16,
+    "distinct_institution_years": 16,
+    "test_rows_affected": 14,
+    "test_event_rows_affected": 0
+  },
+  "e4_minus_e1": {
+    "primary": {
+      "delta_ap": 0.06675403761161858,
+      "lo": 0.007796045613140021,
+      "hi": 0.13985000160887148
+    },
+    "nonpos_rev_missing": {
+      "delta_ap": 0.07077686991584219,
+      "lo": 0.01114285877392069,
+      "hi": 0.14574547731270726
+    }
+  },
+  "reproduction_checks": {
+    "E4_primary": {
+      "max_abs_risk_diff": 0.0,
+      "same_rows": true
+    },
+    "E1_primary": {
+      "max_abs_risk_diff": 0.0,
+      "same_rows": true
+    }
+  },
+  "purpose": "sensitivity; primary specification unchanged (D-36)",
+  "created": "2026-12-14T03:15:05.919835"
+}

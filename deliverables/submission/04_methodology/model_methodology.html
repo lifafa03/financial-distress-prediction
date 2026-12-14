@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Model methodology</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Phases 7–9: Models, Experiments and Validation</h1>
+<p>Code:
+- Models: <code>src/models/models.py</code>.
+- Experiments: <code>src/evaluation/run_experiments.py</code>.
+- Ablation: <code>src/evaluation/ablation_label_overlap.py</code>.
+- Interpretation: <code>src/models/interpret.py</code>.</p>
+<h2>1. Primary method: discrete-time logistic hazard (Plan A)</h2>
+<p>For institution <em>i</em> at risk in calendar year <em>j</em>:</p>
+<p>logit h_i(j) = α + γ · (j − 2020)/5 + β′ x_i</p>
+<ul>
+<li>h_i(j) is the probability of closure or absorption in year <em>j</em>, given the institution is still
+  operating on 1 January of <em>j</em>.</li>
+<li>x_i are the standardized covariates from the most recent data available at the origin.</li>
+<li><strong>Time scale:</strong> calendar year with a linear trend (D-15). True institutional age is not in IPEDS.
+  A linear trend can be extrapolated one year for the two-year forecast; year dummies cannot.</li>
+<li><strong>Estimation:</strong> unpenalized maximum likelihood on person-period data, implemented directly with
+  SciPy L-BFGS (D-18). It converged in every fit.</li>
+<li><strong>Two-year risk from origin <em>o</em></strong> (D-16): 1 − (1 − ĥ(o))(1 − ĥ(o+1)). Covariates are held at their
+  origin values, because future covariates are unknown at prediction time.</li>
+<li><strong>Plan B (E3b, E4b):</strong> the same model with an L2 penalty on β only (not on α or γ). C is chosen from
+  {0.01, 0.03, 0.1, 0.3, 1.0} by log-loss on the last two interval years of each training window.
+  This is an inner temporal validation; test data are never used.</li>
+<li><strong>Plan C (XGBoost):</strong> not used.</li>
+<li><strong>Interpretation model:</strong> a full-sample refit in statsmodels (GLM Binomial) with standard errors
+  clustered by institution. It gives odds ratios per training SD.</li>
+</ul>
+<p>Coefficients are odds ratios of the annual conditional event probability. They are not hazard ratios
+from a proportional-hazards model.</p>
+<h2>2. Benchmark: HistGradientBoostingClassifier</h2>
+<ul>
+<li><strong>Target:</strong> the two-year label <code>y2</code>.</li>
+<li><strong>Hyper-parameters:</strong> the prior study's values, fixed (D-19): max_depth 3, max_iter 200,
+  learning_rate 0.05, l2_regularization 1.0, random_state 42.</li>
+<li><strong>Preprocessing:</strong> the same <code>Prep</code> as the hazard model (training-fitted winsorizing and imputation),
+  without scaling.</li>
+</ul>
+<h2>3. Experiments</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Model</th>
+<th>Features</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>HGB</td>
+<td>Baseline (10)</td>
+<td>Prior-study replication</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>HGB</td>
+<td>Enhanced (21)</td>
+<td>Feature effect, HGB</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Hazard, Plan A</td>
+<td>Baseline</td>
+<td>Method effect</td>
+</tr>
+<tr>
+<td><strong>E4</strong></td>
+<td><strong>Hazard, Plan A</strong></td>
+<td><strong>Enhanced</strong></td>
+<td><strong>Primary model</strong></td>
+</tr>
+<tr>
+<td>E3b, E4b</td>
+<td>Hazard, Plan B (L2)</td>
+<td>Baseline / Enhanced</td>
+<td>Penalization check</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>—</td>
+<td>+ regulatory data</td>
+<td><strong>Not run; future research</strong> (D-22): historical point-in-time coverage of regulatory indicators is insufficient</td>
+</tr>
+<tr>
+<td>Ablation</td>
+<td>HGB, baseline</td>
+<td>Training cutoff <em>O</em>−1 vs <em>O</em>−2</td>
+<td>Measures the effect of training rows whose outcome windows overlap the test window (D-23, D-29)</td>
+</tr>
+</tbody>
+</table>
+<p>All experiments run under both timing designs (lag 1 primary, lag 0 comparison).</p>
+<p><strong>Timing designs.</strong> Under lag 1, covariates for fiscal year <em>t</em> score an origin of 1 January <em>t</em>+2,
+an approximate publication-lag convention close to NCES's first (provisional) release of
+Spring-collection data where documented (D-37); it is not a guaranteed availability date. The values
+used are mostly from later final releases (D-01, D-28). The primary design is therefore a
+<strong>publication-lag-adjusted retrospective evaluation</strong>, not an exact real-time simulation. Under lag 0
+(the prior study's convention), the origin is 1 January <em>t</em>+1, about a year before the approximate first release.</p>
+<p><strong>Censoring (D-25).</strong> Follow-up ends at the analysis date, 13 December 2026. The origin-2025 two-year
+window is observed to that date. A sensitivity analysis re-scores the saved predictions without the
+2025 origin (D-26).</p>
+<h2>4. Validation (Phase 9)</h2>
+<p><strong>Rolling origin (primary evaluation).</strong> For each test origin <em>O</em>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Training data</th>
+<th>Latest outcome used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HGB</td>
+<td>Rows with origin ≤ <em>O</em>−2 and known label</td>
+<td>Window ends 31 Dec <em>O</em>−1</td>
+</tr>
+<tr>
+<td>Hazard</td>
+<td>Intervals with year ≤ <em>O</em>−1</td>
+<td>Interval ends 31 Dec <em>O</em>−1</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Eligible rows with origin = <em>O</em> and a known two-year label</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Code assertions enforce that every training outcome ends before 1 Jan <em>O</em>.</li>
+<li>The test origins are 2018–2025 under lag 1 and 2017–2025 under lag 0.</li>
+<li>The hazard model uses one more year of one-year outcomes than HGB can use for two-year labels. Both
+  are the information legitimately available at <em>O</em> (D-20).</li>
+</ul>
+<p>Lag-1 training and test sizes (<code>rolling_splits.csv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Test origin</th>
+<th>HGB training rows (positives)</th>
+<th>Hazard intervals (events)</th>
+<th>Test rows (positives)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018</td>
+<td>2,557 (29)</td>
+<td>3,403 (20)</td>
+<td>843 (17)</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>3,398 (41)</td>
+<td>4,247 (28)</td>
+<td>837 (16)</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>4,241 (58)</td>
+<td>5,085 (37)</td>
+<td>829 (10)</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>5,078 (74)</td>
+<td>5,914 (43)</td>
+<td>822 (12)</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>5,907 (84)</td>
+<td>6,736 (47)</td>
+<td>819 (19)</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>6,729 (96)</td>
+<td>7,555 (55)</td>
+<td>819 (25)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>7,548 (115)</td>
+<td>8,374 (66)</td>
+<td>815 (22)</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>8,367 (140)</td>
+<td>9,191 (80)</td>
+<td>799 (14)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Grouped 5-fold CV by institution (secondary).</strong> Reported only for comparability with the prior
+study. It mixes calendar years, so it is not a forecast evaluation.</p>
+<p><strong>Leakage controls (tested in <code>tests/test_pipeline.py</code>):</strong>
+- no outcome field can be a feature (<code>FORBIDDEN</code> set);
+- preprocessing is fitted on training data only;
+- features do not change when future data change;
+- training windows end before the test origin (runtime assertions).</p>
+<h2>5. Metrics (Phase 10)</h2>
+<p>All metrics are computed on pooled rolling-origin test predictions; identical rows are used for every
+model.</p>
+<ul>
+<li><strong>Primary:</strong> average precision (AP, scikit-learn <code>average_precision_score</code>). The prior study's
+  "PR-AUC" is the same statistic.</li>
+<li><strong>Also reported:</strong></li>
+<li>trapezoidal PR-AUC;</li>
+<li>ROC-AUC;</li>
+<li>Brier score;</li>
+<li>per-origin AP;</li>
+<li>calibration by predicted-risk decile;</li>
+<li>lead time: years from the first top-10% flag to the event.</li>
+<li><strong>Watch lists:</strong> institutions in the top 5 / 10 / 20% of each origin's ranking. For each list we
+  report:</li>
+<li>row precision and recall;</li>
+<li>institution capture under two named definitions (D-27): <strong>A, in-window</strong> (flagged at an origin
+    whose two-year window contains the event) and <strong>B, any prior flag</strong> (flagged at any test origin
+    on or before the event, including origins more than two years before it);</li>
+<li>false-positive counts.</li>
+<li><strong>Uncertainty:</strong> institution-level cluster bootstrap with B = 1,000 (seed 42). Institutions are
+  resampled with all their rows, and paired AP differences are computed on the same resample.</li>
+<li>Intervals are 95% percentile intervals.</li>
+<li>Models are not refitted within resamples, so intervals reflect test-sample variability only.</li>
+<li>Per-origin AP values have no intervals.</li>
+<li>Every model, including E3b, is bootstrapped on identical rows (asserted in code; D-30).</li>
+<li>No multiple-comparison adjustment is applied, so the pairwise comparisons should be read as
+    descriptive.</li>
+</ul></body></html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Feature engineering sensitivity and feature-group ablation</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Feature Engineering Sensitivity and Feature-Group Ablation</h1>
+<p><strong>Date:</strong> 14 December 2026.
+<strong>Code:</strong> <code>src/evaluation/controlled_variants.py</code>, run <code>results/runs/controlled_variants_lag1_*</code>.
+<strong>Tables:</strong>
+- <code>results/tables/feature_group_ablation.csv</code>;
+- <code>preprocessing_sensitivity.csv</code>;
+- <code>winsor_clipping_by_outcome.csv</code>;
+- <code>imputation_complete_case.csv</code>.</p>
+<p><strong>Figure:</strong> <code>results/figures/feature_group_ablation.png</code>.</p>
+<h2>Purpose and safeguards</h2>
+<p>This is an <strong>exploratory, explanatory analysis</strong> (decision D-34). It asks which groups of the eleven
+added features account for the improvement of the primary model (E4) over its baseline-feature
+counterpart (E3). It is <strong>not</strong> used to select features. The primary 21-feature model is unchanged,
+and no result here replaces a primary result.</p>
+<p><strong>Controls:</strong>
+- Same model: the discrete-time logistic hazard, Plan A (unpenalized).
+- Same splits:
+  - training intervals with year ≤ <em>O</em>−1;
+  - test rows of origin <em>O</em>, 2018–2025, lag 1;
+  - training windows asserted to close before each origin.
+- Same cohort: 6,583 test rows, 135 positives, 75 event institutions, identical for every
+  configuration (asserted).
+- Same preprocessing: train-fitted 1st/99th winsorizing, train-median imputation and standardization.
+- Same metrics and the same paired institution-cluster bootstrap (B = 1,000, seed 42).
+- <strong>Reproduction check:</strong> A5 reproduces the published E4 predictions and A0 the published E3
+  predictions exactly (maximum absolute difference &lt; 1e−9; asserted in code).</p>
+<h2>Configurations</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Features</th>
+<th>Added to the 10 baseline features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0</td>
+<td>10</td>
+<td>none (= E3)</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>13</td>
+<td>Profitability: core operating margin, 3-year margin volatility, 3-year cumulative core deficit</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>13</td>
+<td>Balance sheet: liabilities / assets, unrestricted net assets / expenses, endowment / expenses</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>12</td>
+<td>Growth and pricing: revenue–expense growth gap, tuition discount rate</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>13</td>
+<td>Demand: 3-year fall-enrollment change, first-time-student change, 12-month headcount change</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>21</td>
+<td>All eleven (= E4)</td>
+</tr>
+</tbody>
+</table>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th>AP (95% CI)</th>
+<th>Δ AP vs A0 (95% CI)</th>
+<th>Share of resamples Δ &gt; 0</th>
+<th>Δ AP vs A5 (95% CI)</th>
+<th>Brier</th>
+<th>Δ Brier vs A0 (95% CI)</th>
+<th>Top-10% precision</th>
+<th>Capture A / B (of 75)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0 baseline</td>
+<td>0.122 (0.079–0.192)</td>
+<td>—</td>
+<td>—</td>
+<td>−0.111 to −0.008</td>
+<td>0.01969</td>
+<td>—</td>
+<td>0.103</td>
+<td>48 / 55</td>
+</tr>
+<tr>
+<td>A1 profitability</td>
+<td>0.117 (0.077–0.189)</td>
+<td>−0.004 (−0.016 to 0.007)</td>
+<td>0.19</td>
+<td>−0.116 to −0.013</td>
+<td>0.01975</td>
+<td>−0.0003 to 0.0003</td>
+<td>0.110</td>
+<td>51 / 57</td>
+</tr>
+<tr>
+<td><strong>A2 balance sheet</strong></td>
+<td><strong>0.172 (0.114–0.255)</strong></td>
+<td><strong>+0.050 (0.021 to 0.088)</strong></td>
+<td><strong>1.00</strong></td>
+<td><strong>−0.049 to 0.037</strong></td>
+<td><strong>0.01881</strong></td>
+<td><strong>−0.0017 to −0.00005</strong></td>
+<td><strong>0.132</strong></td>
+<td><strong>59 / 60</strong></td>
+</tr>
+<tr>
+<td>A3 growth/pricing</td>
+<td>0.116 (0.076–0.188)</td>
+<td>−0.005 (−0.014 to 0.002)</td>
+<td>0.08</td>
+<td>−0.115 to −0.015</td>
+<td>0.01978</td>
+<td>−0.0001 to 0.0003</td>
+<td>0.103</td>
+<td>48 / 56</td>
+</tr>
+<tr>
+<td>A4 demand</td>
+<td>0.134 (0.089–0.213)</td>
+<td>+0.013 (−0.015 to 0.046)</td>
+<td>0.84</td>
+<td>−0.082 to −0.011</td>
+<td>0.01966</td>
+<td>−0.0008 to 0.0007</td>
+<td>0.104</td>
+<td>49 / 54</td>
+</tr>
+<tr>
+<td>A5 all 21 (= E4)</td>
+<td>0.177 (0.116–0.269)</td>
+<td>+0.056 (0.008 to 0.111)</td>
+<td>0.99</td>
+<td>—</td>
+<td>0.01888</td>
+<td>−0.0021 to 0.0004</td>
+<td>0.124</td>
+<td>56 / 60</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Capture A: flagged at an origin whose two-year window contains the event.</li>
+<li>Capture B: flagged at any origin on or before the event (D-27).</li>
+<li>Prevalence: 0.0205.</li>
+</ul>
+<h2>Interpretation</h2>
+<ol>
+<li><strong>The improvement is concentrated in the balance-sheet group.</strong>
+   - Adding leverage, unrestricted net assets / expenses and endowment / expenses alone raises AP
+     by +0.050. The interval excludes zero, and the effect appears in 100% of resamples.
+   - A2's AP is statistically indistinguishable from the full 21-feature model (Δ vs A5 −0.049 to
+     0.037).
+   - A2 is the only single group that also improves the Brier score: its interval lies just below
+     zero.</li>
+<li><strong>No other single group adds detectably to the baseline.</strong>
+   - Profitability and growth/pricing are flat or slightly negative. Their information overlaps
+     with the baseline's total margin and deficit streak (|ρ| up to 0.80; see the data-quality audit
+     §9).
+   - Demand adds a small, uncertain amount (+0.013, −0.015 to 0.046). It overlaps with the
+     baseline's enrollment level and decline streak.</li>
+<li><strong>What this does and does not show.</strong>
+   - The balance-sheet group combines reserves (two ratios) and leverage (one ratio). The ablation
+     does not separate them. Within the fitted model, the reserve ratios have stable signs, while
+     leverage's sign is unstable across windows (data-quality audit §9).
+   - The result supports the narrower statement that <strong>balance-sheet position relative to spending
+     carries most of the added ranking information</strong>. It does not attribute the gain to reserves
+     alone.
+   - These are exploratory comparisons, without multiplicity adjustment, on 75 event institutions.</li>
+<li><strong>Financial reading.</strong> Annual flows (margins, growth, discounting) are noisy and already partly
+   captured by the baseline's total margin. Accumulated stocks scaled by spending measure how long
+   an institution can absorb losses. That is the quantity most directly related to the decision to
+   close or to accept absorption. The ablation agrees with the coefficient results in direction,
+   but it is the ablation, not the coefficients, that supports the group-level statement.</li>
+<li><strong>Not used for selection.</strong> A2 is not adopted as a model. Doing so would choose features on
+   final test performance. The primary model remains A5 (E4), which was specified before
+   evaluation.</li>
+</ol>
+<h2>Preprocessing sensitivity (summary; details in <code>reports/final_data_quality_audit.md</code> §8)</h2>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>E4 AP</th>
+<th>Δ vs primary (95% CI)</th>
+<th>E1 AP</th>
+<th>Δ vs primary (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary (1/99 winsorizing, median imputation)</td>
+<td>0.177</td>
+<td>—</td>
+<td>0.110</td>
+<td>—</td>
+</tr>
+<tr>
+<td>No winsorizing</td>
+<td>0.153</td>
+<td>−0.064 to 0.001</td>
+<td>0.111</td>
+<td>−0.002 to 0.004</td>
+</tr>
+<tr>
+<td>0.5/99.5 winsorizing</td>
+<td>0.172</td>
+<td>−0.017 to 0.006</td>
+<td>0.110</td>
+<td>−0.004 to 0.003</td>
+</tr>
+<tr>
+<td>Endowment flag A coded as zero</td>
+<td>0.180</td>
+<td>−0.011 to 0.021</td>
+<td>0.110</td>
+<td>−0.027 to 0.019</td>
+</tr>
+</tbody>
+</table>
+<p>The primary result is robust to each variant. Winsorizing compresses the most extreme distress
+values: events are clipped 4–11 times more often than non-events on the distress tail of enrollment
+change, leverage and unrestricted net assets. Removing winsorizing nevertheless lowers AP and
+worsens calibration for the linear hazard model. The primary preprocessing is retained, as specified
+in advance, and the compression is disclosed.</p></body></html>

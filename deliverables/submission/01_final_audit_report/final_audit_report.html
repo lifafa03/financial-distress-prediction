@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Final audit report</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Final Pre-Submission Audit Report</h1>
+<p><strong>Study:</strong> Predicting Financial Distress in Private Nonprofit Colleges: a replication of Nischal (2026)
+with a discrete-time hazard extension.
+<strong>Audit dates:</strong> 13–14 December 2026. <strong>Analysis (censoring) date:</strong> 13 December 2026.
+<strong>Scope frozen:</strong> no new models, features or datasets were introduced during the audit. E5 was not run.</p>
+<h2>1. Summary</h2>
+<p>The audit re-examined every reported result, label, cohort, citation and claim. The model
+configurations were frozen. Corrections were limited to verified errors in implementation, wording
+and documentation. All affected outputs were regenerated in a clean environment with new run IDs, and
+superseded runs were kept.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Count</th>
+<th>Effect on reported numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Major</td>
+<td>6</td>
+<td>Wording, definitions, citations and the censoring rule. No reported metric changed.</td>
+</tr>
+<tr>
+<td>Minor</td>
+<td>10</td>
+<td>Documentation, provenance and reproducibility of descriptive tables.</td>
+</tr>
+<tr>
+<td>Passed</td>
+<td>15 checks, plus the data-quality audit (§4a)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No reported performance metric changed as a result of the audit.</strong> Labels after the censoring
+correction are identical to those before it (<code>results/audit/label_diff_D25.md</code>). The clean-environment
+rerun reproduced the out-of-time predictions bit for bit. What changed is how the results are
+described: capture definitions, the timing design, the comparison with the prior study and the
+feature attribution. New outputs were also added: the sensitivity analysis excluding the 2025 origin
+(D-26), a CI for E3b (D-30) and the audit tables.</p>
+<p><strong>Current runs</strong> (<code>results/runs/RUNS_INDEX.md</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lag1_20261214_000632</code></td>
+<td>Primary (lag 1)</td>
+</tr>
+<tr>
+<td><code>lag0_20261214_000715</code></td>
+<td>Comparison (lag 0)</td>
+</tr>
+<tr>
+<td><code>ablation_overlap_lag0_20261214_000850</code></td>
+<td>Ablation</td>
+</tr>
+<tr>
+<td><code>ablation_overlap_lag1_20261214_000906</code></td>
+<td>Ablation</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Critical findings</h2>
+<p>None. No error was found that invalidates a reported result. Specifically, no leakage was found in
+the rolling-origin evaluation, no label or cohort error, and no metric that differs from its
+independent recomputation (§5).</p>
+<h2>3. Major findings (all corrected)</h2>
+<p><strong>M1. Administrative censoring date (D-25).</strong>
+- <strong>Finding:</strong> Institutions in HD2025 without an event were assumed event-free through 31 December
+  2026, after the 13 December 2026 analysis date. Those 18 days cannot have been observed.
+- <strong>Correction:</strong> Follow-up now ends at 13 December 2026. The origin-2025 window is evaluated as
+  observed to that date (<code>window2_obs_end</code>, <code>window2_truncated</code>). Windows of institutions with
+  pending announced events that run past the analysis date are unknown. Events after the analysis
+  date are excluded.
+- <strong>Effect:</strong> No label changed. No verified event falls between 13 and 31 December 2026, and the two
+  pending institutions were already unknown (<code>label_diff_D25.md</code>). A sensitivity analysis excluding
+  the 2025 origin was added (D-26, §6).</p>
+<p><strong>M2. Two different institution-capture definitions reported under one name (D-27).</strong>
+- <strong>Finding:</strong> The abstract's "56 of 75 flagged before their event" counted an institution only when
+  it was flagged at an origin whose two-year window contains the event (definition A). The lead-time
+  figure of 60 of 75 counted a flag at any earlier origin (definition B). The missed-events table and
+  the merger/closure split (6/14 vs 9/61) used B without saying so. <code>evaluation_results.md</code>
+  described the A column with B's wording. E1's 40/75 (A) and 47/75 (B) had the same problem.
+- <strong>Correction:</strong> Both definitions are computed in <code>metrics.py</code>, named in every table, figure and
+  report, and broken down by event type (<code>capture_by_definition.csv</code>). Figure 12 is titled as
+  definition A and Figure 15 as definition B. Missed-event tables state both.</p>
+<p><strong>M3. "Real-time" description of the primary design (D-28).</strong>
+- <strong>Finding:</strong> The primary design was described as using "only data public at the time" and as "the
+  honest real-time estimate".
+- <strong>Evidence:</strong> The NCES IPEDS Data Release Schedule shows that Spring-collection data (finance, fall
+  enrollment) are first released as provisional data between November <em>t</em>+1 and January <em>t</em>+2, and
+  as final data about a year later. The study uses final (<code>_rv</code>) values where available (D-01). The
+  origin therefore matches provisional availability, but the values do not.
+- <strong>Correction:</strong> The design is now described as a <em>publication-lag-adjusted retrospective
+  evaluation</em> in all reports, the app and code docstrings. The schedule covers collection years from
+  2018-19 onward; earlier years were not audited.
+- <strong>Amended by the final methodological verification (D-37):</strong> the statement that provisional data
+  were released "between November <em>t</em>+1 and January <em>t</em>+2" was not fully supported. The current
+  schedule shows only each collection's latest status, so it documents one provisional Spring release
+  (FY2024: 6 January 2026, five days after the 1 January <em>t</em>+2 origin) and final releases for
+  FY2018–FY2023. The origin is now described as an approximate publication-lag convention.</p>
+<p><strong>M4. Characterization of the prior study's rolling-origin result (D-29).</strong>
+- <strong>Finding:</strong> The reports stated that the prior study's rolling-origin performance "is not
+  attainable in real time". The evidence supports a narrower claim.
+- <strong>Evidence, from the prior code</strong> (<code>Integrated_Institution_Step6.ipynb</code>, cell 4):
+  - <code>tr, te = d[d.year &lt;= org], d[d.year == org+1]</code>.
+  - <code>Integrated_Institution_Step4.ipynb</code>, cell 2: <code>target = 1</code> if the event occurs 1–2 years after
+    the row year.
+  - The latest training rows (year <code>org</code>) therefore carry outcomes for <code>org</code>+1 and <code>org</code>+2, and the
+    test rows (year <code>org</code>+1) are scored on <code>org</code>+2 and <code>org</code>+3. An event in <code>org</code>+2 is a positive in
+    both training and test for the same institution.
+  - In the ablation on identical test rows, this cutoff raises AP for the replicated model (§6). Its
+    mean per-origin AP comes close to the prior study's reported 0.2385.
+- <strong>Nuance:</strong> Whether the overlap constitutes look-ahead depends on the prediction date assumed:
+  - If predictions are made at the start of <code>org</code>+2, the training outcomes for <code>org</code>+2 are not yet
+    observable.
+  - If predictions are made after those outcomes are known, the first year of the test window has
+    already passed.
+  - In either case, the rolling score does not measure forecasting of outcomes unobserved at
+    training time.
+- <strong>Correction:</strong> The neutral description above replaces the earlier wording in every report and the
+  app.</p>
+<p><strong>M5. Attribution of the improvement to reserves (D-32).</strong>
+- <strong>Finding:</strong> The headline "Reserves, not the model, drive early warning" and the statement that "the
+  gain comes mainly from balance-sheet features" attributed the improvement to reserves. No
+  feature-group ablation was run.
+- <strong>Correction:</strong> The improvement is attributed to the enhanced feature set as a whole. Reserve ratios
+  are described as the strongest associations in the fitted hazard model, not as the source of the
+  gain.
+- <strong>Follow-up (D-34):</strong> a feature-group ablation was then run as an exploratory analysis, using the
+  same model, splits, cohort and preprocessing. Only the balance-sheet group improves on the
+  baseline: ΔAP +0.050 (0.021–0.088). It is statistically indistinguishable from all 21 features.
+  The supported statement is that balance-sheet position relative to spending (reserves and
+  leverage together) carries most of the added information
+  (<code>reports/feature_engineering_sensitivity.md</code>).</p>
+<p><strong>M6. Citation errors (D-31).</strong> Each reference was checked against its original publication.
+- "Kelchen &amp; Evans (2024)", carried over from the prior study's reference list, could not be located.
+  The work with that title is a single-authored article: Kelchen, R. (2025), <em>Journal of
+  Postsecondary Student Success</em>, 4(3), 1–29, https://doi.org/10.33009/fsop_jpss137331. The reference
+  was corrected.
+- Kelchen (2020) is dated 23 November 2020 and its URL was added.
+- Pedregosa et al. (2011) is JMLR 12(85).
+- Lundberg &amp; Lee (2017) is cited without page numbers, which the proceedings do not assign.
+- DOIs were added where they exist.</p>
+<h2>4. Minor findings (all corrected or disclosed)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m1</td>
+<td>E3b was reported without a bootstrap CI</td>
+<td>Added to the bootstrap set (D-30). Paired bootstrap now asserts identical rows and labels for every model</td>
+</tr>
+<tr>
+<td>m2</td>
+<td>An intermediate version of the censoring fix marked origin-2026 rows (window 2026–2027) as known negatives. No evaluation used them, because every consumer filters on the nominal window end, but the stored label file was wrong</td>
+<td>Detected by the label comparison before any reported run. Fixed (truncation allowed only for windows ending in 2026); regression test added. The partial run <code>lag1_20261214_000320</code> is marked ABORTED</td>
+</tr>
+<tr>
+<td>m3</td>
+<td>The "missed institutions had mid-range reserves" percentiles were computed ad hoc and were not reproducible from the pipeline</td>
+<td>Now generated by <code>error_analysis.py</code> (<code>reserve_percentiles_captured_vs_missed_E4.csv</code>) for both definitions</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>24 layer-2 events (prior-study adjudications) carry no source URL</td>
+<td>Public sources located for the 11 dated 2018 or later (<code>event_source_supplement.csv</code>). All are in the recorded calendar year, so no label changes. Pre-2018 layer-2 events affect training only; disclosed</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>Wheelock College's recorded date (30 June 2018) differs from the documented merger date (1 June 2018)</td>
+<td>Same calendar year, so no label effect. Documented; the event file is left unchanged to keep the frozen inputs</td>
+</tr>
+<tr>
+<td>m6</td>
+<td>6 events have a last HD year more than one year from the event year (e.g. Mills College and Pacific Northwest College of Art continue to report to IPEDS after absorption)</td>
+<td>Reviewed. These reflect IPEDS reporting practice, not date errors. Rows after the event are excluded</td>
+</tr>
+<tr>
+<td>m7</td>
+<td>The bootstrap holds the fitted models fixed, and per-origin AP has no CIs</td>
+<td>Disclosed in methods and limitations</td>
+</tr>
+<tr>
+<td>m8</td>
+<td><code>evaluation_results.md</code> was hand-transcribed</td>
+<td>Now generated from the run files (<code>src/reporting/write_evaluation_results.py</code>); wording that states whether an interval excludes zero is computed</td>
+</tr>
+<tr>
+<td>m9</td>
+<td>Code docstrings and the app still said "real-time"</td>
+<td>Revised (labels.py, app template)</td>
+</tr>
+<tr>
+<td>m10</td>
+<td>The README test count (29) was out of date</td>
+<td>Updated after the new tests</td>
+</tr>
+</tbody>
+</table>
+<h2>4a. Data-quality audit of cleaning and feature engineering (D-33)</h2>
+<p>A targeted audit of the 21 features (<code>reports/final_data_quality_audit.md</code>;
+<code>results/tables/data_quality_summary.csv</code>) found <strong>no verified implementation error</strong>. No check
+failed. Verified properties:
+- 1,600 of 1,600 sampled feature values recomputed from the raw IPEDS files match;
+- every F2 code title is consistent across all 13 fiscal years;
+- no special codes, infinite values or invalid negatives;
+- blanks are never coerced to zero;
+- 0.09% of rows contain an NCES-imputed core item;
+- no duplicate keys, and completions aggregate exactly to the IPEDS grand total;
+- features are unchanged when later data are removed; no gap is bridged and no post-event row is
+  used;
+- assets − liabilities = net assets in every row.</p>
+<p>Three data treatments are disclosed, with sensitivity analyses showing that the primary
+conclusions are robust:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Sensitivity (E4 ΔAP, 95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Endowment flagged "not applicable" (468 institution-years) is median-imputed, although most appear to be genuine zeros</td>
+<td>Coded as zero: −0.011 to 0.021</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>16 negative-revenue rows invert the prior study's margin and tuition-dependence ratios</td>
+<td>Bounded by winsorizing; definition kept for replication fidelity</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Winsorizing clips event rows 4–11 times more often than non-events on the distress tail</td>
+<td>No winsorizing: −0.064 to 0.001; 0.5/99.5: −0.017 to 0.006</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Verification results (passed)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Audit item</th>
+<th>Method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Every reported metric against saved predictions</td>
+<td><code>src/audit/verify_results.py</code> recomputes AP, ROC-AUC, Brier, prevalence, counts, top-k precision and recall, both capture definitions, calibration deciles and per-origin AP from first principles, without the project's metric code</td>
+<td>Primary run: 226 of 226 checks passed; comparison run: 229 of 229</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Leakage in this study's rolling-origin design</td>
+<td>Training windows from <code>rolling_splits.csv</code>: the latest HGB training window ends 31 Dec <em>O</em>−1, and the latest hazard interval ends 31 Dec <em>O</em>−1, for every origin; runtime assertions; unit tests</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Leakage finding against the prior code</td>
+<td>Read <code>Integrated_Institution_Step4/Step6</code> notebooks (M4)</td>
+<td>Mechanism confirmed; wording revised</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Outcome windows and origins</td>
+<td>Labels re-derived from <code>verified_events.csv</code> and the window rule for every test row</td>
+<td>0 mismatches</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Right censoring, incomplete follow-up, 2024/2025 cohorts</td>
+<td>Origin 2024 (window 2024–2025) is fully observed: 815 of 817 rows known; 2 unknown, lost to follow-up. Origin 2025 is observed to 13 Dec 2026: 799 of 804 rows known; 5 unknown, of which 2 have pending announced events and 3 left IPEDS without a verified event. No evaluable row has an unobserved outcome treated as negative</td>
+<td>Passed; sensitivity analysis added</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>CIs and repeated observations</td>
+<td>Bootstrap resamples institutions with all their rows (cluster bootstrap); paired differences use identical resamples. Re-run with a different seed</td>
+<td>Interval bounds stable; E4−E1 lower bound positive under both seeds</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Feature definitions against IPEDS dictionaries</td>
+<td>Each IPEDS code's title checked in every year's dictionary (<code>variable_dictionary.csv</code>)</td>
+<td>651 of 667 verified. 16 are expected absences: F1SYSCOD in 2012, the FLAGS 2025 finance and enrollment fields, and F2I05 before FY2020</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Event labels, effective dates, unitids, sources</td>
+<td><code>src/audit/audit_events.py</code>: unitid in HD, name match, date ≤ analysis date, successor in HD, duplicates, event types</td>
+<td>237/237 pass on unitid, name, date, successor, type and duplicates. Provenance and IPEDS-reporting flags in m4–m6</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Evaluation cohort consistency</td>
+<td>Identical (unitid, origin, label) rows for all six models, asserted at bootstrap time; the ablation's O−2 arm reproduces E1 exactly</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Calibration and top-decile calculations</td>
+<td>Recomputed (P1)</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>Citations</td>
+<td>Each reference checked against the publisher or DOI record (M6)</td>
+<td>Corrected</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>Reproducibility from a clean environment</td>
+<td>New virtual environment from <code>requirements.lock.txt</code> (uv; Python 3.12), then <code>run_pipeline.py</code> from the audit step onward (<code>results/logs/clean_env_full_run_20261214.log</code>)</td>
+<td>Completed (exit 0). Labels identical to the pre-correction snapshot; out-of-time predictions of all six models bit-identical to the pre-audit run; all bootstrap intervals identical</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>Automated tests</td>
+<td><code>pytest</code></td>
+<td>37 passed (29 before the audit; new tests cover censoring, truncated windows, pending events, both capture definitions, cohort identity and the variant preprocessing)</td>
+</tr>
+<tr>
+<td>P14</td>
+<td>Prior-study figures used for comparison</td>
+<td>Read from the frozen <code>table1.json</code> (7 August 2026)</td>
+<td>Match the reported values</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>Naming policy for operating institutions</td>
+<td>Reports, figures and app checked: no operating institution is named as at risk (D-24)</td>
+<td>Passed</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Results after the audit</h2>
+<p>The numbers are unchanged from the pre-audit runs. They are restated here with their definitions.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity (lag 1, 6,583 rows, 135 positives, 75 event institutions)</th>
+<th>E1</th>
+<th>E4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average precision (95% CI)</td>
+<td>0.110 (0.070–0.174)</td>
+<td>0.177 (0.116–0.269)</td>
+</tr>
+<tr>
+<td>Paired Δ AP, E4 − E1</td>
+<td>—</td>
+<td>+0.067 (0.008 to 0.140)</td>
+</tr>
+<tr>
+<td>Capture A, top 10% (in window)</td>
+<td>40 / 75</td>
+<td>56 / 75</td>
+</tr>
+<tr>
+<td>Capture B, top 10% (any prior flag)</td>
+<td>47 / 75</td>
+<td>60 / 75</td>
+</tr>
+<tr>
+<td>Top-10% row precision</td>
+<td>0.091</td>
+<td>0.124</td>
+</tr>
+<tr>
+<td>AP excluding origin 2025 (5,784 rows)</td>
+<td>0.121 (0.071–0.205)</td>
+<td>0.197 (0.128–0.293)</td>
+</tr>
+<tr>
+<td>Paired Δ AP excluding 2025</td>
+<td>—</td>
+<td>0.001 to 0.163</td>
+</tr>
+</tbody>
+</table>
+<p>Under lag 0 (the prior study's timing), the E4 − E1 interval is −0.003 to 0.120. Full tables:
+<code>reports/evaluation_results.md</code>.</p>
+<h2>7. Review of claims in the report</h2>
+<table>
+<thead>
+<tr>
+<th>Earlier claim</th>
+<th>Status</th>
+<th>Current wording</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Every forecast uses only data public at the time" / "real-time"</td>
+<td>Overstated (M3)</td>
+<td>Publication-lag-adjusted retrospective evaluation</td>
+</tr>
+<tr>
+<td>"That reported performance is therefore not attainable in real time"</td>
+<td>Unsupported as stated (M4)</td>
+<td>Overlapping outcome windows; measured effect in the ablation; depends on the assumed prediction date</td>
+</tr>
+<tr>
+<td>"The gain comes mainly from balance-sheet features"</td>
+<td>Unsupported without an ablation (M5)</td>
+<td>The enhanced feature set improves ranking; reserve ratios are the strongest associations</td>
+</tr>
+<tr>
+<td>"56 of 75 flagged before their event … median lead 3.3 years"</td>
+<td>Mixed definitions (M2)</td>
+<td>56/75 in-window (A); 60/75 any prior flag (B); lead time uses B</td>
+</tr>
+<tr>
+<td>"6 of 14 mergers missed, 9 of 61 closures"</td>
+<td>Definition not stated (M2)</td>
+<td>Stated for both definitions</td>
+</tr>
+<tr>
+<td>"Achievable accuracy is roughly 30–40% lower than the prior study's figure"</td>
+<td>Compared different populations and origins</td>
+<td>Removed. Only the paired ablation is used to quantify the cutoff effect</td>
+</tr>
+<tr>
+<td>"Kelchen and Evans (2024)"</td>
+<td>Citation not located (M6)</td>
+<td>Kelchen (2025)</td>
+</tr>
+<tr>
+<td>"Institutions … were never in the top 10% before their event"</td>
+<td>Definition B, unlabelled</td>
+<td>Labelled</td>
+</tr>
+</tbody>
+</table>
+<p>Limitations added or sharpened: provisional vs final vintage; FY2025/FY2026 data absent; censoring
+and truncation of the 2025 cohort; event provenance; scope of the bootstrap; no feature-group
+ablation; E5 as future research (<code>research_limitations.md</code>).</p>
+<h2>8. E5 (regulatory indicators)</h2>
+<p>E5 was not run. Integrating heightened cash monitoring status and financial responsibility composite
+scores requires a historical, point-in-time panel: what was published as of each forecast origin.
+The coverage available to this study was insufficient to build that panel without look-ahead. E5 is
+documented as future research.</p>
+<h2>9. Reproducibility</h2>
+<pre><code class="language-bash">uv venv --python 3.12 .venv
+uv pip install -r requirements.lock.txt --python .venv/bin/python
+.venv/bin/python run_pipeline.py                 # audit → … → verify → event_audit → report → tests → app
+.venv/bin/python -m src.audit.verify_results     # independent recomputation only
+.venv/bin/python -m src.reporting.build_submission
+</code></pre>
+<p>The raw IPEDS ZIPs are read from <code>~/Downloads</code>, as configured in <code>configs/research_config.yaml</code>. They
+are public NCES files and are not redistributed. Every modelling run writes to a new timestamped
+folder.</p>
+<p><strong>Superseded runs, kept for audit:</strong>
+- <code>lag1_20261213_213415</code> and <code>lag0_20261213_213732</code> (D-21);
+- <code>lag1_20261213_230746</code>, <code>lag0_20261213_230904</code> and the <code>ablation_overlap_*_20261213_*</code> runs
+  (pre-audit; identical predictions);
+- <code>lag1_20261214_000320</code> (aborted, m2).</p></body></html>

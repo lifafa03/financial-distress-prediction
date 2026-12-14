@@ -1,0 +1,5 @@
+model,flagged_negative_rows,flagged_negative_institutions,of_which_later_event_outside_window,of_which_no_event_through_analysis_date,event_institutions,captured_A_in_window,captured_B_any_prior
+E1_HGB_baseline,601,258,32,226,75,40,47
+E2_HGB_enhanced,591,252,37,215,75,46,56
+E3_Hazard_baseline,593,250,37,213,75,48,55
+E4_Hazard_enhanced,579,221,37,184,75,56,60

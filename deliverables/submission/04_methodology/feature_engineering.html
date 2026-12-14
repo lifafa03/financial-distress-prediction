@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Feature engineering</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Phase 4: Feature Engineering</h1>
+<p>Code: <code>src/features/build_features.py</code>. Definitions: <code>results/tables/feature_definitions.csv</code>.
+Coverage: <code>results/tables/feature_coverage.csv</code>. Outputs: <code>data/processed/baseline_features.parquet</code>,
+<code>data/processed/enhanced_features.parquet</code>.</p>
+<h2>1. Rules applied to every feature</h2>
+<ol>
+<li><strong>No future information.</strong> A feature for panel year <em>t</em> uses observations dated ≤ <em>t</em> only. A unit
+   test changes the year-2020 values and confirms that no feature for 2015–2019 changes.</li>
+<li><strong>Calendar-year lags.</strong> Lags are merged on (<code>unitid</code>, <code>year</code> − <em>k</em>). If year <em>t</em>−<em>k</em> is absent the
+   lag is missing; it is never bridged with an earlier observation. Streaks restart after a gap (D-21).</li>
+<li><strong>Safe division.</strong> Division by zero or a missing denominator gives NaN; no epsilon is added. Signs are
+   preserved.</li>
+<li><strong>No transformation at this stage.</strong> Winsorizing (1st/99th percentile), median imputation and
+   standardization are fitted inside each training set only (<code>src/models/models.py</code>, <code>Prep</code>; D-13).</li>
+</ol>
+<h2>2. Baseline set (10 features, reproducing the prior study)</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Definition (IPEDS codes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operating_margin</code></td>
+<td>(F2D16 − F2E131) / F2D16. F2D16 includes investment return, so this is a <strong>total</strong> margin.</td>
+</tr>
+<tr>
+<td><code>tuition_dependence</code></td>
+<td>F2D01 / F2D16</td>
+</tr>
+<tr>
+<td><code>log_endowment</code></td>
+<td>ln(1 + max(F2H02, 0))</td>
+</tr>
+<tr>
+<td><code>stem_share</code>, <code>business_share</code>, <code>health_share</code></td>
+<td>First-major completions in the CIP bucket / all first-major completions (CIP 99 excluded). STEM = DHS list plus series 14, 26, 27, 40.</td>
+</tr>
+<tr>
+<td><code>log_enrollment</code></td>
+<td>ln(1 + fall headcount, EFALEVEL=1)</td>
+</tr>
+<tr>
+<td><code>enroll_decline_streak</code></td>
+<td>Consecutive years up to <em>t</em> with fall enrollment below the prior year. 0 in the first observed year and after a gap.</td>
+</tr>
+<tr>
+<td><code>deficit_streak</code></td>
+<td>Consecutive years up to <em>t</em> with F2D16 − F2E131 &lt; 0</td>
+</tr>
+<tr>
+<td><code>net_tuition_per_student</code></td>
+<td>F2D01 / fall headcount (USD)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Enhanced set (11 new features; 21 in total, D-12)</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Feature</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profitability</td>
+<td><code>core_operating_margin</code></td>
+<td>(F2D16 − F2D10 − F2E131) / (F2D16 − F2D10): an investment-return-excluded profitability proxy (not a GAAP operating margin; F2 has no operating/nonoperating split for FASB reporters); missing when core revenue ≤ 0</td>
+</tr>
+<tr>
+<td></td>
+<td><code>core_margin_volatility_3y</code></td>
+<td>Std. dev. of the core margin over <em>t</em>−2..<em>t</em> (all 3 years required)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>cumulative_core_deficit_3y</code></td>
+<td>Σ over <em>t</em>−2..<em>t</em> of (core revenue − expenses) / expenses at <em>t</em></td>
+</tr>
+<tr>
+<td>Leverage</td>
+<td><code>liabilities_to_assets</code></td>
+<td>F2A03 / F2A02</td>
+</tr>
+<tr>
+<td>Liquidity <strong>proxy</strong></td>
+<td><code>unrestricted_na_to_expenses</code></td>
+<td>F2A04 / F2E131. Unrestricted net assets include net plant, so this measures solvency-based available resources, not cash.</td>
+</tr>
+<tr>
+<td>Cushion</td>
+<td><code>endowment_to_expenses</code></td>
+<td>F2H02 / F2E131</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td><code>revenue_expense_growth_gap</code></td>
+<td>Δ ln(core revenue) − Δ ln(F2E131), <em>t</em> vs <em>t</em>−1</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td><code>tuition_discount_rate</code></td>
+<td>F2C08 / (F2D01 + F2C08)</td>
+</tr>
+<tr>
+<td>Demand</td>
+<td><code>enroll_change_3y</code></td>
+<td>ln(fall <em>t</em> / fall <em>t</em>−3)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>first_time_change_1y</code></td>
+<td>ln((1 + first-time <em>t</em>) / (1 + first-time <em>t</em>−1)), EFALEVEL=4</td>
+</tr>
+<tr>
+<td></td>
+<td><code>annual_enrollment_change_1y</code></td>
+<td>ln(EFFY <em>t</em> / EFFY <em>t</em>−1): 12-month headcount, kept separate from fall</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not built, and why:</strong>
+- <strong>Cash and current ratios:</strong> not collected on F2.
+- <strong>Expendable net assets (<code>F2I05</code>):</strong> FY2020+ only.
+- <strong>12-month FTE (<code>DRVEF12</code>):</strong> 2021+ only.
+- <strong>Finance-missingness indicator:</strong> under lag 0, missing FY <em>t</em> finance can result from a closure after
+  the origin (outcome leakage, D-14).</p>
+<h2>4. Coverage (share of eligible institution-years with a value)</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>2012</th>
+<th>2013</th>
+<th>2014</th>
+<th>2015</th>
+<th>2018</th>
+<th>2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-year finance ratios</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.997</td>
+<td>0.978</td>
+<td>0.992</td>
+<td>0.987</td>
+</tr>
+<tr>
+<td>Endowment features</td>
+<td>0.94</td>
+<td>0.95</td>
+<td>0.94</td>
+<td>0.93</td>
+<td>0.96</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>3-year core volatility / deficit</td>
+<td>0</td>
+<td>0</td>
+<td>0.99</td>
+<td>0.97</td>
+<td>0.99</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td><code>enroll_change_3y</code></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.97</td>
+<td>0.98</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td>1-year changes</td>
+<td>0</td>
+<td>0.98–1.00</td>
+<td>0.97–1.00</td>
+<td>0.95–0.98</td>
+<td>0.97–0.99</td>
+<td>0.96–0.98</td>
+</tr>
+</tbody>
+</table>
+<p>The trend features are undefined in the first panel years by construction (Figure 4). In the
+earliest training windows they are imputed with the training median, so they carry no information
+there.</p>
+<h2>5. Collinearity</h2>
+<p>Spearman correlations are in <code>results/tables/feature_correlation_spearman.csv</code> (Figure 6). Correlations
+with |ρ| ≥ 0.6:
+- <code>log_endowment</code> vs <code>endowment_to_expenses</code>: 0.87;
+- <code>operating_margin</code> vs <code>deficit_streak</code>: −0.79;
+- <code>core_operating_margin</code> vs <code>cumulative_core_deficit_3y</code>: 0.79;
+- <code>enroll_decline_streak</code> vs <code>enroll_change_3y</code>: −0.67;
+- <code>liabilities_to_assets</code> vs <code>unrestricted_na_to_expenses</code>: −0.65.</p>
+<p>Variance inflation factors (enhanced set, <code>vif_enhanced_lag1.csv</code>) are all below 5.4. The largest are
+<code>core_operating_margin</code> 5.3, <code>log_endowment</code> 4.2 and <code>endowment_to_expenses</code> 4.2. Individual coefficients
+of correlated pairs should therefore be read together, not separately.</p>
+<h2>Audit and sensitivity (14 December 2026)</h2>
+<p>The 21 definitions were re-verified against the IPEDS dictionaries and recomputed from the raw files
+(<code>reports/final_data_quality_audit.md</code>). An exploratory feature-group ablation and preprocessing
+sensitivity analyses are reported in <code>reports/feature_engineering_sensitivity.md</code>. The definitions above
+are unchanged.</p></body></html>

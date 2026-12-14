@@ -1,0 +1,82 @@
+{
+  "run_id": "lag1_20261214_000632",
+  "lag": 1,
+  "test_origins": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "seed": 42,
+  "baseline_features": [
+    "operating_margin",
+    "tuition_dependence",
+    "log_endowment",
+    "stem_share",
+    "business_share",
+    "health_share",
+    "log_enrollment",
+    "enroll_decline_streak",
+    "deficit_streak",
+    "net_tuition_per_student"
+  ],
+  "enhanced_features": [
+    "operating_margin",
+    "tuition_dependence",
+    "log_endowment",
+    "stem_share",
+    "business_share",
+    "health_share",
+    "log_enrollment",
+    "enroll_decline_streak",
+    "deficit_streak",
+    "net_tuition_per_student",
+    "core_operating_margin",
+    "core_margin_volatility_3y",
+    "cumulative_core_deficit_3y",
+    "liabilities_to_assets",
+    "unrestricted_na_to_expenses",
+    "endowment_to_expenses",
+    "revenue_expense_growth_gap",
+    "tuition_discount_rate",
+    "enroll_change_3y",
+    "first_time_change_1y",
+    "annual_enrollment_change_1y"
+  ],
+  "hgb_params": {
+    "max_depth": 3,
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "l2_regularization": 1.0
+  },
+  "bootstrap_B": 1000,
+  "created": "2026-12-14T00:07:13.296788",
+  "analysis_date": "2026-12-13",
+  "last_window_end": "2026-12-31",
+  "data_files": {
+    "baseline_features.parquet": {
+      "bytes": 1292560,
+      "sha256": "9607a5faea4064773fdaf3cd12a5e2bf5ca3eecc63fce17dc0ad6ef34bfc346a"
+    },
+    "enhanced_features.parquet": {
+      "bytes": 3223630,
+      "sha256": "39153e9425b7f0fd1ae63ffc22cfb9bc2199f8b37ce72f5eb91a45e654e8a655"
+    },
+    "institution_year_panel.parquet": {
+      "bytes": 3730175,
+      "sha256": "cb86191617a972d93751e08f946e7b7f38532b7bb3415fa9a599302d5f2f2ef9"
+    },
+    "risk_rows_lag0.parquet": {
+      "bytes": 1814953,
+      "sha256": "cb759c04ae467eb5d34cbefef732c9684647e8e6fb6b1f47184e0625cad4d366"
+    },
+    "risk_rows_lag1.parquet": {
+      "bytes": 1800876,
+      "sha256": "907f44fa54fd9c4fa571e991fefdc7aca999bd50ba700c4ca0c8c7578217f32b"
+    }
+  }
+}

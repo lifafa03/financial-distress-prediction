@@ -1,0 +1,10 @@
+[project]
+name = "financial-distress-research"
+version = "1.0.0"
+description = "Predicting closure and merger risk in U.S. private nonprofit colleges: discrete-time survival analysis vs. gradient boosting"
+requires-python = ">=3.12"
+authors = [{ name = "Rohan Reddy Solipuram" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

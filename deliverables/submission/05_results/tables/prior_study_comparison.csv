@@ -1,0 +1,7 @@
+quantity,prior_study_frozen_2026_08_07,this_study_lag0,this_study_lag1_primary,note
+Institution-years (universe),10762.0,,,Prior: all panel rows to cutoff 2022; here: evaluated rows
+"Grouped 5-fold CV average precision, HGB baseline",0.171,0.1615487027951164,0.17935688535876373,Pooled out-of-fold AP. Grouped CV mixes calendar years (not a forecast)
+"Rolling-origin mean per-origin AP, HGB baseline",0.2385,0.16605558370467136,0.14606968840884688,Prior design trained on labels overlapping the test window; different origins (prior: 2019-2023)
+Out-of-time AP (prior: single 2023 test year),0.3357,,,No single-year equivalent reported here; see per-origin table
+"Institution capture, top 10%, HGB baseline",0.6875,0.654320987654321,0.5333333333333333,Prior: pooled across grouped-CV predictions; here: yearly watch lists in rolling-origin test
+"Rolling-origin pooled AP, Hazard enhanced (E4)",,0.1966147094978043,0.17710004651981123,New in this study

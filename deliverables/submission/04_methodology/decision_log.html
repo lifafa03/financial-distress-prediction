@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Decision log</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Research Decision Log</h1>
+<p>Each entry: decision, reason, consequence. Dates are 2026-12-13 unless stated. Entries are never rewritten: where a later
+audit corrected an entry, the original text is kept and an <em>Amended by</em> note points to the correction (D-25 onward,
+pre-submission audit of 13–14 December 2026).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Reason</th>
+<th>Consequence / where documented</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-01</td>
+<td>Use the revised <code>_rv</code> CSV inside each IPEDS ZIP when present; otherwise the original (provisional) file.</td>
+<td>Final releases are more complete; one consistent policy across years.</td>
+<td>The study is a retrospective vintage. Values may differ slightly from real-time releases (data_audit.md §4).</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>Panel year <em>t</em> aligns HD <em>t</em>, FY <em>t</em> finance (F2 file F(<em>t</em>−1)(<em>t</em>)), fall <em>t</em> enrollment, completions and 12-month enrollment for July (<em>t</em>−1)–June <em>t</em>.</td>
+<td>Mirrors Nischal's alignment (<code>FIN_LAG=0</code>) and IPEDS period definitions.</td>
+<td>panel_construction.md</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td><strong>Primary design uses a one-year information lag:</strong> covariates from panel year <em>t</em> predict events from 1 Jan <em>t</em>+2 (origin) to 31 Dec <em>t</em>+3. The prior-study timing (origin 1 Jan <em>t</em>+1) is run as a comparison (lag 0).</td>
+<td>FY <em>t</em> finance and fall <em>t</em> enrollment are first published ~January <em>t</em>+2 (FY2024 and fall 2024 provisional release: January 2026). Under lag 0, part of the outcome window precedes data availability, which is not a feasible real-time forecast.</td>
+<td>Both designs reported. Lag-0 numbers are comparable in timing to Nischal; lag-1 numbers are the honest real-time estimate. <em>Amended by D-28: the lag-1 design is a publication-lag-adjusted retrospective evaluation, not an exact real-time simulation.</em></td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>Eligibility is evaluated point-in-time: trailing median fall enrollment over years ≤ <em>t</em> (3-year window) within 250–5,000. Nischal's name-pattern, branch-name and curated structural exclusions are reused; graduate-only institutions (<code>INSTCAT=1</code>) and institutions whose finances are reported with a parent (<code>PRCH_F</code> ∈ {2,3,5,6}) are also excluded.</td>
+<td>Nischal's median over the whole panel uses future enrollment (look-ahead) and requires the institution's full history. Child-record finances are not stand-alone.</td>
+<td>Institutions may enter or leave the eligible set over time. ~820–870 eligible per year vs. Nischal's 866–913.</td>
+</tr>
+<tr>
+<td>D-05</td>
+<td>No "two pre-event years" requirement (Nischal dropped 245 institutions panel-wide for this).</td>
+<td>The rule selects on the outcome's timing. Missing history is handled by imputation/indicators instead.</td>
+<td>Slightly different population; noted as a difference from the prior study.</td>
+</tr>
+<tr>
+<td>D-06</td>
+<td>Event hierarchy: IPEDS HD <code>CLOSEDAT</code>/<code>NEWID</code> → Nischal's cited adjudications → my external verification with source URLs. Nischal's seed list entries without a source are used only when confirmed.</td>
+<td>No fabricated or unverified positives.</td>
+<td>event_label_methodology.md</td>
+</tr>
+<tr>
+<td>D-07</td>
+<td>17 HD <code>NEWID</code> records reclassified as administrative (UNITID changes, renames, system/branch reporting consolidations, e.g. the Baker College campuses).</td>
+<td>These are not a loss of independence.</td>
+<td>Censored at last observation; listed in unverified_event_candidates.csv.</td>
+</tr>
+<tr>
+<td>D-08</td>
+<td>Announced but not yet completed events (Hampshire College, effective 2026-12-31; Queens–Elon merger pending) are not positives; their follow-up ends at the analysis date.</td>
+<td>Only completed events count.</td>
+<td>Their rows with windows ending 31 Dec 2026 are unknown, not negative. <em>Amended by D-25: windows running past the 13 Dec 2026 analysis date are unknown for these institutions.</em></td>
+</tr>
+<tr>
+<td>D-09</td>
+<td>Institutions present in HD2025 without a recorded event are treated as event-free through 31 Dec 2026.</td>
+<td>IPEDS HD2025 + verification of 2026 closures through public sources. The residual risk is an unannounced event from 13–31 Dec 2026, or an unreported recent merger.</td>
+<td>Recent merger undercount remains a limitation. <em>Amended by D-25: event-free status is assumed only through the analysis date, 13 Dec 2026, not 31 Dec 2026.</em></td>
+</tr>
+<tr>
+<td>D-10</td>
+<td>Institutions that vanish from HD without an official event and without a verified source are censored at 31 Dec of their last HD year, never labeled negative afterwards and never labeled positive.</td>
+<td>Disappearance is not evidence of closure.</td>
+<td>54 candidates among ever-eligible institutions.</td>
+</tr>
+<tr>
+<td>D-11</td>
+<td>Baseline features reproduce Nischal's definitions from his Step 5b/5c/6 notebooks, including his "operating margin" (F2D16 − F2E131)/F2D16, which includes investment return.</td>
+<td>Faithful reconstruction for E1/E3.</td>
+<td>An investment-return-free <code>core_operating_margin</code> is added in the enhanced set.</td>
+</tr>
+<tr>
+<td>D-12</td>
+<td>Enhanced set adds 11 features (21 total) rather than every available ratio.</td>
+<td>~180 positive rows; parsimony to limit overfitting. Direct liquidity variables (cash, current assets/liabilities) are not collected on F2; <code>unrestricted_na_to_expenses</code> is labeled a PROXY.</td>
+<td>feature_engineering.md</td>
+</tr>
+<tr>
+<td>D-13</td>
+<td>Winsorizing (1st/99th pct), median imputation and standardization are fitted inside every training set only.</td>
+<td>Leakage prevention.</td>
+<td>models.py <code>Prep</code></td>
+</tr>
+<tr>
+<td>D-14</td>
+<td>A finance-missingness indicator is NOT used as a model feature.</td>
+<td>Under lag 0, missing FY <em>t</em> finance can be caused by a closure that occurs after the origin (outcome leakage).</td>
+<td>Missingness reported descriptively only.</td>
+</tr>
+<tr>
+<td>D-15</td>
+<td>Discrete-time logistic hazard with a linear calendar-time baseline (time scale = calendar year; delayed entry when an institution becomes eligible).</td>
+<td>True institutional age is not available in IPEDS; time since panel entry would be a misleading "age". A linear trend can be extrapolated one year for the 2-year forecast, unlike year dummies.</td>
+<td>model_methodology.md</td>
+</tr>
+<tr>
+<td>D-16</td>
+<td>Two-year hazard risk = 1 − (1 − h(o))(1 − h(o+1)), holding origin covariates fixed and advancing only the time term.</td>
+<td>Future covariates are unknown at prediction time.</td>
+<td>models.py <code>cumulative_risk</code></td>
+</tr>
+<tr>
+<td>D-17</td>
+<td>Plan A (unpenalized ML) and Plan B (L2, penalty chosen by inner temporal validation) are both reported. Plan A is primary.</td>
+<td>Plan A converged in all fits. Plan B reported as a stability check.</td>
+<td>evaluation_results.md</td>
+</tr>
+<tr>
+<td>D-18</td>
+<td><code>LogisticRegression</code> in scikit-learn 1.10 changed its API (<code>penalty</code>/<code>C</code> removed). The hazard likelihood was implemented directly with SciPy L-BFGS to keep the penalty definition explicit and version-independent.</td>
+<td>Reproducibility.</td>
+<td>models.py <code>_L2Logit</code></td>
+</tr>
+<tr>
+<td>D-19</td>
+<td>HGB hyper-parameters fixed at Nischal's values (depth 3, 200 iterations, lr 0.05, L2 1.0, seed 42); no tuning.</td>
+<td>Comparability, and no use of test data for tuning.</td>
+<td></td>
+</tr>
+<tr>
+<td>D-20</td>
+<td>Rolling-origin training uses only outcomes fully observed before the test origin (HGB: origin ≤ <em>O</em>−2; hazard: interval year ≤ <em>O</em>−1).</td>
+<td>Nischal's rolling design trained on rows up to year <em>T</em> and tested on <em>T</em>+1. The year-<em>T</em> labels depend on events in <em>T</em>+1 and <em>T</em>+2, which overlap the test window (outcome leakage). <em>Amended by D-29: wording revised to describe overlapping outcome windows neutrally; see D-29 for the prediction-date nuance.</em></td>
+<td>The hazard model legitimately uses one more year of one-year outcomes than the binary classifier. This is part of the methodological difference being tested.</td>
+</tr>
+<tr>
+<td>D-21</td>
+<td>Enrollment-decline streak restarts at 0 after a gap year (same convention as the first observed year). Found by a unit test; all results regenerated after the fix.</td>
+<td>Consistency; a gap must not be bridged.</td>
+<td>Superseded runs kept in results/runs/ with their own run IDs.</td>
+</tr>
+<tr>
+<td>D-22</td>
+<td>E5 (regulatory features) not run.</td>
+<td>Historical HCM snapshots and composite scores were not available locally, and historical point-in-time coverage could not be acquired and validated before the deadline. The brief permits deferral.</td>
+<td>research_limitations.md</td>
+</tr>
+<tr>
+<td>D-23</td>
+<td>Added an ablation that reruns E1 with the prior study's training cut-off (origin ≤ <em>O</em>−1) on identical test rows.</td>
+<td>To measure, rather than assert, how much overlapping training labels inflate rolling-origin results.</td>
+<td>Lag 0: pooled AP 0.135 → 0.207, mean per-origin AP 0.166 → 0.241 (prior study reported 0.2385). Paired Δ AP 95% CI [0.041, 0.105]. <code>results/runs/ablation_overlap_*</code>.</td>
+</tr>
+<tr>
+<td>D-24</td>
+<td>Flagged institutions without an event are reported only in aggregate (<code>false_positive_summary.csv</code>); institutions that closed or merged are named.</td>
+<td>Brief §19: a high score must not be presented as a prediction that an operating institution will fail.</td>
+<td>Row-level scores remain in run folders for the advisor; not reproduced in reports.</td>
+</tr>
+<tr>
+<td>D-25</td>
+<td><strong>Administrative censoring moved from 31 Dec 2026 to the analysis date, 13 Dec 2026.</strong> Institutions listed in HD2025 without an event are followed only to 13 Dec 2026. The origin-2025 two-year window (nominally 1 Jan 2025 – 31 Dec 2026) is evaluated as observed through 13 Dec 2026 (<code>window2_truncated</code>, <code>window2_obs_end</code>). Pending announced events make any window past the analysis date unknown. Events dated after the analysis date are excluded.</td>
+<td>Audit finding: follow-up after the date of analysis cannot have been observed; treating 13–31 Dec 2026 as event-free was an assumption, not an observation.</td>
+<td>All labels, cohorts, runs, CIs, figures and reports regenerated (new run IDs; earlier runs kept and marked superseded). Label comparison with the pre-correction snapshot: <code>results/audit/label_diff_D25.md</code>.</td>
+</tr>
+<tr>
+<td>D-26</td>
+<td>Sensitivity analysis excluding the 2025 forecast origin (the truncated, most recently verified cohort), computed from the same saved predictions. Reported alongside, not instead of, the primary results.</td>
+<td>The 2025 cohort has ~18 days less follow-up than nominal and relies most on manually verified 2026 events. Results are not chosen by which configuration performs better.</td>
+<td><code>metrics_summary_excl2025.csv</code>, <code>bootstrap_ci_excl2025.csv</code> in each run folder.</td>
+</tr>
+<tr>
+<td>D-27</td>
+<td>Two institution-level capture definitions are reported and named everywhere: <strong>(A) in-window capture</strong> — the institution is in a yearly top-k list at an origin whose two-year window contains its event; <strong>(B) any-prior-flag capture</strong> — the institution is in a top-k list at any test origin on or before its event, including origins more than two years before it. B ≥ A by construction.</td>
+<td>Audit finding: the abstract used A (56/75) while the lead-time text used B (60/75), and the missed-events table and merger/closure split used B without saying so.</td>
+<td><code>metrics_summary.csv</code> (<code>inst_caught_top*</code> = A, <code>inst_anyflag_caught_top*</code> = B); <code>capture_by_definition.csv</code>; figures 12 (A) and 15 (B) titled accordingly.</td>
+</tr>
+<tr>
+<td>D-28</td>
+<td>The primary (lag-1) design is described as a <strong>publication-lag-adjusted retrospective evaluation</strong>, not a real-time simulation.</td>
+<td>Audit of the NCES IPEDS Data Release Schedule: Spring-collection (finance, fall enrollment) provisional data for collection year <em>t</em>–<em>t</em>+1 were released between November <em>t</em>+1 and January <em>t</em>+2 (e.g. 2024-25 provisional: 6 Jan 2026); final data, which this study uses (D-01), ~1 year later (e.g. 2023-24 final: 6 Jan 2026; 2022-23 final: 5 Dec 2024). The origin therefore matches provisional availability, but the values are final-release values; and the schedule documents only collection years from 2018-19 onward.</td>
+<td>Wording changed in all reports and the app. No change to computations.</td>
+</tr>
+<tr>
+<td>D-29</td>
+<td>Statements that the prior study's rolling-origin performance is "not attainable in real time" are withdrawn. Replacement: the prior rolling-origin design trains on rows whose two-year outcome windows overlap the test window (verified in the prior code: <code>tr = d[d.year &lt;= org]</code>, <code>te = d[d.year == org+1]</code>, target = event in <em>t</em>+1 or <em>t</em>+2); re-running E1 with that cutoff on identical test rows raises AP by a measured amount. Whether the overlap constitutes look-ahead depends on the assumed prediction date.</td>
+<td>Audit item: neutral, evidence-supported language about prior research.</td>
+<td>Reports and app revised.</td>
+</tr>
+<tr>
+<td>D-30</td>
+<td>E3b (L2 hazard, baseline features) added to the bootstrap set, so every reported model has a CI. Paired bootstrap asserts identical (unitid, origin) rows and labels for every model.</td>
+<td>Audit: E3b was reported without a CI.</td>
+<td><code>bootstrap_ci.csv</code></td>
+</tr>
+<tr>
+<td>D-31</td>
+<td>Citation corrections after checking each reference against its original publication: "Kelchen &amp; Evans (2024)", as cited in the prior study, could not be located; the work with that title is Kelchen, R. (2025), <em>Journal of Postsecondary Student Success</em> 4(3), single-authored. Kelchen (2020) dated 23 Nov 2020. Pedregosa et al. (2011) is JMLR 12(85). Lundberg &amp; Lee (2017) cited without page numbers. DOIs added where they exist.</td>
+<td>Audit item 10.</td>
+<td>final_research_report.md §16</td>
+</tr>
+<tr>
+<td>D-32</td>
+<td>The improvement from the enhanced feature set is attributed to the set as a whole. No feature-group ablation was run (methodology frozen by the audit), so the improvement is not attributed to reserves alone; coefficient results are reported as associations.</td>
+<td>Audit item.</td>
+<td>Reports and app revised. <em>Amended by D-34: a feature-group ablation was subsequently run at the user's request (exploratory). It locates the gain in the balance-sheet group (reserves and leverage together); the gain is still not attributed to reserves alone.</em></td>
+</tr>
+<tr>
+<td>D-33</td>
+<td><strong>Final data-quality audit</strong> (<code>reports/final_data_quality_audit.md</code>). No verified implementation error; primary model and results unchanged. Disclosed findings: (a) endowment flagged "A" (not applicable) by IPEDS — 468 eligible institution-years, 104 institutions — is treated as missing and median-imputed, although the evidence (median long-term investments $2,396; event rate 3.4% vs 1.7%) indicates genuine zero endowment; (b) 16 rows with negative total revenue invert the prior study's margin and tuition-dependence ratios; (c) train-fitted 1/99 winsorizing clips event rows 4–11 times more often than non-events on the distress tail.</td>
+<td>(a) and (b) reproduce the prior study's definitions, which E1/E3 replicate; changing them would change the frozen primary specification. Sensitivity analyses show the primary conclusions are robust: endowment-as-zero ΔAP E4 −0.011 to 0.021; no winsorizing −0.064 to 0.001; 0.5/99.5 −0.017 to 0.006.</td>
+<td><code>data_quality_summary.csv</code>, <code>preprocessing_sensitivity.csv</code>, <code>winsor_clipping_by_outcome.csv</code>; limitations updated.</td>
+</tr>
+<tr>
+<td>D-34</td>
+<td><strong>Exploratory feature-group ablation</strong> (A0 baseline; A1 +profitability; A2 +balance sheet; A3 +growth/pricing; A4 +demand; A5 all 21) with the hazard model (Plan A), identical splits, cohorts, preprocessing and metrics; A5 and A0 reproduce E4 and E3 exactly. Not used to select features.</td>
+<td>Requested to explain, not optimize, the feature effect (D-32).</td>
+<td>Only A2 improves on A0: ΔAP +0.050 (0.021–0.088); A2 vs A5 −0.049 to 0.037. <code>feature_group_ablation.csv</code>, <code>feature_engineering_sensitivity.md</code>, <code>feature_group_ablation.png</code>.</td>
+</tr>
+<tr>
+<td>D-35</td>
+<td><strong>Two follow-up cohorts named and reported with equal prominence.</strong> Origins 2018–2024 have the complete two-year (730-day) window; origin 2025 is observed for 712 of 730 days (1 Jan 2025–13 Dec 2026). For origin 2025 a 0 means no event observed in 712 days, not a fully observed two-year negative. The complete-follow-up result (D-26 sensitivity) is moved into the abstract, executive summary and the head of the evaluation report next to the pooled primary result.</td>
+<td>Final methodological verification, item 1. The report said "rows with incomplete follow-up are unknown, never negative", which did not state the origin-2025 exception.</td>
+<td>Wording and presentation only. Primary specification and all metrics unchanged.</td>
+</tr>
+<tr>
+<td>D-36</td>
+<td><strong>Controlled sensitivity analysis: negative total revenue.</strong> <code>operating_margin</code> and <code>tuition_dependence</code> set to missing (then train-median imputed) where F2D16 ≤ 0, for E1 and E4, with identical cohorts, splits, preprocessing and paired institution-cluster bootstrap (<code>src/evaluation/negative_revenue_sensitivity.py</code>, run <code>negative_revenue_lag1_20261214_031442</code>). 16 institution-years; 14 test rows, none an event. E4 AP unchanged (0.177); E1 0.110 → 0.106 (Δ −0.013 to 0.002); E4 − E1 +0.071 (0.011 to 0.146).</td>
+<td>Final methodological verification, item 3.</td>
+<td>Reported as a sensitivity analysis. The primary specification keeps the prior study's definitions.</td>
+</tr>
+<tr>
+<td>D-37</td>
+<td><strong>The 1 January <em>t</em>+2 origin is an approximate publication-lag convention, not a guaranteed earliest availability date.</strong> The NCES IPEDS Data Release Schedule (re-checked 14 Dec 2026) shows one date per collection year, its latest status. For Spring-collection data it documents one provisional release (FY2024: 6 Jan 2026, five days after the convention's origin) and final releases for FY2018–FY2023 (2 Feb 2021; 10 Nov 2021; 17 Nov 2022; 12 Dec 2023; 5 Dec 2024; 6 Jan 2026). The provisional-release memos give no dates. The earlier statement "provisional releases between Nov <em>t</em>+1 and Jan <em>t</em>+2" (D-28) is withdrawn as unverified.</td>
+<td>Final methodological verification, item 2.</td>
+<td>Wording in all reports, the app and the label-module docstring. No computation changed. The distinction between final (revised) values and real-time values is retained.</td>
+</tr>
+<tr>
+<td>D-38</td>
+<td><strong>F2A04 accounting consistency documented.</strong> The data-dictionary title and description of F2A04 are identical in all 13 annual dictionaries (FY2012–FY2024), as are the line-04 label and instructions in the 2017-18, 2018-19, 2019-20 and 2023-24 survey packages. From the 2018-19 collection, NCES referred institutions that had adopted FASB ASU 2016-14 (effective for fiscal years beginning after 15 Dec 2017, FY2019 for most; early adoption permitted) to a NACUBO crosswalk instructing them to report "net assets without donor restrictions" on line 04. No level break is visible around FY2019 (<code>f2a04_consistency_by_year.csv</code>). Other ASU 2016-14 classification changes that could move individual values were not quantified.</td>
+<td>Final methodological verification, item 4.</td>
+<td>Documented as a limitation; no change to features.</td>
+</tr>
+</tbody>
+</table></body></html>

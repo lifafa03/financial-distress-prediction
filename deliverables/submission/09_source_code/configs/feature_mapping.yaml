@@ -1,0 +1,78 @@
+# Canonical schema mapping: IPEDS variable codes verified against every year's data dictionary
+# by src/preprocessing/schema.py (titles checked per year; result in reports/variable_dictionary.csv).
+# Units: finance in US dollars (nominal, as reported); enrollment and completions in headcounts.
+# Missing values: blank in IPEDS data files = not reported / not applicable -> NaN (never 0).
+# Item imputation flag for each finance code is the same code prefixed with X
+#   (R reported, Z implied zero, A not applicable, P/N/C/G/H/... imputed or derived).
+
+finance_f2:   # private nonprofit FASB form; file F{yy-1}{yy}_F2, fiscal year ending in yy
+  total_assets:              {code: F2A02,  title_regex: "^total assets"}
+  total_liabilities:         {code: F2A03,  title_regex: "^total liabilities"}
+  plant_debt:                {code: F2A03A, title_regex: "debt related to property"}
+  unrestricted_net_assets:   {code: F2A04,  title_regex: "unrestricted net assets"}
+  total_net_assets:          {code: F2A06,  title_regex: "^total net assets"}
+  long_term_investments:     {code: F2A01,  title_regex: "long-term investments"}
+  total_revenue:             {code: F2D16,  title_regex: "total revenues and investment return - total"}
+  tuition_revenue_net:       {code: F2D01,  title_regex: "tuition and fees - total"}
+  investment_return:         {code: F2D10,  title_regex: "investment return - total"}
+  private_gifts_grants:      {code: F2D08,  title_regex: "private gifts, grants,? and contracts - total"}
+  federal_grants_contracts:  {code: F2D05,  title_regex: "federal grants and contracts\\s*- total"}
+  auxiliary_revenue:         {code: F2D12,  title_regex: "auxiliary enterprises - total"}
+  total_expenses:            {code: F2E131, title_regex: "total expenses-total amount"}
+  interest_expense:          {code: F2E136, title_regex: "total expenses-interest"}
+  depreciation_expense:      {code: F2E135, title_regex: "total expenses-depreciation"}
+  tuition_allowances:        {code: F2C08,  title_regex: "allowances applied to tuition"}
+  change_in_net_assets:      {code: F2B04,  title_regex: "total change in net assets"}
+  endowment_boy:             {code: F2H01,  title_regex: "endowment assets at the beginning"}
+  endowment_eoy:             {code: F2H02,  title_regex: "endowment assets at the end"}
+  expendable_net_assets:     {code: F2I05,  title_regex: "expendable net assets", partial: "FY2020-FY2024 only"}
+
+unavailable_in_f2:   # desired canonical fields that the FASB F2 form does not collect
+  cash_and_cash_equivalents: "Not collected on IPEDS F2. F2A01 is long-term investments, not cash."
+  current_assets: "Not collected on IPEDS F2 (balance sheet is not classified current/non-current)."
+  current_liabilities: "Not collected on IPEDS F2."
+
+directory_hd:
+  institution_name: {code: INSTNM}
+  state: {code: STABBR}
+  opeid: {code: OPEID}
+  institution_control: {code: CONTROL, note: "2 = private not-for-profit"}
+  institution_level: {code: ICLEVEL, note: "1 = four or more years"}
+  institution_sector: {code: SECTOR}
+  operating_status: {code: CYACTIVE, note: "1 = active; 3 = closed, combined, or out-of-scope"}
+  closure_date: {code: CLOSEDAT, note: "date string m/d/yyyy; -2 = not applicable"}
+  successor_unitid: {code: NEWID, note: "UNITID of the institution it combined with; -2 not applicable"}
+  deletion_year: {code: DEATHYR}
+  postsecondary: {code: POSTSEC}
+  institution_category: {code: INSTCAT, note: "1 = graduate only"}
+  degree_granting: {code: DEGGRANT}
+  highest_level_offered: {code: HLOFFER}
+  medical_degree: {code: MEDICAL}
+  system_code: {code: F1SYSCOD, note: "absent in HD2012"}
+
+flags:
+  finance_parent_child: {code: PRCH_F, note: "1 parent, 2 child (finance reported with parent), 3/5/6 partial"}
+  finance_parent_unitid: {code: IDX_F}
+  finance_form: {code: FORM_F, note: "2 = FASB"}
+  finance_response_status: {code: STAT_F, note: "1 respondent; 4 nonrespondent imputed; 5 not imputed"}
+  finance_imputation: {code: IMP_F}
+  enrollment_parent_child: {code: PRCH_EF}
+  enrollment_response_status: {code: STAT_EF}
+
+fall_enrollment_ef_a:
+  fall_enrollment: {code: EFTOTLT, filter: "EFALEVEL == 1", note: "All students total; never sum levels"}
+  fall_undergrad: {code: EFTOTLT, filter: "EFALEVEL == 2"}
+  fall_first_time: {code: EFTOTLT, filter: "EFALEVEL == 4"}
+  fall_full_time: {code: EFTOTLT, filter: "EFALEVEL == 21"}
+
+twelve_month_enrollment_effy:
+  annual_enrollment: {code: EFYTOTLT, filter: "EFFYLEV == 1", note: "12-month unduplicated headcount, July(Y-1)-June(Y); NOT fall enrollment"}
+
+derived_12m_drvef12:
+  full_time_equivalent_enrollment: {code: FTE12MN, partial: "2021-2025 only"}
+
+completions_c_a:
+  total_completions: {code: CTOTALT, filter: "MAJORNUM == 1 and CIPCODE != 99", note: "first majors only; CIP 99 grand-total row excluded to avoid double counting"}
+  stem: "DHS STEM list (Nischal's reference/stem_cip_dhs.csv) plus whole 2-digit series 14, 26, 27, 40"
+  business: "CIP 2-digit series 52"
+  health: "CIP 2-digit series 51"

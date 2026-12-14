@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Event label methodology</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Phase 5: Verified Closure and Merger Events, and Outcome Labels</h1>
+<p>Code:
+- Events: <code>src/labels/events.py</code>, writing <code>data/processed/verified_events.csv</code> and
+  <code>data/processed/unverified_event_candidates.csv</code>.
+- Labels: <code>src/labels/labels.py</code>, writing <code>data/processed/risk_rows_lag{0,1}.parquet</code>.</p>
+<h2>1. What counts as an event</h2>
+<p>A positive event is either:
+- the <strong>closure</strong> of the institution, or
+- a <strong>merger in which the institution is absorbed</strong>, so it stops operating as an independent
+  institution.</p>
+<p>The event date is the effective date (last day of operation, or merger completion), not the
+announcement date. Only completed events count. The following are not events (D-07, D-08, D-10):
+- announcements of future closures or mergers;
+- administrative changes of UNITID, renamings, and system or branch reporting consolidations;
+- disappearance from IPEDS without corroboration.</p>
+<h2>2. Evidence hierarchy (D-06)</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Source</th>
+<th>Rule</th>
+<th>Events (all PNP 4-year)</th>
+<th>Events (ever-eligible)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>IPEDS HD <code>CLOSEDAT</code> / <code>NEWID</code></td>
+<td>Official closure date, or a successor UNITID. 17 <code>NEWID</code> records were reclassified as administrative.</td>
+<td>196</td>
+<td>66</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prior-study adjudications</td>
+<td>Worksheet rows marked VERIFIED/HIGH, and override rows whose note starts "ADJUDICATED", "TYPE CORRECTION" or "RECONCILIATION". Rows marked NOT_AN_EVENT remove an event unless HD alone supports it.</td>
+<td>24</td>
+<td>24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>This study's public-source verification</td>
+<td>Each event has a URL, a publication date and a confidence level (<code>data_sources.md</code> §3).</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>237</strong></td>
+<td><strong>107</strong> (86 closures, 21 mergers)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Confidence:</strong> 232 events are high-confidence and 5 are medium (Wheelock College, King's College, Bacone,
+Eastern Nazarene, Peirce); all 5 belong to ever-eligible institutions (102 high, 5 medium).</p>
+<p><strong>Date precision (ever-eligible):</strong> 87 day, 7 month, 13 year. A year-precision date is set to
+30 June of that year.</p>
+<p><strong>Verified events among ever-eligible institutions, by year:</strong>
+2014: 6 · 2015: 4 · 2016: 8 · 2017: 4 · 2018: 9 · 2019: 9 · 2020: 10 · 2021: 6 · 2022: 8 · 2023: 11 ·
+2024: 17 · 2025: 9 · 2026 (to 13 Dec): 6.</p>
+<p><strong>Candidates not counted (54 among ever-eligible; <code>unverified_event_candidates.csv</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Count</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absent from later HD with no closure flag and no source</td>
+<td>26</td>
+<td>Censored at 31 Dec of the last HD year</td>
+</tr>
+<tr>
+<td>Administrative re-identification (e.g. 9 Baker College campuses)</td>
+<td>17</td>
+<td>Censored</td>
+</tr>
+<tr>
+<td>Prior adjudication: not an event</td>
+<td>6</td>
+<td>Censored</td>
+</tr>
+<tr>
+<td>Announced, not completed (Hampshire College; Queens–Elon)</td>
+<td>2</td>
+<td>Follow-up ends 13 Dec 2026</td>
+</tr>
+<tr>
+<td>Unverified (Reformed University, NationsUniversity)</td>
+<td>2</td>
+<td>Censored</td>
+</tr>
+<tr>
+<td>Prior-study seed entry with no source</td>
+<td>1</td>
+<td>Censored</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Follow-up</h2>
+<p>Each institution's follow-up ends at the first applicable date:
+1. the verified event date;
+2. the analysis date, 13 Dec 2026, if listed in HD2025 with no event (D-09, D-25; 2026 events were
+   verified from public sources up to that date);
+3. the analysis date, 13 Dec 2026, if an announced event is pending; any window running past that date
+   is then unknown (D-08, D-25);
+4. otherwise 31 Dec of the last HD year (lost to follow-up, D-10).</p>
+<h2>4. Two-year labels</h2>
+<p>For a covariate year <em>t</em> and lag <em>L</em> ∈ {0, 1}:
+- the origin is <em>o</em> = <em>t</em> + 1 + <em>L</em>;
+- the nominal window runs from 1 Jan <em>o</em> to 31 Dec <em>o</em>+1;
+- the observed window ends at the earlier of the nominal end and the analysis date, 13 Dec 2026 (D-25).
+  Truncation is accepted only for windows whose nominal end is 31 Dec 2026 (origin 2025 for the
+  two-year window): 18 of 730 days are unobserved. For these rows a 0 means no event observed in the
+  first 712 days, not a fully observed two-year negative (D-35); results excluding origin 2025 are
+  reported with equal prominence. Later windows are unknown unless an event has already occurred in
+  them.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Covariates</th>
+<th>Origin</th>
+<th>Window</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary (lag 1)</strong></td>
+<td>FY <em>t</em>, fall <em>t</em></td>
+<td>1 Jan <em>t</em>+2</td>
+<td><em>t</em>+2 to <em>t</em>+3</td>
+<td>Approximate publication-lag convention close to the first (provisional) release; publication-lag-adjusted retrospective design (D-03, D-28, D-37)</td>
+</tr>
+<tr>
+<td>Comparison (lag 0)</td>
+<td>FY <em>t</em>, fall <em>t</em></td>
+<td>1 Jan <em>t</em>+1</td>
+<td><em>t</em>+1 to <em>t</em>+2</td>
+<td>The prior study's timing</td>
+</tr>
+</tbody>
+</table>
+<p>How each row is labelled:
+- <code>y2 = 1</code> if the event date falls within the window.
+- <code>y2 = 0</code> if follow-up covers the whole (observed) window without an event.
+- Otherwise the label is unknown (<code>known2 = False</code>). Unknown rows are excluded from binary metrics,
+  never treated as negatives.
+- Rows whose origin is after the event are removed, because the institution is no longer at risk.
+- Only eligible institution-years with <em>t</em> ≤ 2024 generate rows.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lag 1</th>
+<th>Lag 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risk rows</td>
+<td>10,817</td>
+<td>10,904</td>
+</tr>
+<tr>
+<td>With known two-year outcome</td>
+<td>9,987</td>
+<td>10,875</td>
+</tr>
+<tr>
+<td>Positive rows</td>
+<td>182</td>
+<td>181</td>
+</tr>
+<tr>
+<td>Institutions with a positive row</td>
+<td>95</td>
+<td>97</td>
+</tr>
+<tr>
+<td>Prevalence (known rows)</td>
+<td>1.82%</td>
+<td>1.66%</td>
+</tr>
+<tr>
+<td>Origins</td>
+<td>2014–2026</td>
+<td>2013–2025</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Evaluation window:</strong> only rows whose window ends by 31 Dec 2026 are evaluated, so origin 2026 is
+  excluded.</li>
+<li><strong>Why lag 1 has more unknown rows:</strong> the 2026 origin has only six known rows, all of them
+  institutions that had already closed in 2026.</li>
+</ul>
+<h2>5. Survival format (hazard model)</h2>
+<ul>
+<li>Each known row with a known one-year outcome becomes an annual interval.</li>
+<li><code>interval_year</code> = origin year, and <code>event = 1</code> if the event falls in that calendar year.</li>
+<li>Entry is delayed until the institution becomes eligible.</li>
+<li>Intervals after the event are removed, and censored intervals are dropped.</li>
+</ul>
+<h2>6. Tests</h2>
+<p><code>tests/test_pipeline.py</code> checks:
+- window labelling;
+- removal of rows after the event;
+- right-censoring, where an unknown outcome is never negative;
+- that survival intervals exclude censored years.</p></body></html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Final methodological verification</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Final Methodological Verification</h1>
+<p><strong>Date:</strong> 14 December 2026. <strong>Scope:</strong> the seven items set for the final verification only. The
+primary E4 model, its 21 features, the experimental design and all existing results were frozen. No
+dataset, model or feature was added.</p>
+<p><strong>Classification:</strong>
+- <strong>PASS:</strong> verified, no issue.
+- <strong>FLAG:</strong> a limitation that cannot be removed with the available evidence; disclosed.
+- <strong>FAIL:</strong> a defect.</p>
+<p>Every FAIL found was corrected in wording or presentation; none required a change to a computation
+or a reported metric. The "As found" column records the state before correction.</p>
+<p><strong>Automated checks:</strong> <code>src/audit/final_verification.py</code> → <code>results/audit/final_verification_checks.md</code>
+(46 checks, 46 PASS).</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>As found</th>
+<th>Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1a</td>
+<td>712-day truncated cohort distinguished from complete 730-day follow-up</td>
+<td>FLAG</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>1b</td>
+<td>Results excluding origin 2025 prominent in abstract, executive summary and evaluation report</td>
+<td>FLAG</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>1c</td>
+<td>Incomplete follow-up not described as a fully observed two-year negative</td>
+<td>FAIL</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>2a</td>
+<td>Provisional release dates verified against NCES documentation</td>
+<td>FAIL</td>
+<td><strong>FLAG</strong></td>
+</tr>
+<tr>
+<td>2b</td>
+<td>1 January not claimed as a guaranteed earliest availability date</td>
+<td>FAIL</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>2c</td>
+<td>Distinction between revised historical data and point-in-time data retained</td>
+<td>PASS</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Negative-revenue sensitivity analysis (E1 and E4, identical cohorts, paired bootstrap)</td>
+<td>—</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>F2A04 economically comparable across FY2012–FY2024 (ASU 2016-14)</td>
+<td>—</td>
+<td><strong>FLAG</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Feature interpretation (ablation exploratory; reserves not isolated; odds ratios; no selection)</td>
+<td>FLAG</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Academic wording (missing events and recall; regulatory hypothesis; core margin)</td>
+<td>FAIL</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reproducibility (metrics, tests, run IDs, superseded runs, decision log)</td>
+<td>PASS</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remaining FLAGs: two (2a, 4). FAILs: none.</strong></p>
+<h2>1. Censoring</h2>
+<p><strong>Verified in data and code (PASS):</strong>
+- Among evaluated rows, only origin 2025 has a truncated window, observed from 1 January 2025 to the
+  analysis date, 13 December 2026: 712 of 730 days.
+- No row whose nominal two-year window ends after 31 December 2026 is treated as a known negative.
+- Complete-follow-up AP for E1 and E4 was recomputed independently and matches.</p>
+<table>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>Origins</th>
+<th>Window observed</th>
+<th>Rows</th>
+<th>Positives</th>
+<th>Event institutions</th>
+<th>E4 AP (95% CI)</th>
+<th>E1 AP (95% CI)</th>
+<th>E4 − E1 (paired 95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete follow-up</td>
+<td>2018–2024</td>
+<td>730 / 730 days</td>
+<td>5,784</td>
+<td>121</td>
+<td>69</td>
+<td>0.197 (0.128–0.293)</td>
+<td>0.121 (0.071–0.205)</td>
+<td>+0.076 (0.001 to 0.163)</td>
+</tr>
+<tr>
+<td>Pooled (primary specification)</td>
+<td>2018–2025</td>
+<td>2025: 712 / 730</td>
+<td>6,583</td>
+<td>135</td>
+<td>75</td>
+<td>0.177 (0.116–0.269)</td>
+<td>0.110 (0.070–0.174)</td>
+<td>+0.067 (0.008 to 0.140)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings and corrections:</strong>
+- <strong>1a, 1b (FLAG → PASS).</strong> The 712-day truncation was stated in the methods and limitations. The
+  results excluding 2025 appeared only as a secondary sensitivity line. They are now reported with
+  equal prominence:
+  - in a two-row results table in the abstract and the executive summary;
+  - in a cohort table at the head of <code>evaluation_results.md</code> (generated, not typed);
+  - on the app's headline tile.
+- <strong>1c (FAIL → PASS).</strong> <code>final_research_report.md</code> §8 stated "rows with incomplete follow-up are
+  unknown, never negative". The origin-2025 rows are an exception: they are evaluated, and their zeros
+  rest on 712 days. Every report now states that a 0 for origin 2025 means no event observed in 712
+  days, not a fully observed two-year negative (D-35). "Not followed by an event within two years"
+  now reads "within the observed window".</p>
+<h2>2. Publication timing</h2>
+<p><strong>Sources checked:</strong>
+- <a href="https://nces.ed.gov/ipeds/survey-components/data-release-schedule">NCES IPEDS Data Release Schedule</a>,
+  re-read 14 December 2026. It shows one date per collection year: its latest status.
+- Spring provisional-release memos, 2018-19 to 2024-25
+  (<code>release-memo?type=spring&amp;year=2019…2025</code>). The 2025-26 memo returned HTTP 500.</p>
+<table>
+<thead>
+<tr>
+<th>Spring collection</th>
+<th>Data</th>
+<th>Date on schedule</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018-19</td>
+<td>FY2018, fall 2018</td>
+<td>2 Feb 2021</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>2019-20</td>
+<td>FY2019, fall 2019</td>
+<td>10 Nov 2021</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>2020-21</td>
+<td>FY2020, fall 2020</td>
+<td>17 Nov 2022</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>2021-22</td>
+<td>FY2021, fall 2021</td>
+<td>12 Dec 2023</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>2022-23</td>
+<td>FY2022, fall 2022</td>
+<td>5 Dec 2024</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>2023-24</td>
+<td>FY2023, fall 2023</td>
+<td>6 Jan 2026</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>2024-25</td>
+<td>FY2024, fall 2024</td>
+<td>6 Jan 2026</td>
+<td>Provisional</td>
+</tr>
+<tr>
+<td>2025-26</td>
+<td>FY2025, fall 2025</td>
+<td>not listed</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings:</strong>
+- <strong>2a (FAIL → FLAG).</strong> The reports stated that provisional releases occurred "between November
+  <em>t</em>+1 and January <em>t</em>+2". Only one provisional Spring date is documented (FY2024: 6 January 2026).
+  The memos give collection periods, not release dates, so earlier provisional dates could not be
+  verified. The unsupported range was withdrawn (D-37, amending D-28 and audit finding M3). It remains
+  a FLAG because the earlier dates cannot be verified from current NCES pages.
+- <strong>2b (FAIL → PASS).</strong> Three statements implied a guaranteed earliest date:
+  - <code>panel_construction.md</code>: "the earliest date on which FY <em>t</em> finance and fall-<em>t</em> enrollment are
+    public";
+  - the abstract: "each test origin follows the first (provisional) public release";
+  - the app: "each forecast starts after the covariates were first released".</p>
+<p>For FY2024 the documented provisional release came <strong>five days after</strong> the 1 January <em>t</em>+2 origin.
+  All are replaced by "an approximate publication-lag convention, close to the first (provisional)
+  release where documented; not a guaranteed availability date". The change covers the reports, app,
+  README and the <code>labels.py</code> docstring. No computation changed.
+- <strong>2c (PASS).</strong> The distinction between revised (<code>_rv</code>, mostly final) values and the provisional
+  values a real-time user would have seen is retained throughout. The design is still described as a
+  publication-lag-adjusted retrospective evaluation, not an exact real-time simulation.</p>
+<h2>3. Negative revenue (D-36)</h2>
+<p><strong>Treatment:</strong>
+- <code>operating_margin</code> and <code>tuition_dependence</code> are set to missing where total revenue (F2D16) is ≤ 0,
+  then handled like any missing value (train-median imputation after train-fitted winsorizing).
+- It is applied to E1 and E4 with identical cohorts, temporal splits, preprocessing and the paired
+  institution-cluster bootstrap (B = 1,000, seed 42).
+- Code: <code>src/evaluation/negative_revenue_sensitivity.py</code>; run <code>negative_revenue_lag1_20261214_031442</code>.</p>
+<p><strong>Exposure:</strong> 16 institution-years; 14 test rows, none an event.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Primary AP</th>
+<th>Treated AP (95% CI)</th>
+<th>Δ AP (paired 95% CI)</th>
+<th>Capture A / B</th>
+<th>E4 − E1 under the treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E4</td>
+<td>0.177</td>
+<td>0.177 (0.116–0.269)</td>
+<td>+0.000 (−0.000 to 0.000)</td>
+<td>56 / 60 (unchanged)</td>
+<td>+0.071 (0.011 to 0.146)</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>0.110</td>
+<td>0.106 (0.068–0.168)</td>
+<td>−0.004 (−0.013 to 0.002)</td>
+<td>40 / 47 (unchanged)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>PASS:</strong>
+- The re-fitted primary configurations reproduce the published E1 and E4 predictions exactly
+  (asserted). The treated predictions were rescored independently.
+- The primary specification is preserved.
+- The comparison is unchanged in direction and slightly larger.</p>
+<h2>4. Accounting consistency of F2A04 (D-38)</h2>
+<p><strong>Sources checked (descriptions and instructions, not only titles):</strong>
+- <strong>The 13 annual F2 data dictionaries, FY2012–FY2024</strong> (<code>src/audit/accounting_consistency.py</code> →
+  <code>results/audit/f2_dictionary_definitions_by_year.csv</code>). The title ("Total unrestricted net assets")
+  and long description of F2A04 are identical in all 13. None mentions donor restrictions. F2A02,
+  F2A03, F2A05, F2A06, F2D10 and F2D16 are also unchanged.
+- <strong>IPEDS F2 survey packages for 2017-18, 2018-19, 2019-20 and 2023-24.</strong> Line 04 keeps the label
+  "Unrestricted net assets" and the same instruction text (FARM para. 450) in all four.
+- <strong>The 2018-19 package</strong> adds: "a crosswalk has been developed to provide guidance for FASB
+  Accounting Standard Update 2016-14".
+- <strong>The <a href="https://nces.ed.gov/ipeds/pdf/Crosswalk_FASB_ASU201614.pdf">NACUBO/NCES crosswalk</a></strong> says:
+  - the ASU is "effective for annual financial statements issued for fiscal years beginning after
+    December 15, 2017 – FY19 for most independent institutions. Early adoption was permitted";
+  - "unrestricted net assets are now referred to as net assets without donor restrictions";
+  - for line 04, "enter the amount of net assets without donor restrictions".</p>
+<p><strong>Data check</strong> (<code>results/tables/f2a04_consistency_by_year.csv</code>):
+- The median year-on-year change in unrestricted net assets / expenses is −0.012 in FY2019, against
+  −0.109 to +0.153 in other years. The large moves (FY2021 +0.153, FY2022 −0.109) track investment
+  returns.
+- The median share of unrestricted in total net assets is 0.518 in FY2018 and 0.519 in FY2019.
+- The share of negative F2A04 is 4.0% in FY2018 and 3.8% in FY2019.</p>
+<p><strong>FLAG:</strong>
+- The reported concept moves from "unrestricted" to "net assets without donor restrictions" as
+  institutions adopt ASU 2016-14. NCES treats the two as the same line, and no break is visible in the
+  series.
+- Other classification rules changed by ASU 2016-14 could shift individual institutions' values in
+  the adoption year. The crosswalk does not address them, and they were not quantified. No primary
+  FASB source was read for those rules, so none is asserted here.
+- Documented in the limitations (item 3a), the data sources and the final report.</p>
+<h2>5. Feature interpretation (FLAG → PASS)</h2>
+<p><strong>Found:</strong>
+- The executive summary headed a finding "The gain comes from balance-sheet position relative to
+  spending".
+- The final report said the ablation "indicates that the gain in ranking comes from the
+  balance-sheet group" and that larger enrollment was associated with "lower risk".</p>
+<p><strong>Corrected:</strong>
+- The ablation is called exploratory wherever it is cited. The gain is "concentrated in" the
+  balance-sheet group (leverage together with unrestricted net assets / expenses and endowment /
+  expenses).
+- The reports state that the ablation does not separate reserves from leverage.
+- Odds ratios are defined as multiplicative differences in the odds of the annual conditional event
+  probability per one training SD, other features held fixed. They are not causal effects and not
+  changes in probability. This applies to the evaluation report, the final report, the limitations and
+  the app.
+- The 13-feature configuration (A2) is not adopted. The reports state that adopting it would select
+  features on final test results.</p>
+<h2>6. Academic wording (FAIL → PASS)</h2>
+<table>
+<thead>
+<tr>
+<th>Found</th>
+<th>Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"If some in fact closed, prevalence and recall are understated"</td>
+<td>Prevalence would be understated. The effect on measured recall and AP is not determined, because it depends on how the models ranked the unrecorded events.</td>
+</tr>
+<tr>
+<td>Absence of regulatory indicators "probably understates achievable accuracy"</td>
+<td>Whether they would improve accuracy is a hypothesis for future research, not a finding.</td>
+</tr>
+<tr>
+<td>Core margin "excludes investment return"</td>
+<td>Core operating margin, (F2D16 − F2D10 − F2E131) / (F2D16 − F2D10): an investment-return-excluded profitability proxy, not a GAAP operating margin; missing when core revenue ≤ 0.</td>
+</tr>
+</tbody>
+</table>
+<p>The automated checks confirm that none of 18 superseded phrases remains in any current report, the
+README or the app template. The decision log and audit reports keep them as history.</p>
+<h2>7. Reproducibility (PASS)</h2>
+<p><strong>Metrics:</strong>
+- <strong>Primary and comparison runs:</strong> every reported metric was recomputed from the saved predictions
+  without the project's metric code. 226 of 226 checks pass for <code>lag1_20261214_000632</code> and 229 of 229
+  for <code>lag0_20261214_000715</code>.
+- <strong>Ablation, sensitivity and complete-follow-up results:</strong> the feature-group ablation (6
+  configurations), preprocessing sensitivity (8), negative-revenue sensitivity (4) and
+  complete-follow-up AP (2) were recomputed independently from their saved predictions; all match.</p>
+<p><strong>Tests:</strong> 39 of 39 automated tests pass. Two were added: the negative-revenue treatment changes
+only the two ratios on the affected rows, and the core margin is missing when core revenue ≤ 0.</p>
+<p><strong>Run IDs:</strong>
+- Every run ID cited in a current report, the README and the app is marked CURRENT in
+  <code>results/runs/RUNS_INDEX.md</code>. <code>LATEST_lag0/1</code> point to current runs.
+- Current runs:
+  - <code>lag1_20261214_000632</code> (primary);
+  - <code>lag0_20261214_000715</code> (comparison);
+  - <code>ablation_overlap_lag0_20261214_000850</code> and <code>ablation_overlap_lag1_20261214_000906</code>;
+  - <code>controlled_variants_lag1_20261214_001421</code>;
+  - <code>negative_revenue_lag1_20261214_031442</code> (new).</p>
+<p><strong>Records:</strong>
+- Superseded and aborted runs are preserved and marked in the run index.
+- Decision log entries D-35 to D-38 record this verification. D-28 and audit finding M3 are amended,
+  not deleted.</p>
+<h2>Files changed</h2>
+<ul>
+<li><strong>New:</strong></li>
+<li><code>src/evaluation/negative_revenue_sensitivity.py</code>;</li>
+<li><code>src/audit/accounting_consistency.py</code>;</li>
+<li><code>src/audit/final_verification.py</code>;</li>
+<li><code>results/tables/negative_revenue_sensitivity.csv</code>;</li>
+<li><code>results/tables/f2a04_consistency_by_year.csv</code>;</li>
+<li><code>results/audit/f2_dictionary_definitions_by_year.csv</code>;</li>
+<li><code>results/audit/final_verification_checks.{csv,md}</code>;</li>
+<li>this report.</li>
+<li><strong>Revised:</strong></li>
+<li>reports: <code>final_research_report.md</code>, <code>executive_summary.md</code>, <code>evaluation_results.md</code>
+    (generator), <code>research_limitations.md</code>, <code>data_audit.md</code>, <code>data_sources.md</code>,
+    <code>panel_construction.md</code>, <code>model_methodology.md</code>, <code>event_label_methodology.md</code>,
+    <code>feature_engineering.md</code>, <code>final_audit_report.md</code> (M3 amendment), <code>decision_log.md</code>;</li>
+<li>other files: <code>README.md</code>, <code>RUNS_INDEX.md</code>, the app template and builder, <code>labels.py</code> (docstring
+    only), <code>run_pipeline.py</code>, <code>build_submission.py</code>, <code>tests/test_pipeline.py</code>.</li>
+<li><strong>No metric of any existing run changed.</strong></li>
+</ul></body></html>

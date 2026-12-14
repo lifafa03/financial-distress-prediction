@@ -1,0 +1,1033 @@
+{
+  "startYear": 2012,
+  "endYear": 2022,
+  "audit": [
+    {
+      "Year": 2012,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2013,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2014,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2015,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2016,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2017,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2018,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2019,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2020,
+      "Datasets": 7,
+      "Dictionaries": 7,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2021,
+      "Datasets": 8,
+      "Dictionaries": 8,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    },
+    {
+      "Year": 2022,
+      "Datasets": 8,
+      "Dictionaries": 8,
+      "Finance_F2": "Found",
+      "Status": "Found files"
+    }
+  ],
+  "files": [
+    {
+      "year": 2012,
+      "name": "HD2012",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2012.zip"
+    },
+    {
+      "year": 2012,
+      "name": "HD2012",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2012_Dict.zip"
+    },
+    {
+      "year": 2012,
+      "name": "IC2012",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2012.zip"
+    },
+    {
+      "year": 2012,
+      "name": "IC2012",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2012_Dict.zip"
+    },
+    {
+      "year": 2012,
+      "name": "FLAGS2012",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2012.zip"
+    },
+    {
+      "year": 2012,
+      "name": "FLAGS2012",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2012_Dict.zip"
+    },
+    {
+      "year": 2012,
+      "name": "EFFY2012",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2012.zip"
+    },
+    {
+      "year": 2012,
+      "name": "EFFY2012",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2012_Dict.zip"
+    },
+    {
+      "year": 2012,
+      "name": "EF2012A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2012A.zip"
+    },
+    {
+      "year": 2012,
+      "name": "EF2012A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2012A_Dict.zip"
+    },
+    {
+      "year": 2012,
+      "name": "C2012_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2012_A.zip"
+    },
+    {
+      "year": 2012,
+      "name": "C2012_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2012_A_Dict.zip"
+    },
+    {
+      "year": 2012,
+      "name": "F1112_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1112_F2.zip"
+    },
+    {
+      "year": 2012,
+      "name": "F1112_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1112_F2_Dict.zip"
+    },
+    {
+      "year": 2013,
+      "name": "HD2013",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2013.zip"
+    },
+    {
+      "year": 2013,
+      "name": "HD2013",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2013_Dict.zip"
+    },
+    {
+      "year": 2013,
+      "name": "IC2013",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2013.zip"
+    },
+    {
+      "year": 2013,
+      "name": "IC2013",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2013_Dict.zip"
+    },
+    {
+      "year": 2013,
+      "name": "FLAGS2013",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2013.zip"
+    },
+    {
+      "year": 2013,
+      "name": "FLAGS2013",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2013_Dict.zip"
+    },
+    {
+      "year": 2013,
+      "name": "EFFY2013",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2013.zip"
+    },
+    {
+      "year": 2013,
+      "name": "EFFY2013",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2013_Dict.zip"
+    },
+    {
+      "year": 2013,
+      "name": "EF2013A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2013A.zip"
+    },
+    {
+      "year": 2013,
+      "name": "EF2013A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2013A_Dict.zip"
+    },
+    {
+      "year": 2013,
+      "name": "C2013_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2013_A.zip"
+    },
+    {
+      "year": 2013,
+      "name": "C2013_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2013_A_Dict.zip"
+    },
+    {
+      "year": 2013,
+      "name": "F1213_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1213_F2.zip"
+    },
+    {
+      "year": 2013,
+      "name": "F1213_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1213_F2_Dict.zip"
+    },
+    {
+      "year": 2014,
+      "name": "HD2014",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2014.zip"
+    },
+    {
+      "year": 2014,
+      "name": "HD2014",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2014_Dict.zip"
+    },
+    {
+      "year": 2014,
+      "name": "IC2014",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2014.zip"
+    },
+    {
+      "year": 2014,
+      "name": "IC2014",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2014_Dict.zip"
+    },
+    {
+      "year": 2014,
+      "name": "FLAGS2014",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2014.zip"
+    },
+    {
+      "year": 2014,
+      "name": "FLAGS2014",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2014_Dict.zip"
+    },
+    {
+      "year": 2014,
+      "name": "EFFY2014",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2014.zip"
+    },
+    {
+      "year": 2014,
+      "name": "EFFY2014",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2014_Dict.zip"
+    },
+    {
+      "year": 2014,
+      "name": "EF2014A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2014A.zip"
+    },
+    {
+      "year": 2014,
+      "name": "EF2014A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2014A_Dict.zip"
+    },
+    {
+      "year": 2014,
+      "name": "C2014_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2014_A.zip"
+    },
+    {
+      "year": 2014,
+      "name": "C2014_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2014_A_Dict.zip"
+    },
+    {
+      "year": 2014,
+      "name": "F1314_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1314_F2.zip"
+    },
+    {
+      "year": 2014,
+      "name": "F1314_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1314_F2_Dict.zip"
+    },
+    {
+      "year": 2015,
+      "name": "HD2015",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2015.zip"
+    },
+    {
+      "year": 2015,
+      "name": "HD2015",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2015_Dict.zip"
+    },
+    {
+      "year": 2015,
+      "name": "IC2015",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2015.zip"
+    },
+    {
+      "year": 2015,
+      "name": "IC2015",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2015_Dict.zip"
+    },
+    {
+      "year": 2015,
+      "name": "FLAGS2015",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2015.zip"
+    },
+    {
+      "year": 2015,
+      "name": "FLAGS2015",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2015_Dict.zip"
+    },
+    {
+      "year": 2015,
+      "name": "EFFY2015",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2015.zip"
+    },
+    {
+      "year": 2015,
+      "name": "EFFY2015",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2015_Dict.zip"
+    },
+    {
+      "year": 2015,
+      "name": "EF2015A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2015A.zip"
+    },
+    {
+      "year": 2015,
+      "name": "EF2015A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2015A_Dict.zip"
+    },
+    {
+      "year": 2015,
+      "name": "C2015_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2015_A.zip"
+    },
+    {
+      "year": 2015,
+      "name": "C2015_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2015_A_Dict.zip"
+    },
+    {
+      "year": 2015,
+      "name": "F1415_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1415_F2.zip"
+    },
+    {
+      "year": 2015,
+      "name": "F1415_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1415_F2_Dict.zip"
+    },
+    {
+      "year": 2016,
+      "name": "HD2016",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2016.zip"
+    },
+    {
+      "year": 2016,
+      "name": "HD2016",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2016_Dict.zip"
+    },
+    {
+      "year": 2016,
+      "name": "IC2016",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2016.zip"
+    },
+    {
+      "year": 2016,
+      "name": "IC2016",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2016_Dict.zip"
+    },
+    {
+      "year": 2016,
+      "name": "FLAGS2016",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2016.zip"
+    },
+    {
+      "year": 2016,
+      "name": "FLAGS2016",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2016_Dict.zip"
+    },
+    {
+      "year": 2016,
+      "name": "EFFY2016",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2016.zip"
+    },
+    {
+      "year": 2016,
+      "name": "EFFY2016",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2016_Dict.zip"
+    },
+    {
+      "year": 2016,
+      "name": "EF2016A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2016A.zip"
+    },
+    {
+      "year": 2016,
+      "name": "EF2016A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2016A_Dict.zip"
+    },
+    {
+      "year": 2016,
+      "name": "C2016_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2016_A.zip"
+    },
+    {
+      "year": 2016,
+      "name": "C2016_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2016_A_Dict.zip"
+    },
+    {
+      "year": 2016,
+      "name": "F1516_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1516_F2.zip"
+    },
+    {
+      "year": 2016,
+      "name": "F1516_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1516_F2_Dict.zip"
+    },
+    {
+      "year": 2017,
+      "name": "HD2017",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2017.zip"
+    },
+    {
+      "year": 2017,
+      "name": "HD2017",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2017_Dict.zip"
+    },
+    {
+      "year": 2017,
+      "name": "IC2017",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2017.zip"
+    },
+    {
+      "year": 2017,
+      "name": "IC2017",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2017_Dict.zip"
+    },
+    {
+      "year": 2017,
+      "name": "FLAGS2017",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2017.zip"
+    },
+    {
+      "year": 2017,
+      "name": "FLAGS2017",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2017_Dict.zip"
+    },
+    {
+      "year": 2017,
+      "name": "EFFY2017",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2017.zip"
+    },
+    {
+      "year": 2017,
+      "name": "EFFY2017",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2017_Dict.zip"
+    },
+    {
+      "year": 2017,
+      "name": "EF2017A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2017A.zip"
+    },
+    {
+      "year": 2017,
+      "name": "EF2017A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2017A_Dict.zip"
+    },
+    {
+      "year": 2017,
+      "name": "C2017_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2017_A.zip"
+    },
+    {
+      "year": 2017,
+      "name": "C2017_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2017_A_Dict.zip"
+    },
+    {
+      "year": 2017,
+      "name": "F1617_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1617_F2.zip"
+    },
+    {
+      "year": 2017,
+      "name": "F1617_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1617_F2_Dict.zip"
+    },
+    {
+      "year": 2018,
+      "name": "HD2018",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2018.zip"
+    },
+    {
+      "year": 2018,
+      "name": "HD2018",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2018_Dict.zip"
+    },
+    {
+      "year": 2018,
+      "name": "IC2018",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2018.zip"
+    },
+    {
+      "year": 2018,
+      "name": "IC2018",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2018_Dict.zip"
+    },
+    {
+      "year": 2018,
+      "name": "FLAGS2018",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2018.zip"
+    },
+    {
+      "year": 2018,
+      "name": "FLAGS2018",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2018_Dict.zip"
+    },
+    {
+      "year": 2018,
+      "name": "EFFY2018",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2018.zip"
+    },
+    {
+      "year": 2018,
+      "name": "EFFY2018",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2018_Dict.zip"
+    },
+    {
+      "year": 2018,
+      "name": "EF2018A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2018A.zip"
+    },
+    {
+      "year": 2018,
+      "name": "EF2018A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2018A_Dict.zip"
+    },
+    {
+      "year": 2018,
+      "name": "C2018_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2018_A.zip"
+    },
+    {
+      "year": 2018,
+      "name": "C2018_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2018_A_Dict.zip"
+    },
+    {
+      "year": 2018,
+      "name": "F1718_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1718_F2.zip"
+    },
+    {
+      "year": 2018,
+      "name": "F1718_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1718_F2_Dict.zip"
+    },
+    {
+      "year": 2019,
+      "name": "HD2019",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2019.zip"
+    },
+    {
+      "year": 2019,
+      "name": "HD2019",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2019_Dict.zip"
+    },
+    {
+      "year": 2019,
+      "name": "IC2019",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2019.zip"
+    },
+    {
+      "year": 2019,
+      "name": "IC2019",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2019_Dict.zip"
+    },
+    {
+      "year": 2019,
+      "name": "FLAGS2019",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2019.zip"
+    },
+    {
+      "year": 2019,
+      "name": "FLAGS2019",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2019_Dict.zip"
+    },
+    {
+      "year": 2019,
+      "name": "EFFY2019",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2019.zip"
+    },
+    {
+      "year": 2019,
+      "name": "EFFY2019",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2019_Dict.zip"
+    },
+    {
+      "year": 2019,
+      "name": "EF2019A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2019A.zip"
+    },
+    {
+      "year": 2019,
+      "name": "EF2019A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2019A_Dict.zip"
+    },
+    {
+      "year": 2019,
+      "name": "C2019_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2019_A.zip"
+    },
+    {
+      "year": 2019,
+      "name": "C2019_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2019_A_Dict.zip"
+    },
+    {
+      "year": 2019,
+      "name": "F1819_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1819_F2.zip"
+    },
+    {
+      "year": 2019,
+      "name": "F1819_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1819_F2_Dict.zip"
+    },
+    {
+      "year": 2020,
+      "name": "HD2020",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2020.zip"
+    },
+    {
+      "year": 2020,
+      "name": "HD2020",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2020_Dict.zip"
+    },
+    {
+      "year": 2020,
+      "name": "IC2020",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2020.zip"
+    },
+    {
+      "year": 2020,
+      "name": "IC2020",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2020_Dict.zip"
+    },
+    {
+      "year": 2020,
+      "name": "FLAGS2020",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2020.zip"
+    },
+    {
+      "year": 2020,
+      "name": "FLAGS2020",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2020_Dict.zip"
+    },
+    {
+      "year": 2020,
+      "name": "EFFY2020",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2020.zip"
+    },
+    {
+      "year": 2020,
+      "name": "EFFY2020",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2020_Dict.zip"
+    },
+    {
+      "year": 2020,
+      "name": "EF2020A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2020A.zip"
+    },
+    {
+      "year": 2020,
+      "name": "EF2020A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2020A_Dict.zip"
+    },
+    {
+      "year": 2020,
+      "name": "C2020_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2020_A.zip"
+    },
+    {
+      "year": 2020,
+      "name": "C2020_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2020_A_Dict.zip"
+    },
+    {
+      "year": 2020,
+      "name": "F1920_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1920_F2.zip"
+    },
+    {
+      "year": 2020,
+      "name": "F1920_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F1920_F2_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "HD2021",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2021.zip"
+    },
+    {
+      "year": 2021,
+      "name": "HD2021",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2021_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "IC2021",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2021.zip"
+    },
+    {
+      "year": 2021,
+      "name": "IC2021",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2021_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "FLAGS2021",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2021.zip"
+    },
+    {
+      "year": 2021,
+      "name": "FLAGS2021",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2021_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "EFFY2021",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2021.zip"
+    },
+    {
+      "year": 2021,
+      "name": "EFFY2021",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2021_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "EF2021A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2021A.zip"
+    },
+    {
+      "year": 2021,
+      "name": "EF2021A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2021A_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "C2021_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2021_A.zip"
+    },
+    {
+      "year": 2021,
+      "name": "C2021_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2021_A_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "F2021_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F2021_F2.zip"
+    },
+    {
+      "year": 2021,
+      "name": "F2021_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F2021_F2_Dict.zip"
+    },
+    {
+      "year": 2021,
+      "name": "DRVEF122021",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/DRVEF122021.zip"
+    },
+    {
+      "year": 2021,
+      "name": "DRVEF122021",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/DRVEF122021_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "HD2022",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2022.zip"
+    },
+    {
+      "year": 2022,
+      "name": "HD2022",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2022_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "IC2022",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2022.zip"
+    },
+    {
+      "year": 2022,
+      "name": "IC2022",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/IC2022_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "FLAGS2022",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2022.zip"
+    },
+    {
+      "year": 2022,
+      "name": "FLAGS2022",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/FLAGS2022_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "EFFY2022",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2022.zip"
+    },
+    {
+      "year": 2022,
+      "name": "EFFY2022",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2022_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "EF2022A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2022A.zip"
+    },
+    {
+      "year": 2022,
+      "name": "EF2022A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2022A_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "C2022_A",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2022_A.zip"
+    },
+    {
+      "year": 2022,
+      "name": "C2022_A",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2022_A_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "F2122_F2",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F2122_F2.zip"
+    },
+    {
+      "year": 2022,
+      "name": "F2122_F2",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/F2122_F2_Dict.zip"
+    },
+    {
+      "year": 2022,
+      "name": "DRVEF122022",
+      "type": "Data",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/DRVEF122022.zip"
+    },
+    {
+      "year": 2022,
+      "name": "DRVEF122022",
+      "type": "Dictionary",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/DRVEF122022_Dict.zip"
+    }
+  ]
+}

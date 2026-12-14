@@ -1,0 +1,66 @@
+{
+  "run_id": "lag0_20261213_230904",
+  "lag": 0,
+  "test_origins": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "seed": 42,
+  "baseline_features": [
+    "operating_margin",
+    "tuition_dependence",
+    "log_endowment",
+    "stem_share",
+    "business_share",
+    "health_share",
+    "log_enrollment",
+    "enroll_decline_streak",
+    "deficit_streak",
+    "net_tuition_per_student"
+  ],
+  "enhanced_features": [
+    "operating_margin",
+    "tuition_dependence",
+    "log_endowment",
+    "stem_share",
+    "business_share",
+    "health_share",
+    "log_enrollment",
+    "enroll_decline_streak",
+    "deficit_streak",
+    "net_tuition_per_student",
+    "core_operating_margin",
+    "core_margin_volatility_3y",
+    "cumulative_core_deficit_3y",
+    "liabilities_to_assets",
+    "unrestricted_na_to_expenses",
+    "endowment_to_expenses",
+    "revenue_expense_growth_gap",
+    "tuition_discount_rate",
+    "enroll_change_3y",
+    "first_time_change_1y",
+    "annual_enrollment_change_1y"
+  ],
+  "hgb_params": {
+    "max_depth": 3,
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "l2_regularization": 1.0
+  },
+  "bootstrap_B": 1000,
+  "created": "2026-12-13T23:10:05.142202",
+  "data_files": {
+    "risk_rows_lag1.parquet": 1795142,
+    "enhanced_features.parquet": 3223630,
+    "risk_rows_lag0.parquet": 1809221,
+    "baseline_features.parquet": 1292560,
+    "institution_year_panel.parquet": 3730175
+  }
+}

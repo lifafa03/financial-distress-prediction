@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Final data-quality audit</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Final Data-Quality Audit: Cleaning and Feature Engineering</h1>
+<p><strong>Date:</strong> 14 December 2026.
+<strong>Scope:</strong> the 21 features of the primary model, from raw IPEDS files to the modelling rows. The
+model and feature set were frozen; no feature, dataset or model was added.</p>
+<p><strong>Code:</strong>
+- <code>src/audit/data_quality.py</code>: the checks;
+- <code>src/evaluation/controlled_variants.py</code>: the sensitivity analyses and the feature-group ablation.</p>
+<p><strong>Outputs:</strong>
+- <code>results/tables/data_quality_summary.csv</code>: one row per check;
+- <code>results/audit/dq_*.csv</code>: detail tables.</p>
+<p><strong>Status codes:</strong>
+- PASS: meets the expectation.
+- FLAG: disclosed or reviewed, but not an error in itself.
+- FAIL: a verified error. <strong>No check failed.</strong></p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definitions vs dictionaries and raw data</td>
+<td>All F2 code titles verified in every year (252/252 F2 code-years where the item exists). 1,600 of 1,600 feature values recomputed from the raw IPEDS CSVs match the stored features</td>
+</tr>
+<tr>
+<td>Invalid values</td>
+<td>No infinite values. No negative values in quantities that cannot be negative. No IPEDS special codes (−1/−2/−3) in numeric inputs. Zero denominators (5 rows) yield missing ratios</td>
+</tr>
+<tr>
+<td>Missing vs zero</td>
+<td>Blanks are missing, never zero. Implied zeros (flag Z, 131 rows) are kept as zeros. <strong>Flag:</strong> 468 institution-years whose endowment IPEDS marks "not applicable" (A) are treated as missing and imputed with the training median</td>
+</tr>
+<tr>
+<td>Imputation flags</td>
+<td>99.1% of eligible institution-years report every core finance item. 0.09% have an NCES-imputed core item. 0.86% have no F2 record</td>
+</tr>
+<tr>
+<td>Identifiers and joins</td>
+<td>No duplicate keys in the panel, F2, EF or EFFY. Completions over CIPs equal the CIP-99 grand total in 100% of rows. Enrollment levels are internally consistent</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>Features for years ≤ <em>T</em> are identical when all data after <em>T</em> are deleted (<em>T</em> = 2015, 2018, 2021). No change feature bridges a missing year. No post-event rows</td>
+</tr>
+<tr>
+<td>Definitions over 13 years</td>
+<td>No definitional break. Year-to-year movements in total margin and tuition dependence follow investment returns (FY2021/FY2022); the movement in core margin follows temporary federal pandemic relief</td>
+</tr>
+<tr>
+<td>Accounting identities</td>
+<td>Assets − liabilities = net assets holds for all 10,878 rows with a balance sheet. 71 rows with negative net assets are retained as genuine distress observations</td>
+</tr>
+<tr>
+<td>Winsorizing and imputation sensitivity</td>
+<td>AP of the primary model is robust to each variant (every paired interval includes zero). <strong>Flag:</strong> winsorizing clips event rows 4–11 times more often than non-event rows at the distress tail</td>
+</tr>
+<tr>
+<td>Collinearity</td>
+<td>Maximum VIF 5.3. Condition number 6.1. Six pairs with |ρ| ≥ 0.6. Reserve ratios have stable signs; leverage and log endowment do not</td>
+</tr>
+<tr>
+<td>Censoring</td>
+<td>13 December 2026. No event after it. No row with a window past 2026 treated as negative</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verified implementation errors requiring correction: none.</strong> The primary model and all original
+results are unchanged. Three findings are disclosed, with sensitivity analyses:
+1. the endowment "not applicable" coding;
+2. negative total revenue in the prior study's margin definition;
+3. compression of extreme distress values by winsorizing.</p>
+<h2>1. Feature definitions against the IPEDS dictionaries and source data</h2>
+<p><strong>Dictionary titles.</strong> Each IPEDS code's title was checked against every year's dictionary
+(<code>reports/variable_dictionary.csv</code>): 651 of 667 code-years are verified. The 16 exceptions are
+expected absences:
+- F1SYSCOD in 2012;
+- the FLAGS 2025 finance and enrollment fields;
+- F2I05 before FY2020, an item that does not exist in those years and is not used.</p>
+<p><strong>Long descriptions</strong> (FY2024 dictionary) confirm the economic content assumed by each feature:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Dictionary content</th>
+<th>Feature consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2D16</td>
+<td>"Total revenues and investment return" includes investment return, hospital and independent operations</td>
+<td><code>operating_margin</code> (prior-study definition) is a total margin. <code>core_operating_margin</code> removes F2D10</td>
+</tr>
+<tr>
+<td>F2D01 / F2C08</td>
+<td>Net tuition and fees after allowances / institutional allowances</td>
+<td><code>tuition_discount_rate</code> = F2C08 / (F2D01 + F2C08) is allowances over gross tuition</td>
+</tr>
+<tr>
+<td>F2A04</td>
+<td>Total unrestricted net assets</td>
+<td>Includes net plant, so <code>unrestricted_na_to_expenses</code> is a solvency-based proxy, not cash liquidity</td>
+</tr>
+<tr>
+<td>F2H02</td>
+<td>Endowment assets "for the institution and any of its foundations and other affiliated organizations"</td>
+<td>Endowment can exceed the institution's own assets (1 row)</td>
+</tr>
+<tr>
+<td>F2A06</td>
+<td>Sum of unrestricted and restricted net assets</td>
+<td>Used in the accounting identity check</td>
+</tr>
+<tr>
+<td>F2B04</td>
+<td>Revenues + expenses + <strong>other changes</strong> in net assets</td>
+<td>Not an identity with F2D16 − F2E131 (§7)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recomputation from raw files.</strong> For 200 randomly drawn eligible institution-years, eight financial
+features were recomputed directly from the raw F2 CSV inside each IPEDS ZIP, independently of the
+extraction code: margin, tuition dependence, core margin, leverage, unrestricted net assets /
+expenses, endowment / expenses, log endowment and discount rate. All 1,600 values match
+(<code>dq_raw_recomputation.csv</code>). The revised (<code>_rv</code>) member was used for FY2012–FY2023 and the
+provisional file for FY2024, as in the pipeline.</p>
+<p>The enrollment and completions features are covered by:
+- unit tests: EFALEVEL = 1 total, not a sum of levels; CIP parsing; ratio and streak features;
+- the aggregation checks in §4.</p>
+<h2>2. Missing, invalid, zero and negative values (<code>dq_feature_profile.csv</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Count</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infinite feature values</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Zero denominators</td>
+<td>Zero total completions in 3 rows (affecting the three program shares) and zero total assets in 2 rows</td>
+<td>Safe division returns missing; no epsilon</td>
+</tr>
+<tr>
+<td>Negative total revenue (F2D16 &lt; 0)</td>
+<td>16 rows</td>
+<td><strong>Flag.</strong> Large investment losses make F2D16 negative. The prior study's <code>operating_margin</code> and <code>tuition_dependence</code> divide by it, so the sign of these ratios inverts. The baseline definition is reproduced unchanged for comparability; winsorizing bounds these values. The enhanced core margin divides by core revenue (F2D16 − F2D10), which is positive in every eligible row A controlled sensitivity analysis treating both ratios as missing (D-36) leaves E4's AP unchanged and moves E1's by −0.004 (−0.013 to 0.002).</td>
+</tr>
+<tr>
+<td>Negative values in assets, liabilities, expenses, endowment, enrollment, completions</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Negative unrestricted (342) or total (71) net assets</td>
+<td>Retained</td>
+<td>Genuine distress observations</td>
+</tr>
+<tr>
+<td>Extreme ratios (beyond the pooled 1st/99th percentiles)</td>
+<td>0–218 per feature</td>
+<td>Retained in the data; bounded only inside each training fit (§8)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Missing features.</strong> 29.5% of eligible institution-years have at least one enhanced feature
+missing. This is mainly because the three-year features are undefined in the first panel years by
+construction. In the evaluated test rows, the share is 6.6%, the same for events (6.7%) and
+non-events (6.6%) (<code>imputation_complete_case.csv</code>).</p>
+<h2>3. IPEDS missing-value conventions and imputation flags</h2>
+<p>IPEDS complete data files leave missing numeric values blank and record status in an X-flag per
+variable. Blanks are read as missing, never as zero, and no −1/−2/−3 codes occur in the numeric
+inputs (<code>dq_special_codes.csv</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Flag (FY2024 dictionary)</th>
+<th>Meaning</th>
+<th>Eligible institution-years (core F2 items)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>Reported</td>
+<td>99.1% of rows for total revenue</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Implied zero</td>
+<td>Kept as 0: investment return 117, tuition allowances 14</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Not applicable</td>
+<td><strong>Endowment: 468 rows, 104 institutions</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>Analyst corrected</td>
+<td>≤ 9 rows per item</td>
+</tr>
+<tr>
+<td>N, P</td>
+<td>Imputed (nearest neighbour, carry forward)</td>
+<td>≤ 3 rows per item</td>
+</tr>
+<tr>
+<td>(no F2 record)</td>
+<td>—</td>
+<td>94 rows (0.86%)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Share NCES-imputed.</strong> 10 eligible institution-years (0.09%) have any core finance item imputed by
+  NCES (flags B–P). The maximum in any year is 0.36% (<code>dq_imputation_by_year.csv</code>). Imputed values
+  are used as published.</li>
+<li><strong>Endowment "not applicable" (flag A) — finding D-33.</strong> These rows have a blank F2H02. The pipeline
+  treats them as missing, then imputes the training median inside each fit. The evidence indicates
+  that most are genuine zero endowments:</li>
+<li>median long-term investments of $2,396, against $42.3 million for reporting institutions;</li>
+<li>a two-year event rate of 3.4%, against 1.7%.</li>
+</ul>
+<p>Median imputation therefore assigns a typical endowment to institutions that have none,
+  attenuating a distress signal. This reproduces the prior study's convention, so it is not an
+  implementation error. It was tested as a sensitivity analysis (§8, P3): coding these rows as zero
+  changes AP by +0.003 for E4 (95% CI −0.011 to 0.021) and −0.000 for E1 (−0.027 to 0.019). E1's
+  top-10% capture rises from 40 to 47 (A) and from 47 to 54 (B). The primary specification is
+  retained and the finding disclosed. 42 of the 104 institutions report an endowment in other
+  years.</p>
+<h2>4. Identifiers, joins and aggregation</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate (unitid, year) in panel; (unitid, fiscal year) in F2; (unitid, year) in EF and EFFY</td>
+<td>0 in each</td>
+</tr>
+<tr>
+<td>HD → F2 / EF / C_A / EFFY match rates, 2012–2024</td>
+<td>F2 0.950–0.958 (non-matches are mainly finance child records and non-respondents); EF 0.973–0.988; C_A 0.978–0.992; EFFY 0.978–0.992 (<code>merge_diagnostics.csv</code>)</td>
+</tr>
+<tr>
+<td>Completions: first-major totals over CIPs (CIP 99 excluded) vs the CIP-99 grand total</td>
+<td>Equal in 10,892 of 10,892 rows</td>
+</tr>
+<tr>
+<td>Fall enrollment</td>
+<td>EFALEVEL = 1 (all students), unique per institution-year; never a sum of levels</td>
+</tr>
+<tr>
+<td>Undergraduates &gt; total; first-time &gt; undergraduates</td>
+<td>0 rows each</td>
+</tr>
+<tr>
+<td>Joins</td>
+<td>All validated 1:1 on (unitid, year)</td>
+</tr>
+</tbody>
+</table>
+<p>Re-identified institutions (NEWID) are handled in event classification (D-07), not merged.</p>
+<h2>5. Future information, bridged gaps and post-event observations</h2>
+<ul>
+<li><strong>Look-ahead test.</strong> All features were rebuilt from a panel truncated at <em>T</em> = 2015, 2018 and 2021.
+  Features for every year ≤ <em>T</em> are identical to those built from the full panel. No feature uses
+  data dated after its covariate year.</li>
+<li><strong>Gaps.</strong> Lags are taken on the calendar year, not the previous observation. None of the 9
+  institution-years that follow a missing year has a one-year change feature defined. Three-year
+  features require all three years; streaks restart after a gap (D-21).</li>
+<li><strong>Post-event rows.</strong> 0 risk rows have an origin after the institution's event.</li>
+<li><strong>Lag.</strong> Under lag 1, the covariate year is always origin − 2.</li>
+</ul>
+<h2>6. Consistency of accounting definitions across 13 fiscal years</h2>
+<ul>
+<li>All F2 code titles are unchanged FY2012–FY2024 (§1). The same FASB form (F2) is used throughout.</li>
+<li>Cross-sectional medians by year (<code>dq_median_by_year.csv</code>) show no break attributable to a
+  definition change:</li>
+<li>liabilities / assets, unrestricted net assets / expenses, endowment / expenses and discount rate
+    move by at most 0.21 IQR per year;</li>
+<li>total margin (1.75 IQR, FY2022) and tuition dependence (0.61 IQR, FY2021) move with investment
+    returns included in F2D16;</li>
+<li>core margin (0.51 IQR, FY2023) falls as federal grants revert. Federal grants as a share of core
+    revenue: median 1.2% in 2019, 9.0% in 2022 and 2.6% in 2023 (<code>dq_federal_grants_share_by_year.csv</code>).
+    This is consistent with temporary federal pandemic relief.</li>
+<li><strong>F2I05</strong> (expendable net assets) exists only from FY2020 and is not used.</li>
+</ul>
+<h2>7. Accounting identities (<code>dq_accounting_flags.csv</code>; observations flagged, never deleted)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Rows flagged (of 10,878 with a balance sheet)</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2A02 − F2A03 = F2A06 (tolerance max($1k, 0.5% of assets))</td>
+<td>0</td>
+<td>Identity holds</td>
+</tr>
+<tr>
+<td>Unrestricted net assets &gt; total net assets</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>F2B04 ≠ F2D16 − F2E131 by more than 2% of expenses</td>
+<td>1,822</td>
+<td>Expected: F2B04 includes "other changes in net assets"</td>
+</tr>
+<tr>
+<td>Endowment &gt; total assets</td>
+<td>1</td>
+<td>F2H02 includes affiliated foundations</td>
+</tr>
+<tr>
+<td>Liabilities &gt; assets</td>
+<td>71</td>
+<td>Genuine negative net assets; retained</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Imputation and winsorizing sensitivity</h2>
+<p>Each variant changes one element of the primary specification. All use identical splits, cohorts,
+models and metrics (<code>preprocessing_sensitivity.csv</code>). The primary configuration reproduces the
+published E4 and E1 predictions exactly (asserted).</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>E4 AP (Δ vs primary, 95% CI)</th>
+<th>E1 AP (Δ vs primary, 95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 primary: train 1/99 winsorizing, train-median imputation</td>
+<td>0.177</td>
+<td>0.110</td>
+</tr>
+<tr>
+<td>P1 no winsorizing</td>
+<td>0.153 (−0.064 to 0.001)</td>
+<td>0.111 (−0.002 to 0.004)</td>
+</tr>
+<tr>
+<td>P2 0.5/99.5 winsorizing</td>
+<td>0.172 (−0.017 to 0.006)</td>
+<td>0.110 (−0.004 to 0.003)</td>
+</tr>
+<tr>
+<td>P3 endowment flag A coded as 0</td>
+<td>0.180 (−0.011 to 0.021)</td>
+<td>0.110 (−0.027 to 0.019)</td>
+</tr>
+<tr>
+<td>Complete-case test rows only (descriptive)</td>
+<td>0.174 on 6,146 rows</td>
+<td>0.124 on 6,338 rows</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Are genuine distress observations suppressed?</strong> Partly, in magnitude, though not in ranking.
+- At the training-fitted bounds, event rows are clipped far more often than non-event rows on the
+  distress side of the distribution (<code>winsor_clipping_by_outcome.csv</code>):
+  - 3-year enrollment change, low tail: 9.6% vs 0.8%;
+  - liabilities / assets, high tail: 8.9% vs 0.8%;
+  - unrestricted net assets / expenses, low tail: 6.7% vs 0.9%;
+  - 12-month enrollment change, low tail: 7.4% vs 1.2%.
+- Clipping compresses how extreme these institutions appear but keeps them at the top of the
+  distribution.
+- For the linear-logit hazard model, removing winsorizing lowers AP (0.153 vs 0.177). Unbounded
+  extremes have high leverage on the coefficients, and calibration worsens (Brier difference, 95% CI +0.0003 to +0.0025).
+- The tree-based E1 is insensitive, as expected.
+- The 1/99 rule is retained. It was fixed before evaluation, is applied only inside training data,
+  and was not selected by these results. The compression is disclosed as a limitation.</p>
+<h2>9. Multicollinearity and coefficient stability</h2>
+<ul>
+<li><strong>VIF</strong> (<code>vif_enhanced_lag1.csv</code>): maximum 5.3 (core operating margin). Values above 4: log
+  endowment, endowment / expenses, core margin.</li>
+<li><strong>Condition number</strong> of the standardized enhanced design: 6.1.</li>
+<li><strong>Pairs with |Spearman ρ| ≥ 0.6:</strong></li>
+<li>log endowment ~ endowment / expenses (0.87);</li>
+<li>operating margin ~ deficit streak (−0.80);</li>
+<li>core margin ~ 3-year cumulative core deficit (0.79);</li>
+<li>enrollment-decline streak ~ 3-year enrollment change (−0.67);</li>
+<li>liabilities / assets ~ unrestricted net assets / expenses (−0.65);</li>
+<li>3-year ~ 12-month enrollment change (0.63).</li>
+<li><strong>Stability across 10 rolling training windows</strong> (<code>dq_coefficient_stability_summary.csv</code>):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Behaviour</th>
+<th>Features</th>
+<th>Same sign in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stable</td>
+<td>Unrestricted net assets / expenses; CI excludes zero in 7/10 windows</td>
+<td>10/10</td>
+</tr>
+<tr>
+<td>Stable</td>
+<td>Endowment / expenses; CI excludes zero in 9/10</td>
+<td>10/10</td>
+</tr>
+<tr>
+<td>Stable</td>
+<td>Operating margin, cumulative core deficit, log enrollment</td>
+<td>10/10</td>
+</tr>
+<tr>
+<td>Unstable</td>
+<td>Core margin</td>
+<td>7/10</td>
+</tr>
+<tr>
+<td>Unstable</td>
+<td>Liabilities / assets, log endowment</td>
+<td>5/10</td>
+</tr>
+</tbody>
+</table>
+<p>The unstable features are collinear with the reserve ratios. Their individual coefficients are not
+interpreted; the correlated financial predictors should be read jointly. The feature-group ablation
+(<code>reports/feature_engineering_sensitivity.md</code>) evaluates them as a group.</p>
+<h2>10. Administrative censoring and follow-up</h2>
+<ul>
+<li>The censoring date is 13 December 2026 (D-25). No verified event is dated after it.</li>
+<li>No row whose two-year window ends after 2026 is treated as a known negative. The regression test
+  <code>test_window_beyond_analysis_year_not_known_negative</code> covers this.</li>
+<li>799 of 804 origin-2025 rows are known; the 5 unknown have pending announced events or left IPEDS.</li>
+<li>Correcting the censoring date changed no label (<code>results/audit/label_diff_D25.md</code>).</li>
+</ul>
+<h2>Conclusion</h2>
+<p>The cleaning and feature pipeline reproduces the published IPEDS values exactly, uses no future
+information, does not bridge gaps, and respects accounting identities. No implementation error
+requiring correction was found, so the primary model and results stand. Three properties of the data
+treatment are disclosed:
+1. endowment "not applicable" is imputed, not set to zero;
+2. 16 negative-revenue rows invert the prior study's margin ratios;
+3. winsorizing compresses the most extreme distress values.</p>
+<p>The primary conclusions are robust to each in the sensitivity analyses.</p></body></html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Final research report</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Predicting Financial Distress in Private Nonprofit Colleges: A Replication with Non-Overlapping Training Windows and a Discrete-Time Hazard Extension</h1>
+<p>Rohan Reddy Solipuram, M.S. Financial Technology, Worcester Polytechnic Institute
+Independent study supervised by Prof. Kwamie Dunbar. December 2026. Analysis date: 13 December 2026.</p>
+<p>Revised after a pre-submission audit (<code>reports/final_audit_report.md</code>) and a final methodological
+verification (<code>reports/final_methodological_verification.md</code>). Neither changed a reported metric.
+They corrected the censoring rule, definitions, wording and citations, and added sensitivity analyses.</p>
+<hr />
+<h2>1. Abstract</h2>
+<p><strong>Aim.</strong> This study replicates and extends an early-warning system for closure or absorption by
+merger among U.S. private nonprofit four-year colleges (Nischal, 2026).</p>
+<p><strong>Data.</strong>
+- IPEDS finance FY2012–FY2024, fall enrollment, completions and directory files.
+- A point-in-time eligible population (250–5,000 students; about 820–870 institutions per year).
+- 237 verified events, extended with public sources to 13 December 2026, the analysis and
+  censoring date.</p>
+<p><strong>Design.</strong> Two models, both evaluated in a rolling-origin test. Each test origin is set by an
+approximate publication-lag convention (1 January two years after the fiscal year, close to NCES's
+documented first, provisional release of the Spring-collection data), and training uses only
+outcome windows that close before the origin. Because the covariate values are mostly later final
+releases, the design is a publication-lag-adjusted retrospective evaluation, not an exact real-time
+simulation.
+- A gradient-boosted classifier with the prior study's ten features (E1).
+- A discrete-time logistic hazard model with 21 features (E4).</p>
+<p><strong>Results.</strong> Follow-up ends on 13 December 2026, so two cohorts are reported with equal prominence:
+origins 2018–2024 have the complete two-year (730-day) outcome window; origin 2025 is observed for
+712 of 730 days, and a 0 there means no event in those 712 days, not a fully observed two-year
+negative outcome.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>E4</th>
+<th>E1</th>
+<th>E4 − E1 (paired 95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AP, complete follow-up, origins 2018–2024 (5,784 rows; 121 positives; 69 event institutions)</td>
+<td><strong>0.197</strong> (0.128–0.293)</td>
+<td><strong>0.121</strong> (0.071–0.205)</td>
+<td><strong>+0.076</strong> (0.001 to 0.163)</td>
+</tr>
+<tr>
+<td>AP, pooled with the truncated 2025 cohort (6,583 rows; 135 positives; 75 event institutions; primary specification)</td>
+<td><strong>0.177</strong> (0.116–0.269)</td>
+<td><strong>0.110</strong> (0.070–0.174)</td>
+<td><strong>+0.067</strong> (0.008 to 0.140)</td>
+</tr>
+</tbody>
+</table>
+<p>The remaining pooled results (base rate 0.021):</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>E4</th>
+<th>E1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event institutions in a yearly top-10% list at an origin whose two-year window contains the event (A)</td>
+<td>56 / 75</td>
+<td>40 / 75</td>
+</tr>
+<tr>
+<td>Event institutions in a top-10% list at any earlier origin (B)</td>
+<td>60 / 75</td>
+<td>47 / 75</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Adding the eleven enhanced features improves ranking. Replacing the classifier with a hazard model
+  on the same features produces no statistically distinguishable change.</li>
+<li>An exploratory feature-group ablation (not used to select features) finds the gain concentrated
+  in the balance-sheet group (leverage together with reserves relative to expenses): +0.050 AP over
+  the baseline (0.021–0.088), statistically indistinguishable from all 21 features. It does not
+  separate reserves from leverage, and the 13-feature configuration is not adopted.</li>
+<li>In both cohorts the lower bound of the E4 − E1 interval is close to zero.</li>
+</ul>
+<p><strong>Ablation.</strong>
+- The prior study's rolling design trains on rows whose two-year outcome windows overlap the test
+  window.
+- Re-running the replicated model with that training cutoff on identical test rows raises AP by
+  +0.071 (0.041–0.105) under the prior study's timing.
+- Its mean per-origin AP (0.241) is then close to the prior study's reported 0.2385.</p>
+<p><strong>Conclusion.</strong> Even the best model's top-decile list is mostly false alarms (precision 0.12). It is
+a screening aid for further review, not a forecast that any institution will fail.</p>
+<h2>2. Introduction</h2>
+<ul>
+<li>Closures and absorptions of small private colleges displace students, strand staff and creditors,
+  and affect local economies.</li>
+<li>Regulators, accreditors, lenders and the institutions themselves would benefit from early
+  identification of vulnerable institutions.</li>
+<li>Public data are limited: IPEDS financial statements are annual, released with a lag of more than
+  a year, and do not include cash or short-term liquidity.</li>
+<li>This study asks how much early-warning value can be extracted from those public data under an
+  evaluation that respects publication timing, and whether a survival-analysis framing helps.</li>
+</ul>
+<h2>3. Research motivation</h2>
+<p>The prior study (Nischal, 2026) built an interpretable gradient-boosted classifier on IPEDS data and
+reported encouraging out-of-time results. This extension has three motivations.</p>
+<ol>
+<li><strong>Timing.</strong> The prior design scores data for fiscal year <em>t</em> from 1 January <em>t</em>+1. The NCES IPEDS
+   Data Release Schedule documents Spring-collection (finance, fall enrollment) releases about a year
+   or more later: for FY2024 the provisional release was 6 January 2026, and final releases for
+   FY2018–FY2023 fell between November <em>t</em>+2 and February <em>t</em>+3. So part of the prior study's outcome
+   window precedes the data's release.</li>
+<li><strong>Evaluation.</strong> In the prior rolling-origin design, the two-year outcome windows of the latest
+   training rows overlap the test window. Measuring how much this affects the reported scores is
+   part of this study.</li>
+<li><strong>Features and method.</strong>
+   - The ten prior predictors omit leverage, reserves relative to spending, tuition discounting and
+     multi-year trends.
+   - A discrete-time hazard model handles delayed entry, right-censoring and time-varying baseline
+     risk.
+   - It yields annual conditional probabilities that combine into multi-year risks.</li>
+</ol>
+<h2>4. Literature review</h2>
+<p><strong>Corporate failure prediction.</strong>
+- Discriminant analysis (Altman, 1968) and logistic models (Ohlson, 1980) established that
+  accounting ratios carry information about bankruptcy risk.
+- The hazard model follows the person-period formulation of discrete-time survival analysis (Singer &amp;
+  Willett, 2003).</p>
+<p><strong>Gradient boosting and interpretation.</strong>
+- Gradient boosting (Friedman, 2001) is a strong benchmark for tabular data. The implementation used
+  is scikit-learn (Pedregosa et al., 2011).
+- SHAP values (Lundberg &amp; Lee, 2017) give additive attributions for tree models.</p>
+<p><strong>Imbalanced evaluation.</strong> For rare outcomes, the precision–recall plot is more informative than the
+ROC plot (Saito &amp; Rehmsmeier, 2015).</p>
+<p><strong>College closures and financial stress.</strong>
+- Kelchen (2020) examined the feasibility of predicting college closures empirically.
+- Kelchen (2025) studied the relationship between institutional financial stress and student
+  enrollment.
+- Kelchen, Ritter and Webber (2024; also Federal Reserve FEDS 2025-003) built a national dataset of
+  closures. They report that machine-learning models outperform linear models and federal
+  accountability metrics, and that missing data among closing colleges impede identification.</p>
+<p>Each reference was checked against its original publication (§16). The prior study cited "Kelchen and
+Evans (2024)"; no publication matching that citation could be located, and the work with that title
+is the single-authored Kelchen (2025).</p>
+<h2>5. Previous research</h2>
+<p>Nischal (2026), <em>Predicting Closure and Merger Risk in U.S. Private Nonprofit Colleges: An
+Interpretable Early-Warning System</em>. The figures below come from the paper and its frozen results file
+(<code>table1.json</code>, 7 August 2026).</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Prior study</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Population</td>
+<td>940 institutions; 10,762 institution-years; enrollment 250–5,000 (whole-period median)</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>80 institutions (66 closures, 14 mergers); 148 positive rows; base rate 1.375%</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>HistGradientBoostingClassifier (depth 3, 200 iterations, learning rate 0.05, L2 1.0), 10 features</td>
+</tr>
+<tr>
+<td>Grouped CV AP</td>
+<td>0.171 (SD 0.0905)</td>
+</tr>
+<tr>
+<td>Rolling-origin AP</td>
+<td>Mean 0.2385 over test years 2019–2023</td>
+</tr>
+<tr>
+<td>Top-10% institution capture</td>
+<td>55 of 80 (pooled grouped-CV predictions)</td>
+</tr>
+</tbody>
+</table>
+<p>Limitations the prior study itself listed:
+- incomplete recent merger records;
+- missing finance data;
+- some failed institutions were never flagged;
+- limited predictors.</p>
+<h2>6. Research question</h2>
+<blockquote>
+<p>Can enhanced financial indicators, additional regulatory information and discrete-time survival
+analysis improve the early identification of closure and merger risk among private nonprofit
+colleges compared with an existing gradient-boosted classification approach?</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Sub-question</th>
+<th>Experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) Do additional financial indicators help?</td>
+<td>E2 vs E1, E4 vs E3</td>
+</tr>
+<tr>
+<td>(b) Does a discrete-time hazard model help?</td>
+<td>E3 vs E1, E4 vs E2</td>
+</tr>
+<tr>
+<td>(c) Do regulatory indicators add value?</td>
+<td>E5: <strong>not run; future research</strong> (§14)</td>
+</tr>
+<tr>
+<td>(d) How early are institutions flagged?</td>
+<td>Lead time</td>
+</tr>
+<tr>
+<td>(e) Does extending events through 2026 matter?</td>
+<td>Event coverage; sensitivity analysis excluding 2025</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Data sources and coverage</h2>
+<p>Details: <code>reports/data_audit.md</code> and <code>reports/data_sources.md</code>.</p>
+<p><strong>IPEDS complete data files from NCES:</strong>
+- HD, IC, FLAGS, C_A and EFFY: 2012–2025.
+- F2 (FASB finance): FY2012–FY2024.
+- EF_A: 2012–2024.
+- DRVEF12: 2021–2025.</p>
+<p><strong>Release status.</strong>
+- FY2024 finance and fall-2024 enrollment are provisional (January 2026 release).
+- <strong>FY2025 and FY2026 finance data are absent.</strong> FY2025 finance and fall-2025 enrollment belong to the
+  2025-26 Spring collection, for which the NCES Data Release Schedule listed no release when checked
+  (14 December 2026); no FY2025 finance file was available when the data were acquired. FY2026 has not
+  been collected. Nothing was imputed.
+- Under the one-year lag, the last evaluated origin (2025) uses FY2023 covariates, so the evaluated
+  cohorts are unaffected.
+- Of 433 IPEDS files inventoried (250 distinct by SHA-256), every ZIP passed an integrity test except
+  one partial browser download, which a complete copy supersedes.</p>
+<p><strong>Event sources:</strong>
+- IPEDS HD closure and merger fields;
+- the prior study's documented adjudications;
+- 17 events verified against public sources;
+- public sources located during the audit for 11 adjudicated events from 2018 onward
+  (<code>results/audit/event_source_supplement.csv</code>).</p>
+<h2>8. Data preparation</h2>
+<p>Details: <code>reports/panel_construction.md</code>.</p>
+<ul>
+<li><strong>Variable mapping.</strong> Variables were mapped by code. Their titles were verified against every
+  year's data dictionary (651 of 667 code-years; the remaining 16 are expected absences). Revised
+  (<code>_rv</code>) files were preferred.</li>
+<li><strong>Panel construction.</strong> Validated 1:1 joins on (<code>unitid</code>, <code>year</code>) produced 23,436 PNP four-year
+  institution-years.</li>
+<li><strong>Eligibility, decided point-in-time:</strong></li>
+<li>trailing three-year median fall enrollment of 250–5,000;</li>
+<li>the prior study's structural exclusions;</li>
+<li>graduate-only institutions removed;</li>
+<li>finance child records removed.</li>
+<li><strong>Result:</strong> 990 institutions and 10,972 eligible institution-years.</li>
+<li><strong>Data-quality audit</strong> (<code>reports/final_data_quality_audit.md</code>):</li>
+<li>1,600 of 1,600 sampled feature values recomputed from the raw IPEDS files match;</li>
+<li>no infinite values, special codes or bridged gaps;</li>
+<li>features unchanged when later data are removed;</li>
+<li>the balance-sheet identity holds in every row;</li>
+<li>0.09% of rows contain an NCES-imputed core finance item;</li>
+<li>no implementation error was found. Three data treatments are disclosed (§14).</li>
+</ul>
+<p><strong>Labels</strong> (<code>reports/event_label_methodology.md</code>):
+- A two-year window starts at each forecast origin. A row is positive if a verified closure or
+  absorption occurs inside the window.
+- Follow-up ends at the analysis date, 13 December 2026 (D-25). The origin-2025 window is observed to
+  that date, 712 of its 730 days.
+- Rows with incomplete follow-up are unknown and excluded, with one stated exception (D-25, D-35): the
+  origin-2025 rows are evaluated. For them a 0 means no event observed in 712 days, not a fully
+  observed two-year negative; results without them are reported with equal prominence. Rows after the
+  event are removed.</p>
+<h2>9. Feature engineering</h2>
+<p>Details: <code>reports/feature_engineering.md</code>.</p>
+<ul>
+<li><strong>Baseline:</strong> the prior study's ten features, reproduced from its notebooks. Its "operating margin"
+  includes investment return.</li>
+<li><strong>Enhanced (11 additions):</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profitability</td>
+<td>Core operating margin, an investment-return-excluded profitability proxy ((F2D16 − F2D10 − F2E131) / (F2D16 − F2D10)); its 3-year volatility; 3-year cumulative core deficit</td>
+</tr>
+<tr>
+<td>Leverage</td>
+<td>Liabilities / assets</td>
+</tr>
+<tr>
+<td>Reserves</td>
+<td>Unrestricted net assets / expenses (a solvency-based proxy; F2 has no cash data; since FY2019 most institutions report net assets without donor restrictions on the same line, D-38); endowment / expenses</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Revenue–expense growth gap</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>Tuition discount rate</td>
+</tr>
+<tr>
+<td>Demand</td>
+<td>3-year fall-enrollment change; first-time-student change; 12-month headcount change</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Every feature uses data dated at or before <em>t</em>. Gaps break lags and streaks.</li>
+<li>Winsorizing, imputation and scaling are fitted on training data only.</li>
+</ul>
+<h2>10. Methodology</h2>
+<p>Details: <code>reports/model_methodology.md</code>.</p>
+<p><strong>Primary model: discrete-time logistic hazard (E3, E4).</strong>
+- One row per institution per calendar year at risk.
+- logit h = α + γ·(year − 2020)/5 + β′x.
+- Plan A: unpenalized maximum likelihood. Plan B (E3b, E4b): L2 penalty chosen by inner temporal
+  validation.
+- Two-year risk = 1 − (1 − ĥ(o))(1 − ĥ(o+1)), with covariates held at their origin values.</p>
+<p><strong>Benchmark (E1, E2).</strong> HistGradientBoostingClassifier with the prior study's fixed hyper-parameters.</p>
+<p><strong>Timing.</strong>
+- <strong>Primary (lag 1):</strong> covariates for FY <em>t</em> score events from 1 January <em>t</em>+2. This is an approximate
+  publication-lag convention, not a guaranteed availability date: the one provisional Spring release
+  date on the current NCES schedule (FY2024) is 6 January 2026, five days after the convention's
+  origin for those data, and earlier provisional dates are not listed (D-37). The values used are
+  mostly final releases published about a year later. This is a <strong>publication-lag-adjusted
+  retrospective evaluation</strong>.
+- <strong>Comparison (lag 0):</strong> the prior study's origin of 1 January <em>t</em>+1.</p>
+<h2>11. Experimental design</h2>
+<p><strong>Rolling-origin test</strong> (origins 2018–2025 under lag 1; 2017–2025 under lag 0). For each origin <em>O</em>:
+- the classifier trains on labelled rows whose two-year window closed before <em>O</em> (origins ≤ <em>O</em>−2);
+- the hazard model trains on annual intervals ending before <em>O</em>;
+- every model is scored on the same test rows.</p>
+<p><strong>Other evaluations:</strong>
+- Grouped 5-fold CV by institution, reported for comparability only.
+- An ablation refitting E1 with the prior study's training cutoff (origins ≤ <em>O</em>−1) on identical test
+  rows.
+- A sensitivity analysis excluding the 2025 origin, from the same predictions (D-26).
+- An exploratory feature-group ablation with the hazard model (A0–A5, D-34) and preprocessing
+  sensitivity analyses (winsorizing bounds; endowment coding), on identical splits and cohorts
+  (<code>reports/feature_engineering_sensitivity.md</code>).</p>
+<p><strong>Metrics:</strong>
+- Average precision (primary).
+- ROC-AUC, Brier score and decile calibration.
+- Top-5/10/20% yearly watch lists: row precision and recall, false positives, and institution capture
+  under two named definitions (D-27):
+  - <strong>A, in-window:</strong> flagged at an origin whose two-year window contains the event.
+  - <strong>B, any prior flag:</strong> flagged at any test origin on or before the event.
+- Lead time, using definition B.
+- <strong>Uncertainty:</strong> institution-level cluster bootstrap (B = 1,000). All rows of an institution are
+  resampled together, which accounts for repeated observations. Paired differences use identical
+  resamples. The fitted models are held fixed, so the CIs reflect test-sample variability.</p>
+<p><strong>Safeguards:</strong>
+- runtime assertions on training windows and on cohort identity;
+- 39 unit tests;
+- an independent recomputation of every reported metric from the saved predictions
+  (<code>src/audit/verify_results.py</code>).</p>
+<h2>12. Results</h2>
+<p>Runs: <code>lag1_20261214_000632</code> (primary), <code>lag0_20261214_000715</code> (comparison) and
+<code>ablation_overlap_*_20261214_*</code>. Full tables are in <code>reports/evaluation_results.md</code>, generated from
+the run files.</p>
+<p><strong>Primary test set (lag 1):</strong> 6,583 institution-origins, 135 positives, 75 event institutions,
+prevalence 0.021.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>AP (95% CI)</th>
+<th>Mean per-origin AP</th>
+<th>ROC-AUC</th>
+<th>Top-10% precision</th>
+<th>Capture A, top 10%</th>
+<th>Capture B, top 10%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 HGB, baseline</td>
+<td>0.110 (0.070–0.174)</td>
+<td>0.146</td>
+<td>0.797</td>
+<td>0.091</td>
+<td>40 / 75</td>
+<td>47 / 75</td>
+</tr>
+<tr>
+<td>E2 HGB, enhanced</td>
+<td>0.148 (0.101–0.225)</td>
+<td>0.194</td>
+<td>0.868</td>
+<td>0.106</td>
+<td>46 / 75</td>
+<td>56 / 75</td>
+</tr>
+<tr>
+<td>E3 Hazard, baseline</td>
+<td>0.122 (0.079–0.192)</td>
+<td>0.190</td>
+<td>0.838</td>
+<td>0.103</td>
+<td>48 / 75</td>
+<td>55 / 75</td>
+</tr>
+<tr>
+<td><strong>E4 Hazard, enhanced</strong></td>
+<td><strong>0.177 (0.116–0.269)</strong></td>
+<td><strong>0.254</strong></td>
+<td><strong>0.876</strong></td>
+<td><strong>0.124</strong></td>
+<td><strong>56 / 75</strong></td>
+<td><strong>60 / 75</strong></td>
+</tr>
+<tr>
+<td>E3b Hazard L2, baseline</td>
+<td>0.109 (0.075–0.173)</td>
+<td>0.181</td>
+<td>0.830</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>E4b Hazard L2, enhanced</td>
+<td>0.165 (0.111–0.244)</td>
+<td>0.267</td>
+<td>0.884</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Paired AP differences (95% CI):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Δ AP (95% CI)</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E4 − E1</td>
+<td>+0.067 (0.008 to 0.140)</td>
+<td>Proposed model ranks better than the replication; lower bound close to zero</td>
+</tr>
+<tr>
+<td>E4 − E3</td>
+<td>+0.056 (0.008 to 0.111)</td>
+<td>Enhanced features help (hazard model)</td>
+</tr>
+<tr>
+<td>E2 − E1</td>
+<td>+0.038 (−0.003 to 0.084)</td>
+<td>Enhanced features, classifier: interval includes zero</td>
+</tr>
+<tr>
+<td>E3 − E1</td>
+<td>+0.011 (−0.035 to 0.062)</td>
+<td>Method alone: no detectable difference</td>
+</tr>
+<tr>
+<td>E4 − E2</td>
+<td>+0.029 (−0.015 to 0.080)</td>
+<td>Method alone: no detectable difference</td>
+</tr>
+</tbody>
+</table>
+<p>Intervals are not adjusted for multiple comparisons.</p>
+<p><strong>Complete-follow-up cohort, excluding the truncated 2025 origin</strong> (5,784 rows, 121 positives, 69
+event institutions; reported with equal prominence to the pooled result, D-35):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>AP (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E4</td>
+<td>0.197 (0.128–0.293)</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>0.121 (0.071–0.205)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>E4 − E1: +0.076 (0.001 to 0.163).</li>
+</ul>
+<p><strong>Negative total revenue</strong> (D-36): setting the prior study's operating margin and tuition dependence
+to missing where total revenue is nonpositive (16 institution-years; 14 test rows, none an event)
+leaves E4's AP unchanged (0.177; Δ −0.000 to 0.000) and changes E1's by −0.004 (−0.013 to 0.002).
+E4 − E1 under this treatment: +0.071 (0.011 to 0.146).
+- E4 − E3: 0.016 to 0.130.
+- Conclusions are the same in direction. The E4 − E1 lower bound is closer to zero.</p>
+<p><strong>Other results:</strong>
+- E4 has a higher AP than E1 in 7 of 8 test origins.
+- <strong>Calibration:</strong> the hazard models' mean predicted risk (0.017–0.020) is close to the observed rate
+  (0.021); the classifiers under-predict (0.012–0.014).
+- <strong>Lead time (definition B):</strong> E4 first flags 60 of 75 event institutions at some origin on or
+  before the event, a median of 3.3 years before it.
+- <strong>Missed events (E4, top 10%):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Definition</th>
+<th>Mergers missed</th>
+<th>Closures missed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>8 of 14</td>
+<td>11 of 61</td>
+</tr>
+<tr>
+<td>B</td>
+<td>6 of 14</td>
+<td>9 of 61</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comparison timing (lag 0):</strong> results agree in direction. E4 has AP 0.197, against 0.135 for E1;
+under this design the paired E4 − E1 interval (−0.003 to 0.120) includes zero.</p>
+<p><strong>Feature-group ablation (exploratory; hazard model; identical rows; D-34):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>AP (95% CI)</th>
+<th>Δ AP vs baseline A0 (95% CI)</th>
+<th>Capture A / B, top 10%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0 baseline (= E3)</td>
+<td>0.122 (0.079–0.192)</td>
+<td>—</td>
+<td>48 / 55</td>
+</tr>
+<tr>
+<td>A1 + profitability</td>
+<td>0.117</td>
+<td>−0.004 (−0.016 to 0.007)</td>
+<td>51 / 57</td>
+</tr>
+<tr>
+<td>A2 + balance sheet</td>
+<td>0.172 (0.114–0.255)</td>
+<td>+0.050 (0.021 to 0.088)</td>
+<td>59 / 60</td>
+</tr>
+<tr>
+<td>A3 + growth / pricing</td>
+<td>0.116</td>
+<td>−0.005 (−0.014 to 0.002)</td>
+<td>48 / 56</td>
+</tr>
+<tr>
+<td>A4 + demand</td>
+<td>0.134</td>
+<td>+0.013 (−0.015 to 0.046)</td>
+<td>49 / 54</td>
+</tr>
+<tr>
+<td>A5 all 21 (= E4)</td>
+<td>0.177 (0.116–0.269)</td>
+<td>+0.056 (0.008 to 0.111)</td>
+<td>56 / 60</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A2's AP is statistically indistinguishable from A5's: Δ −0.049 to 0.037.</li>
+<li>A2 is the only group that also improves the Brier score.</li>
+<li>The ablation explains the feature effect; it is not used to select a model.</li>
+</ul>
+<p><strong>Preprocessing sensitivity (E4):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>AP</th>
+<th>Δ vs primary (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No winsorizing</td>
+<td>0.153</td>
+<td>−0.064 to 0.001</td>
+</tr>
+<tr>
+<td>0.5/99.5 winsorizing</td>
+<td>0.172</td>
+<td>−0.017 to 0.006</td>
+</tr>
+<tr>
+<td>Endowment flagged "not applicable" coded as zero</td>
+<td>0.180</td>
+<td>−0.011 to 0.021</td>
+</tr>
+</tbody>
+</table>
+<p>The primary result is robust to each variant.</p>
+<p><strong>Ablation (training cutoff only; identical test rows):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>AP, cutoff ≤ <em>O</em>−2 (this study)</th>
+<th>AP, cutoff ≤ <em>O</em>−1 (prior study)</th>
+<th>Mean per-origin AP</th>
+<th>Δ AP (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lag 0</td>
+<td>0.135</td>
+<td>0.207</td>
+<td>0.166 → 0.241</td>
+<td>+0.071 (0.041–0.105)</td>
+</tr>
+<tr>
+<td>Lag 1</td>
+<td>0.110</td>
+<td>0.182</td>
+<td>0.146 → 0.221</td>
+<td>+0.072 (0.041–0.111)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Interpretation.</strong> In the prior design, an event two years after the latest training year is a
+  positive in both a training row and a test row of the same institution.</li>
+<li><strong>Effect.</strong> On identical test rows, using that cutoff raises AP by about 0.07 and brings the mean
+  per-origin AP close to the prior study's 0.2385.</li>
+<li><strong>Caveat.</strong> Whether this overlap is look-ahead depends on the assumed prediction date:</li>
+<li>if predictions are made at the start of the test window, those training outcomes are not yet
+    observed;</li>
+<li>if predictions are made after they are observed, part of the test window has already elapsed.</li>
+</ul>
+<p>The ablation isolates the cutoff effect only. Population, origins and event lists still differ from
+  the prior study.</p>
+<p><strong>Replication:</strong> grouped-CV AP for E1 is 0.162 (lag 0) and 0.179 (lag 1), against the prior study's
+0.171.</p>
+<p><strong>Null and negative findings:</strong>
+- L2 penalization did not improve pooled AP: E4b 0.165, E3b 0.109.
+- Performance is weakest for the 2024–2025 origins (E4 AP 0.140 and 0.124).
+- Mergers are missed more often than closures under both capture definitions.</p>
+<h2>13. Financial interpretation</h2>
+<p>Full-sample hazard model, lag 1. Odds ratios are per one training standard deviation, with
+cluster-robust 95% CIs (Figure 13). An odds ratio is the multiplicative difference in the odds of the
+annual conditional event probability associated with a one-SD difference in a feature, other features
+held fixed. It is an association, not a causal effect, and not a change in probability. The
+exploratory feature-group ablation (§12) finds the gain in ranking concentrated in the balance-sheet
+group as a whole, which contains both reserve ratios and leverage; it does not isolate reserves.</p>
+<p><strong>Reserves relative to spending show the strongest associations.</strong>
+- Endowment / expenses: OR 0.083 (0.020–0.35).
+- Unrestricted net assets / expenses: OR 0.35 (0.21–0.61).
+- Both keep the same direction in every rolling training window.
+- Once reserves are measured relative to expenses, the log level of the endowment is not
+  distinguishable from no effect.</p>
+<p><strong>Scale and demand.</strong>
+- Larger enrollment is associated with lower odds of the annual event: OR 0.55 (0.40–0.75).
+- So is three-year enrollment growth: OR 0.72 (0.56–0.93).
+- Institutions that later closed or merged were typically small and shrinking (Figure 7).</p>
+<p><strong>Profitability.</strong>
+- Total margin: OR 0.55 (0.34–0.89).
+- Core margin, its volatility and cumulative deficits are collinear with it and with reserves.
+- In the baseline model, the deficit streak (OR 1.33) and the enrollment-decline streak (1.38) are
+  significant. Their information overlaps with the reserve and trend features in the enhanced model.</p>
+<p><strong>Not significant:</strong> tuition dependence, tuition discount rate, leverage and program mix.</p>
+<p><strong>Calendar trend:</strong> OR 1.14 per 5 years (0.79–1.66), not significant.</p>
+<p><strong>Missed institutions</strong> (<code>reserve_percentiles_captured_vs_missed_E4.csv</code>):
+- <strong>Mergers:</strong> event institutions missed under either definition had higher reserve ratios than
+  those captured (median percentile of unrestricted net assets / expenses 0.59, against 0.19–0.26).
+- <strong>Closures, definition B:</strong> closures never flagged had mid-range reserves (0.45, against 0.09).
+- <strong>Closures, definition A:</strong> closures missed only within the window had low reserves (0.14). Most
+  were flagged at earlier origins.
+- <strong>Reading:</strong> absorptions, and a minority of closures, are not preceded by visible balance-sheet
+  erosion in annual IPEDS data.</p>
+<h2>14. Limitations</h2>
+<p>Details: <code>reports/research_limitations.md</code>.</p>
+<p><strong>Design:</strong>
+- A publication-lag-adjusted retrospective evaluation using mostly final-release values.
+- FY2025 and FY2026 data absent.
+- Censoring at 13 December 2026: the 2025 cohort is observed for 712 of 730 days, so its zeros are
+  not fully observed two-year negatives; the complete-follow-up result (origins 2018–2024) is
+  reported alongside.
+- The 1 January <em>t</em>+2 origin is an approximate publication-lag convention (D-37).
+- F2A04 is reported as "net assets without donor restrictions" by institutions that adopted ASU
+  2016-14 (FY2019 for most); no break is visible in the series, but institution-level
+  reclassifications cannot be ruled out (D-38).</p>
+<p><strong>Events:</strong>
+- Few events per origin and wide CIs.
+- Possible under-count of mergers and of unflagged closures.
+- 24 events rest on documented adjudications without a stored URL; 11 of these were re-sourced.</p>
+<p><strong>Methods:</strong>
+- A linear calendar baseline.
+- Covariates held fixed within the window.
+- No HGB tuning.
+- A bootstrap that does not refit models.
+- No CIs per origin.
+- No multiplicity adjustment.
+- The feature-group ablation is exploratory and does not separate reserves from leverage.</p>
+<p><strong>Data treatment</strong> (disclosed in <code>final_data_quality_audit.md</code>; the primary results are robust to
+each):
+- Endowments flagged "not applicable" by IPEDS (468 institution-years) are median-imputed, although
+  most appear to be genuine zeros.
+- 16 negative-revenue rows invert the prior study's margin ratios (a controlled sensitivity
+  analysis treating them as missing leaves the comparison unchanged, D-36).
+- Winsorizing compresses the most extreme distress values, and event rows are clipped 4–11 times more
+  often.</p>
+<p><strong>Regulatory indicators (E5) are future research.</strong> Integrating heightened cash monitoring and
+financial responsibility composite scores requires a point-in-time historical record of what was
+published at each origin. The historical point-in-time coverage available was insufficient to build
+that record without look-ahead. Whether such indicators would improve accuracy is a hypothesis for
+future research, not a finding of this study.</p>
+<p><strong>Use:</strong> most top-decile flags are not followed by an event within the observed window. A score must not be
+read as a forecast that any operating institution will fail.</p>
+<h2>15. Conclusion</h2>
+<ul>
+<li><strong>Features:</strong> adding reserve, leverage, pricing, profitability and trend indicators improves
+  ranking. The best model (hazard, enhanced) raises AP from 0.110 to 0.177. The share of event
+  institutions captured in the window by a top-10% list rises from 40 to 56 of 75.</li>
+<li><strong>Source of the feature gain:</strong> the exploratory ablation finds it concentrated in balance-sheet
+  position relative to spending (leverage, unrestricted net assets and endowment relative to expenses). Flow
+  measures (margins, growth, discounting) and demand trends add little beyond the baseline.</li>
+<li><strong>Method:</strong> replacing the classifier with a discrete-time hazard model gives better-calibrated,
+  interpretable annual risks, but no statistically distinguishable gain in ranking on the same
+  features.</li>
+<li><strong>Evaluation design:</strong> the training cutoff materially affects rolling-origin scores. On identical
+  test rows, allowing training outcome windows to overlap the test window raises AP by about 0.07.
+  Results from designs with and without that overlap should not be compared directly.</li>
+<li><strong>Future research:</strong> regulatory indicators (E5) remain the main untested extension, pending a
+  point-in-time historical record. That they would improve accuracy is a hypothesis to be tested.</li>
+<li><strong>Practice:</strong> model scores should be one input to human review, recalibrated to current base rates.</li>
+</ul>
+<h2>16. References</h2>
+<p>Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate
+bankruptcy. <em>The Journal of Finance, 23</em>(4), 589–609. https://doi.org/10.1111/j.1540-6261.1968.tb00843.x</p>
+<p>Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. <em>The Annals of
+Statistics, 29</em>(5), 1189–1232. https://doi.org/10.1214/aos/1013203451</p>
+<p>Kelchen, R. (2020, November 23). <em>Examining the feasibility of empirically predicting college
+closures.</em> Brookings Institution.
+https://www.brookings.edu/articles/examining-the-feasibility-of-empirically-predicting-college-closures/</p>
+<p>Kelchen, R. (2025). Examining the relationship between institutional financial stress and student
+enrollment. <em>Journal of Postsecondary Student Success, 4</em>(3), 1–29. https://doi.org/10.33009/fsop_jpss137331</p>
+<p>Kelchen, R., Ritter, D., &amp; Webber, D. A. (2024). <em>Predicting college closures and financial distress</em>
+(NBER Working Paper No. 33216). National Bureau of Economic Research. https://www.nber.org/papers/w33216
+Also issued as Finance and Economics Discussion Series 2025-003, Board of Governors of the Federal
+Reserve System. https://doi.org/10.17016/FEDS.2025.003</p>
+<p>Lundberg, S. M., &amp; Lee, S.-I. (2017). A unified approach to interpreting model predictions. In
+<em>Advances in Neural Information Processing Systems 30</em>. Curran Associates.</p>
+<p>Nischal (2026). <em>Predicting closure and merger risk in U.S. private nonprofit colleges: An
+interpretable early-warning system</em> [Unpublished manuscript and project files, frozen run 7 August
+2026].</p>
+<p>Ohlson, J. A. (1980). Financial ratios and the probabilistic prediction of bankruptcy. <em>Journal of
+Accounting Research, 18</em>(1), 109–131. https://doi.org/10.2307/2490395</p>
+<p>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,
+Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M.,
+Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine
+Learning Research, 12</em>(85), 2825–2830.</p>
+<p>Saito, T., &amp; Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot
+when evaluating binary classifiers on imbalanced datasets. <em>PLOS ONE, 10</em>(3), e0118432.
+https://doi.org/10.1371/journal.pone.0118432</p>
+<p>Singer, J. D., &amp; Willett, J. B. (2003). <em>Applied longitudinal data analysis: Modeling change and
+event occurrence.</em> Oxford University Press. https://doi.org/10.1093/acprof:oso/9780195152968.001.0001</p>
+<p>U.S. Department of Education, National Center for Education Statistics. (2012–2026). <em>Integrated
+Postsecondary Education Data System (IPEDS) complete data files: HD, IC, FLAGS, F2, EF_A, EFFY,
+DRVEF12, C_A, 2012–2025</em> [Data set]. https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx</p>
+<p>U.S. Department of Education, National Center for Education Statistics. (n.d.). <em>IPEDS data release
+schedule.</em> Retrieved December 14, 2026, from https://nces.ed.gov/ipeds/survey-components/data-release-schedule</p>
+<p>U.S. Department of Education, National Center for Education Statistics. (n.d.). <em>FASB not-for-profit
+institutions: Crosswalk of ASU 2016-14 (new reporting model) to IPEDS Finance Survey for FY17 through
+FY19.</em> Retrieved December 14, 2026, from https://nces.ed.gov/ipeds/pdf/Crosswalk_FASB_ASU201614.pdf</p>
+<p>U.S. Department of Education, National Center for Education Statistics. (2017–2023). <em>IPEDS Finance
+survey materials, degree-granting private not-for-profit institutions and public institutions using
+FASB reporting standards, 2017-18, 2018-19, 2019-20 and 2023-24</em> [Survey forms and instructions].
+https://nces.ed.gov/ipeds/use-the-data/download-survey-material/</p>
+<p>Public sources for individual events are listed in <code>reports/data_sources.md</code>,
+<code>data/raw/closures_mergers/external_event_verification.csv</code> and
+<code>results/audit/event_source_supplement.csv</code>.</p>
+<h2>17. Appendices</h2>
+<p><strong>A1. Figures</strong> (<code>results/figures/</code>, PNG and PDF):</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Figure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>File coverage</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Institution counts</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Events by year</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Feature missingness</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Indicator distributions</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Feature correlation</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pre-event trajectories</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Precision–recall curves</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ROC curves</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Calibration</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Model comparison with CIs</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Watch-list capture, definition A (in window)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Hazard odds ratios</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Case trajectories (institutions that closed or merged in 2026)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Lead time, definition B (any prior flag)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Feature-group ablation (<code>feature_group_ablation.png</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A2. Tables</strong> (<code>results/tables/</code> and each run folder):
+- coefficients, VIF, coefficient stability and HGB importance;
+- capture by definition, missed events, reserve percentiles, false-positive summary and prior-study
+  comparison;
+- per-origin metrics, calibration, bootstrap CIs, sensitivity analysis excluding 2025, and rolling
+  splits;
+- data-quality summary, feature-group ablation, preprocessing sensitivity and winsorizing
+  diagnostics.</p>
+<p><strong>A3. Event verification sources.</strong> <code>reports/data_sources.md</code> §3; <code>results/audit/event_audit_summary.md</code>.</p>
+<p><strong>A4. Decisions.</strong> <code>reports/decision_log.md</code> (D-01 to D-34).</p>
+<p><strong>A5. Audit and reproduction.</strong> <code>reports/final_audit_report.md</code>; <code>reports/final_data_quality_audit.md</code>;
+<code>reports/feature_engineering_sensitivity.md</code>; <code>README.md</code>. The command
+<code>.venv/bin/python run_pipeline.py</code> re-runs every step, from the audit through the independent
+verification, report generation, tests and app. Each modelling run writes to its own
+<code>results/runs/&lt;run_id&gt;/</code>.</p></body></html>

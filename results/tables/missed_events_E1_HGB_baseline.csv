@@ -1,0 +1,36 @@
+unitid,flagged_in_window,flagged_any_prior,institution_name,event_type,effective_date,evidence_layer,confidence
+100937,False,False,Birmingham-Southern College,closure,2024-07-31,1,high
+101073,False,False,Concordia College Alabama,closure,2018-06-08,1,high
+101541,False,False,Judson College,closure,2021-07-31,1,high
+112446,False,False,Coleman University,closure,2018-08-05,2,high
+115728,False,False,Holy Names University,closure,2023-05-15,1,high
+118888,False,False,Mills College,merger_absorbed,2022-06-30,2,high
+130448,False,False,St Vincent's College,merger_absorbed,2018-06-30,1,high
+164720,False,False,Becker College,closure,2021-08-31,1,high
+165644,False,False,Eastern Nazarene College,closure,2025-05-31,3,medium
+166948,False,False,Mount Ida College,closure,2018-05-17,2,high
+168290,False,False,Wheelock College,merger_absorbed,2018-06-30,2,medium
+170842,False,False,Marygrove College,closure,2019-12-17,1,high
+172264,False,False,Siena Heights University,closure,2026-05-31,3,high
+181093,False,False,Grace University,closure,2018-05-31,2,high
+192925,False,True,Medaille University,closure,2023-08-31,1,high
+195234,False,False,The College of Saint Rose,closure,2024-06-21,2,high
+203757,False,True,Lourdes University,closure,2026-05-31,3,high
+204468,False,False,Notre Dame College,closure,2024-05-02,1,high
+209287,False,False,Multnomah University,closure,2024-05-01,1,high
+211352,False,False,Cabrini University,closure,2024-05-11,1,high
+215099,False,False,Jefferson (Philadelphia University + Thomas Jefferson University),merger_absorbed,2018-06-30,1,high
+215105,False,False,University of the Arts,closure,2024-06-07,1,high
+215132,False,False,University of the Sciences,merger_absorbed,2022-06-30,1,high
+216542,False,True,University of Valley Forge,closure,2026-08-26,3,high
+218238,False,False,Limestone University,closure,2025-05-31,3,high
+219295,False,True,Presentation College,closure,2023-08-04,1,high
+220312,False,False,Hiwassee College,closure,2019-05-10,1,high
+230889,False,True,Goddard College,closure,2024-08-02,1,high
+230898,False,False,Green Mountain College,closure,2019-07-15,1,high
+231086,False,False,Southern Vermont College,closure,2019-05-31,1,high
+237118,False,True,Alderson Broaddus University,closure,2023-05-03,1,high
+238430,False,True,Cardinal Stritch University,closure,2023-08-20,1,high
+239743,False,False,Holy Family College,closure,2020-08-29,1,high
+241100,False,False,American University of Puerto Rico,closure,2023-12-31,1,high
+392840,False,False,Watkins College of Art Design & Film,closure,2020-06-30,1,high

@@ -1,0 +1,51 @@
+variable,flag,rows,share
+total_assets,R,10871,0.9907947502734232
+total_assets,(no F2 record),94,0.008567262121764492
+total_assets,N,3,0.0002734232592052497
+total_assets,P,2,0.0001822821728034998
+total_assets,C,2,0.0001822821728034998
+total_liabilities,R,10873,0.9909770324462268
+total_liabilities,(no F2 record),94,0.008567262121764492
+total_liabilities,N,3,0.0002734232592052497
+total_liabilities,P,2,0.0001822821728034998
+unrestricted_net_assets,R,10873,0.9909770324462268
+unrestricted_net_assets,(no F2 record),94,0.008567262121764492
+unrestricted_net_assets,N,3,0.0002734232592052497
+unrestricted_net_assets,P,2,0.0001822821728034998
+total_net_assets,R,10873,0.9909770324462268
+total_net_assets,(no F2 record),94,0.008567262121764492
+total_net_assets,N,3,0.0002734232592052497
+total_net_assets,P,2,0.0001822821728034998
+total_revenue,R,10872,0.990885891359825
+total_revenue,(no F2 record),94,0.008567262121764492
+total_revenue,N,3,0.0002734232592052497
+total_revenue,P,3,0.0002734232592052497
+tuition_revenue_net,R,10872,0.990885891359825
+tuition_revenue_net,(no F2 record),94,0.008567262121764492
+tuition_revenue_net,N,3,0.0002734232592052497
+tuition_revenue_net,P,3,0.0002734232592052497
+investment_return,R,10755,0.9802223842508203
+investment_return,Z,117,0.01066350710900474
+investment_return,(no F2 record),94,0.008567262121764492
+investment_return,N,3,0.0002734232592052497
+investment_return,P,3,0.0002734232592052497
+total_expenses,R,10870,0.9907036091870215
+total_expenses,(no F2 record),94,0.008567262121764492
+total_expenses,N,3,0.0002734232592052497
+total_expenses,P,3,0.0002734232592052497
+total_expenses,C,2,0.0001822821728034998
+tuition_allowances,R,10859,0.9897010572366023
+tuition_allowances,(no F2 record),94,0.008567262121764492
+tuition_allowances,Z,14,0.0012759752096244987
+tuition_allowances,N,3,0.0002734232592052497
+tuition_allowances,P,2,0.0001822821728034998
+endowment_eoy,R,10407,0.9485052861830113
+endowment_eoy,A,468,0.04265402843601896
+endowment_eoy,(no F2 record),94,0.008567262121764492
+endowment_eoy,P,2,0.0001822821728034998
+endowment_eoy,N,1,9.11410864017499e-05
+change_in_net_assets,R,10863,0.9900656215822092
+change_in_net_assets,(no F2 record),94,0.008567262121764492
+change_in_net_assets,C,9,0.0008202697776157491
+change_in_net_assets,N,3,0.0002734232592052497
+change_in_net_assets,P,3,0.0002734232592052497

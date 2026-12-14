@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College distress early warning</title>
+<meta name="claude:search" content="A research study application on predicting closure and merger risk among U.S. private nonprofit colleges from IPEDS financial data. Readers explore model results by timing design and metric, view the study's sixteen figures, data-quality and audit reports, and read the full report, methods documents and decision log. Styled like an annual report with a large vermilion bar chart; also an early-warning model evaluation, survival analysis study, academic report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mute:light-dark(#5c5c5c,#b3a9a3);--line:light-dark(#e3e3e3,#33281f);--soft:light-dark(#f4f4f4,#1d1612);--acc:light-dark(#ff4a1c,#ff6a40);--acc-ink:light-dark(#c2300b,#ff8a66);--gray:light-dark(#9a9a9a,#6e625a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,58px);max-width:15ch}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:22px;font-weight:700}
+p{max-width:70ch}
+a{color:var(--acc-ink)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.92em}
+img{max-width:100%;display:block}
+.note{color:var(--mute);font-size:14px}
+/* cover */
+.cover{position:relative;overflow:hidden;padding-bottom:0}
+.cover .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,48px);align-items:end;max-width:1240px;margin-inline:auto}
+.kicker{font-weight:600;color:var(--mute);margin:0 0 12px}
+.lede{font-size:18px;margin:0 0 24px}
+.mass{margin-right:calc(-1 * max(5vw,16px));display:grid;gap:10px;padding-bottom:clamp(28px,4vw,64px)}
+.mass .r{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.mass .lab{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;padding-right:max(5vw,16px)}
+.mass .lab b{color:var(--ink);font-size:15px}
+.mass .bar{height:clamp(34px,5vw,58px);background:var(--ink);border-radius:4px 0 0 4px;justify-self:end;position:relative}
+.mass .bar.hi{background:var(--acc)}
+.mass .bar span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:800 clamp(22px,3vw,34px)/1 "Sofia Sans Condensed",sans-serif;color:var(--bg)}
+.mass .base{font-size:13px;color:var(--mute);padding-right:max(5vw,16px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:2px solid var(--ink);margin-top:8px}
+.fig{padding:16px 16px 16px 0;border-right:1px solid var(--line)}
+.fig:last-child{border-right:0}
+.fig .v{font:800 clamp(36px,4.4vw,52px)/1 "Sofia Sans Condensed",sans-serif}
+.fig .v small{font-size:.5em;color:var(--mute);font-weight:700}
+.fig p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.fig.acc .v{color:var(--acc-ink)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin-inline:auto;padding:6px max(5vw,16px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+@media(max-width:900px){nav{position:static}}
+/* findings */
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,3vw,40px)}
+.finds h3{font-size:24px}
+.finds p{margin:0;color:var(--ink)}
+.finds .n{font:800 20px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc-ink);display:block;margin-bottom:8px}
+/* explorer */
+.alt{background:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:16px 0 24px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px "Instrument Sans",sans-serif;padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{font:16px "Instrument Sans",sans-serif;padding:10px 12px;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(20px,3vw,48px)}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:minmax(110px,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.br .t{position:relative;height:26px;background:var(--bg);border-radius:4px}
+.br .f{position:absolute;inset:0 auto 0 0;background:var(--gray);border-radius:4px}
+.br.hi .f{background:var(--acc)}
+.br.lo .f{background:var(--ink)}
+.br .ci{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}
+.br .ci::before,.br .ci::after{content:"";position:absolute;top:-6px;width:2px;height:14px;background:var(--ink)}
+.br .ci::before{left:0}.br .ci::after{right:0}
+.br .pv{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mute)}
+.br .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.dz{display:grid;grid-template-columns:minmax(120px,15em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dz .t{position:relative;height:22px}
+.dz .z{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mute)}
+.dz .seg2{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--gray)}
+.dz.sig .seg2{background:var(--acc)}
+.dz .dot{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transform:translateX(-50%);border:2px solid var(--bg)}
+.dz .num{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+svg{display:block;width:100%;overflow:visible}
+.chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px}
+.chk label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+/* figures */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px 24px}
+figure{margin:0}
+.zoom{all:unset;cursor:zoom-in;display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.zoom:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+figcaption b{color:var(--ink)}
+dialog{border:0;padding:0;max-width:min(96vw,1400px);width:100%;background:var(--bg);color:var(--ink);border-radius:8px}
+dialog::backdrop{background:rgb(0 0 0 / .7)}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+dialog .bar span{font-size:14px;color:var(--mute)}
+dialog .body{background:#fff;max-height:82vh;overflow:auto}
+.btn{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+/* tables & documents */
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+details{border-top:2px solid var(--ink)}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;padding:16px 0;font:800 clamp(22px,2.6vw,28px)/1.1 "Sofia Sans Condensed",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:"+";color:var(--acc-ink)}
+details[open]>summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+.md{padding-bottom:28px;max-width:960px}
+.md h1{font-size:clamp(28px,3.6vw,40px);max-width:none}
+.md h2{font-size:28px;margin-top:1.4em}
+.md h3{margin-top:1.2em}
+.md blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid var(--acc)}
+.md pre{background:var(--soft);padding:12px;border-radius:6px}
+.md hr{border:0;border-top:1px solid var(--line)}
+.repro pre{background:var(--soft);padding:14px;border-radius:6px;font-size:14px}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{border-top:2px solid var(--ink)}
+@media(max-width:820px){.cover .grid{grid-template-columns:minmax(0,1fr)}.mass{padding-bottom:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.br{grid-template-columns:minmax(0,1fr) 3.6em}.br .t{grid-column:1/-1;grid-row:2}.dz{grid-template-columns:minmax(0,1fr) 8em}.dz .t{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band cover" id="top">
+  <div class="grid">
+    <div>
+      <p class="kicker">Independent study · M.S. Financial Technology, Worcester Polytechnic Institute · December 2026</p>
+      <h1>Enhanced financial indicators, not the change of model, improve early warning of college closures</h1>
+      <p class="lede">An early-warning system for closure or absorption among U.S. private nonprofit four-year colleges, evaluated in a publication-lag-adjusted retrospective design: each forecast starts at an approximate publication-lag date close to the covariates' first (provisional) release. Adding eleven indicators of reserves, leverage, pricing, profitability and enrollment trends lifts average precision from %%E1AP%% to %%E4AP%%. Swapping the classifier for a survival model, on its own, does not measurably change ranking.</p>
+    </div>
+    <div class="mass" role="img" aria-label="Average precision on the rolling-origin test: E1 %%E1AP%%, E4 %%E4AP%%; random ranking %%PREV%%" id="mass"></div>
+  </div>
+  <div class="wrap figs">
+    <div class="fig acc"><div class="v">%%E4CAP%%<small> / %%NINST%%</small></div><p>Colleges that later closed or merged were on a yearly top-10% watch list at a forecast origin whose two-year window contained the event (E4; in-window capture, definition A), against %%E1CAP%% for the replicated prior model. Counting a flag at any earlier origin (definition B): %%E4CAPB%% and %%E1CAPB%%.</p></div>
+    <div class="fig"><div class="v">%%DPT%%</div><p>Paired gain in average precision, E4 over E1, all origins (2025 truncated to 712 of 730 days); 95% institution-bootstrap CI %%DLO%% to %%DHI%%. Complete two-year follow-up only (origins 2018–2024): %%DPT_X%% (%%DLO_X%% to %%DHI_X%%).</p></div>
+    <div class="fig"><div class="v">%%AB_THEIRS%%</div><p>Mean per-origin AP of the replicated model (prior-study timing) when its training rows' outcome windows overlap the test window, close to the prior study's reported 0.2385. With non-overlapping training windows: %%AB_OURS%%.</p></div>
+    <div class="fig"><div class="v">%%E4P10%%</div><p>Precision of the top-10% list: most flags are false alarms. A screening aid, not a failure forecast.</p></div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#findings">Findings</a><a href="#explorer">Results explorer</a><a href="#figures">Figures</a><a href="#watch">Watch lists and drivers</a><a href="#documents">Report and documents</a><a href="#reproduce">Reproduce</a>
+</div></nav>
+
+<section class="band" id="findings"><div class="wrap">
+  <h2>Four findings</h2>
+  <div class="finds">
+    <div><span class="n">Features matter</span><h3>Balance-sheet position relative to spending carries the gain</h3><p>Adding the eleven indicators raises average precision for both model types. In an exploratory feature-group ablation with the hazard model, the balance-sheet group (leverage, unrestricted net assets / expenses, endowment / expenses) adds %%A2D%% (95% CI %%A2LO%% to %%A2HI%%) to the baseline, indistinguishable from all 21 features; profitability, growth/pricing and demand groups add little. The ablation explains the effect and was not used to select features.</p></div>
+    <div><span class="n">Method alone does not</span><h3>The hazard model calibrates better but ranks the same</h3><p>On identical features, the discrete-time hazard model and the gradient-boosted classifier are not distinguishable in average precision. The hazard model's average predicted risk matches the observed rate; the classifier under-predicts.</p></div>
+    <div><span class="n">Evaluation design matters</span><h3>Overlapping outcome windows raise rolling-origin scores</h3><p>In the prior study's rolling design, the two-year outcome windows of the latest training rows overlap the test window. Re-running the replicated model with and without that overlap on identical test rows changes AP by %%AB_D%% (95% CI %%AB_LO%% to %%AB_HI%%) and brings the mean per-origin AP close to the reported figure. Whether the overlap amounts to look-ahead depends on the assumed prediction date.</p></div>
+    <div><span class="n">Limits</span><h3>Mergers and recent years are the weak spots</h3><p>E4 did not capture %%MISS_MA%% of %%N_M%% test-period absorptions, against %%MISS_CA%% of %%N_C%% closures (in-window, definition A; any prior flag: %%MISS_MB%% and %%MISS_CB%%). Accuracy is lowest for the 2024–2025 forecasts. Regulatory indicators (E5) are left to future research.</p></div>
+  </div>
+  <p class="note">Primary design (publication-lag-adjusted retrospective evaluation): covariates for fiscal year t forecast events from 1 January t+2, an approximate publication-lag convention close to NCES's first (provisional) release; the values used are mostly later final releases. Follow-up is censored at the analysis date, 13 December 2026: origins 2018–2024 have the full 730-day window, origin 2025 only 712 of 730 days (a 0 there means no event observed in 712 days). Rolling-origin test, %%NROWS%% institution-years, %%NPOS%% positives, %%NINST%% event institutions. Excluding the 2025 origin (sensitivity analysis): E1 %%E1AP_X%%, E4 %%E4AP_X%%. Runs %%LAG1%% and %%LAG0%%.</p>
+</div></section>
+
+<section class="band alt" id="explorer"><div class="wrap">
+  <h2>Results explorer</h2>
+  <p>Every model is scored on the same rolling-origin test rows. Choose the timing design and the measure.</p>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="Timing design">
+      <button type="button" id="lag1" aria-pressed="true">Publication-lag design (lag 1)</button>
+      <button type="button" id="lag0" aria-pressed="false">Prior-study timing (lag 0)</button>
+    </div>
+    <label for="metric" class="note">Measure</label>
+    <select id="metric">
+      <option value="ap">Average precision (primary)</option>
+      <option value="mpo">Mean per-origin average precision</option>
+      <option value="roc">ROC-AUC</option>
+      <option value="p10">Precision of the top-10% list</option>
+      <option value="cap5">Event colleges captured in window (A), top 5%</option>
+      <option value="cap10">Event colleges captured in window (A), top 10%</option>
+      <option value="cap20">Event colleges captured in window (A), top 20%</option>
+      <option value="brier">Brier score (lower is better)</option>
+    </select>
+  </div>
+  <div class="cols">
+    <div>
+      <h3 id="mtitle">Average precision</h3>
+      <div class="bars" id="bars"></div>
+      <div class="legend" id="blegend"></div>
+    </div>
+    <div>
+      <h3>Paired differences in average precision</h3>
+      <div id="deltas"></div>
+      <div class="legend"><span><i style="background:var(--acc)"></i>95% CI excludes zero</span><span><i style="background:var(--gray)"></i>includes zero</span><span>dot = point difference</span></div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:40px">
+    <div>
+      <h3>Average precision by forecast year</h3>
+      <svg id="po" height="280" aria-label="Average precision by test origin"></svg>
+      <div class="chk" id="pochk"></div>
+      <p class="note" id="ponote"></p>
+    </div>
+    <div>
+      <h3>Training-label overlap ablation</h3>
+      <p>E1 refit with the prior study's training cut-off (origins up to O−1, whose two-year outcome windows overlap the test window) against this study's (O−2), on identical test rows.</p>
+      <div class="bars" id="abl"></div>
+      <p class="note">Dashed line: the prior study's reported rolling-origin mean, 0.2385.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="figures"><div class="wrap">
+  <h2>Figures</h2>
+  <p>All sixteen figures from the study. Select one to enlarge. PNG and PDF versions are in results/figures.</p>
+  <div class="gal">%%FIGS%%</div>
+</div></section>
+<dialog id="dlg" aria-label="Figure"><div class="bar"><span id="dcap"></span><button class="btn" id="dclose" type="button">Close</button></div><div class="body"><img id="dimg" alt=""></div></dialog>
+
+<section class="band alt" id="watch"><div class="wrap">
+  <h2>Watch lists and drivers</h2>
+  <div class="cols">
+    <div>
+      <h3>False alarms (top-10% lists, primary design)</h3>
+      <p>Counts only. Institutions flagged without an event are never named: a high score is not a prediction that an operating college will fail.</p>
+      %%FP%%
+    </div>
+    <div>
+      <h3>Event institutions not captured by the primary model (E4, top 10%)</h3>
+      <p>These institutions have closed or merged. Each row says whether the institution was flagged at an origin whose window contains the event (definition A) and at any origin before the event (definition B).</p>
+      %%MISSED%%
+    </div>
+  </div>
+  <h3 style="margin-top:40px">Discrete-time hazard odds ratios (E4, full sample, cluster-robust)</h3>
+  <p>Odds of the annual conditional event probability per one training standard deviation. Associations, not causal effects.</p>
+  %%COEF%%
+</div></section>
+
+<section class="band" id="documents"><div class="wrap">
+  <h2>Report and documents</h2>
+  <p>The final audit report, executive summary, full final report and every supporting document, as written in the project's reports folder.</p>
+  %%DOCS%%
+</div></section>
+
+<section class="band alt repro" id="reproduce"><div class="wrap">
+  <h2>Reproduce</h2>
+  <div class="cols">
+    <div>
+      <div class="copyrow"><h3>Commands</h3><button class="btn" type="button" id="copycmd">Copy</button></div>
+<pre id="cmd">uv venv --python 3.12 .venv
+uv pip install -r requirements.lock.txt --python .venv/bin/python
+.venv/bin/python run_pipeline.py              # every step, audit to figures and tests
+.venv/bin/python -m src.audit.verify_results  # independent re-computation of every reported metric
+.venv/bin/python -m src.app.build_app         # rebuild this file and the project bundle</pre>
+      <div class="md">%%RUNS%%</div>
+    </div>
+    <div>
+      <h3>Primary run configuration</h3>
+      <pre>%%CONFIG%%</pre>
+    </div>
+  </div>
+  <details><summary>Project README</summary><div class="md">%%README%%</div></details>
+</div></section>
+
+<footer class="band"><div class="wrap"><p class="note">Generated from the project's result files by src/app/build_app.py. All figures are computed; none are entered by hand. Sources: IPEDS complete data files (NCES); verified event sources listed in Data sources.</p></div></footer>
+
+<script>
+{
+const D = %%DATA%%;
+const LAB = {E1_HGB_baseline:"E1 HGB, baseline",E2_HGB_enhanced:"E2 HGB, enhanced",E3_Hazard_baseline:"E3 Hazard, baseline",E4_Hazard_enhanced:"E4 Hazard, enhanced",E3b_HazardL2_baseline:"E3b Hazard L2, baseline",E4b_HazardL2_enhanced:"E4b Hazard L2, enhanced"};
+const ORDER = ["E1_HGB_baseline","E2_HGB_enhanced","E3_Hazard_baseline","E4_Hazard_enhanced","E3b_HazardL2_baseline","E4b_HazardL2_enhanced"];
+const MT = {ap:"Average precision",mpo:"Mean per-origin average precision",roc:"ROC-AUC",p10:"Precision of the top-10% list",cap5:"Event colleges flagged at an origin whose window contains the event (definition A), top 5%",cap10:"Event colleges flagged at an origin whose window contains the event (definition A), top 10%",cap20:"Event colleges flagged at an origin whose window contains the event (definition A), top 20%",brier:"Brier score (lower is better)"};
+const e = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kind = id => (LAB[id]||id).replace(/^E\w+ /,"").replace(",","");
+const cls = id => id === "E4_Hazard_enhanced" ? "hi" : id === "E1_HGB_baseline" ? "lo" : "";
+let lag = "1", metric = "ap";
+const shown = new Set(["E1_HGB_baseline","E4_Hazard_enhanced"]);
+
+// cover chart: the four main models, bleeding off the right edge
+{
+  const m = D["1"].models.filter(x => ORDER.slice(0,4).includes(x.id)).sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+  const mx = Math.max(...m.map(x=>x.ap));
+  document.getElementById("mass").innerHTML = m.map(x =>
+    `<div class="r"><div class="lab"><b>${e(LAB[x.id])}</b><span>average precision</span></div><div class="bar ${x.id==="E4_Hazard_enhanced"?"hi":""}" style="width:${(x.ap/mx*100).toFixed(1)}%"><span>${x.ap.toFixed(3)}</span></div></div>`).join("")
+    + `<div class="base">Random ranking scores ${D["1"].prev.toFixed(3)}. Rolling-origin test, origins ${D["1"].origins[0]}–${D["1"].origins.at(-1)}.</div>`;
+}
+
+function fmt(v){ return metric.startsWith("cap") ? Math.round(v*100)+"%" : v.toFixed(3); }
+
+function drawBars(){
+  const R = D[lag];
+  const ms = R.models.slice().sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+  let hi = Math.max(...ms.map(x => metric==="ap" && x.ci ? x.ci[1] : x[metric]));
+  if (metric==="roc" || metric.startsWith("cap")) hi = 1;
+  hi *= 1.04;
+  document.getElementById("mtitle").textContent = MT[metric];
+  document.getElementById("bars").innerHTML = ms.map(x => {
+    const v = x[metric], w = v/hi*100;
+    const ci = metric==="ap" && x.ci ? `<div class="ci" style="left:${(x.ci[0]/hi*100).toFixed(2)}%;width:${((x.ci[1]-x.ci[0])/hi*100).toFixed(2)}%"></div>` : "";
+    const pv = metric==="ap" || metric==="p10" ? `<div class="pv" style="left:${(R.prev/hi*100).toFixed(2)}%"></div>` : "";
+    const tip = metric==="ap" && x.ci ? `${LAB[x.id]}: ${v.toFixed(3)} (95% CI ${x.ci[0].toFixed(3)}–${x.ci[1].toFixed(3)})` : `${LAB[x.id]}: ${fmt(v)}`;
+    return `<div class="br ${cls(x.id)}" title="${e(tip)}"><span>${e(LAB[x.id])}</span><div class="t"><div class="f" style="width:${w.toFixed(2)}%"></div>${pv}${ci}</div><span class="num">${fmt(v)}</span></div>`;
+  }).join("");
+  const lg = [];
+  if (metric==="ap") lg.push("<span>whiskers: 95% institution-bootstrap CI (test-sample variability; models not refitted)</span>");
+  if (metric==="ap"||metric==="p10") lg.push(`<span><i style="background:var(--mute);width:2px"></i>random ranking, ${R.prev.toFixed(3)}</span>`);
+  lg.push(`<span>${R.n.toLocaleString()} test rows, ${R.npos} positives, ${R.ninst} event colleges</span>`);
+  document.getElementById("blegend").innerHTML = lg.join("");
+}
+
+function drawDeltas(){
+  const ds = D[lag].deltas;
+  const ap = Object.fromEntries(D[lag].models.map(x=>[x.id,x.ap]));
+  const lo = Math.min(-0.06, ...ds.map(d=>d.lo)), hi = Math.max(...ds.map(d=>d.hi))*1.05;
+  const X = v => ((v-lo)/(hi-lo)*100).toFixed(2);
+  document.getElementById("deltas").innerHTML = ds.map(d => {
+    const [a,b] = d.c.split(" − ");
+    const pt = ap[a]-ap[b];
+    const name = `${(LAB[a]||a).split(",")[0].split(" ")[0]} − ${(LAB[b]||b).split(",")[0].split(" ")[0]}`;
+    const sig = d.lo > 0 || d.hi < 0;
+    return `<div class="dz ${sig?"sig":""}" title="${e(`${LAB[a]} minus ${LAB[b]}: ${pt.toFixed(3)} (95% CI ${d.lo.toFixed(3)} to ${d.hi.toFixed(3)})`)}"><span>${e(name)} <span class="note">${e(kind(a))} vs ${e(kind(b))}</span></span><div class="t"><div class="z" style="left:${X(0)}%"></div><div class="seg2" style="left:${X(d.lo)}%;width:${(X(d.hi)-X(d.lo)).toFixed(2)}%"></div><div class="dot" style="left:${X(pt)}%"></div></div><span class="num">${pt>=0?"+":""}${pt.toFixed(3)} [${d.lo.toFixed(3)}, ${d.hi.toFixed(3)}]</span></div>`;
+  }).join("");
+}
+
+const po = document.getElementById("po");
+function drawPO(){
+  const R = D[lag], W = po.clientWidth || 600, H = 280, L = 40, B = 34, T = 12, Rm = 12;
+  const xs = R.origins, n = xs.length;
+  const vals = [...shown].flatMap(m => R.per[m]||[]).filter(v=>v!=null);
+  const ymax = Math.max(0.5, ...vals)*1.05;
+  const x = i => L + i*(W-L-Rm)/(n-1), y = v => T + (1-v/ymax)*(H-T-B);
+  const cs = getComputedStyle(document.body);
+  let s = "";
+  for (let g=0; g<=ymax; g+=0.1){ s += `<line x1="${L}" x2="${W-Rm}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-6}" y="${y(g)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${g.toFixed(1)}</text>`; }
+  const step = W < 460 ? 2 : 1;
+  xs.forEach((o,i)=>{ if (i%step===0 || i===n-1) s += `<text x="${x(i)}" y="${H-16}" text-anchor="middle" font-size="12" fill="var(--mute)">${o}</text>`; });
+  xs.forEach((o,i)=>{ if (i%step===0 || i===n-1) s += `<text x="${x(i)}" y="${H-2}" text-anchor="middle" font-size="11" fill="var(--mute)">${R.pos[i]} pos.</text>`; });
+  ORDER.filter(m=>shown.has(m) && R.per[m]).forEach(m=>{
+    const col = m==="E4_Hazard_enhanced" ? "var(--acc)" : m==="E1_HGB_baseline" ? "var(--ink)" : "var(--gray)";
+    const dash = m==="E1_HGB_baseline"||m==="E4_Hazard_enhanced" ? "" : ' stroke-dasharray="5 4"';
+    const pts = R.per[m].map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    s += `<polyline fill="none" stroke="${col}" stroke-width="2"${dash} points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+    s += pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${e(LAB[m])}, origin ${xs[i]}: ${R.per[m][i].toFixed(3)}</title></circle>`).join("");
+  });
+  po.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  po.innerHTML = s;
+  document.getElementById("ponote").textContent = `Each forecast year has only ${Math.min(...R.pos)}–${Math.max(...R.pos)} positives, so single-year values are noisy. Hover a point for its value.`;
+}
+document.getElementById("pochk").innerHTML = ORDER.map(m=>`<label><input type="checkbox" id="c-${m}" value="${m}" ${shown.has(m)?"checked":""}> ${e(LAB[m])}</label>`).join("");
+document.getElementById("pochk").addEventListener("change", ev => { const v = ev.target.value; ev.target.checked ? shown.add(v) : shown.delete(v); drawPO(); });
+const roPO = new ResizeObserver(drawPO); roPO.observe(po);
+
+// ablation
+{
+  const A = D.abl.slice().sort((a,b)=>b.lag-a.lag);
+  const mx = 0.30;
+  document.getElementById("abl").innerHTML = A.map(a => [
+    [`Lag ${a.lag}, this study's cut-off (O−2)`, a.ours_mpo, "lo"],
+    [`Lag ${a.lag}, prior study's cut-off (O−1)`, a.theirs_mpo, "hi"]].map(([t,v,c]) =>
+    `<div class="br ${c}"><span>${e(t)}</span><div class="t"><div class="f" style="width:${(v/mx*100).toFixed(1)}%"></div><div class="pv" style="left:${(0.2385/mx*100).toFixed(1)}%;border-left:2px dashed var(--ink);background:none"></div></div><span class="num">${v.toFixed(3)}</span></div>`).join("")
+    + `<p class="note" style="margin:0 0 10px">Mean per-origin AP. Paired change in pooled AP: +${(a.theirs-a.ours).toFixed(3)} (95% CI ${a.lo.toFixed(3)} to ${a.hi.toFixed(3)}).</p>`).join("");
+}
+
+function setLag(v){ lag = v; document.getElementById("lag1").setAttribute("aria-pressed", v==="1"); document.getElementById("lag0").setAttribute("aria-pressed", v==="0"); drawBars(); drawDeltas(); drawPO(); try{localStorage.setItem("fd-lag",v)}catch(_){} }
+document.getElementById("lag1").addEventListener("click", ()=>setLag("1"));
+document.getElementById("lag0").addEventListener("click", ()=>setLag("0"));
+document.getElementById("metric").addEventListener("change", ev => { metric = ev.target.value; drawBars(); try{localStorage.setItem("fd-metric",metric)}catch(_){} });
+try{ const m = localStorage.getItem("fd-metric"); if (m && MT[m]) { metric = m; document.getElementById("metric").value = m; } const l = localStorage.getItem("fd-lag"); if (l==="0"||l==="1") lag = l; }catch(_){}
+setLag(lag);
+
+// figure dialog
+const dlg = document.getElementById("dlg");
+document.querySelectorAll(".zoom").forEach(b => b.addEventListener("click", () => {
+  const im = b.querySelector("img");
+  document.getElementById("dimg").src = im.src; document.getElementById("dimg").alt = im.alt;
+  document.getElementById("dcap").textContent = im.alt;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+}));
+document.getElementById("dclose").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+dlg.addEventListener("click", ev => { if (ev.target === dlg) dlg.close(); });
+
+// copy
+document.getElementById("copycmd").addEventListener("click", async ev => {
+  try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); ev.target.textContent = "Copied"; }
+  catch(_) { ev.target.textContent = "Select and copy the text"; }
+  setTimeout(()=>ev.target.textContent="Copy", 2000);
+});
+
+// open a document from a #doc-… link
+function openHash(){ const h = location.hash.slice(1); if (h.startsWith("doc-")) { const d = document.getElementById(h); if (d) { d.open = true; d.scrollIntoView(); } } }
+addEventListener("hashchange", openHash); openHash();
+}
+</script>
+</body>
+</html>

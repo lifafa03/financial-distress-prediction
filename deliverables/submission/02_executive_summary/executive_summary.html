@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Executive summary</title><style>body{font:16px/1.55 Georgia,serif;max-width:46rem;margin:2.5rem auto;padding:0 1rem;color:#1a1a1a}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
+table{border-collapse:collapse;font:13px/1.4 Helvetica,Arial,sans-serif;margin:1rem 0;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{border-bottom:2px solid #333}
+code{font-size:.85em;background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:.6rem;overflow:auto;font-size:12px}
+blockquote{border-left:3px solid #999;margin-left:0;padding-left:1rem;color:#444}
+@media print{body{margin:0;max-width:none;font-size:11pt}a{color:inherit}}</style></head><body><h1>Executive Summary</h1>
+<p><strong>Predicting Financial Distress in Private Nonprofit Colleges: a replication with non-overlapping
+training windows and a discrete-time hazard extension.</strong></p>
+<p>Rohan Reddy Solipuram, M.S. Financial Technology, Worcester Polytechnic Institute. Independent study
+supervised by Prof. Kwamie Dunbar. December 2026. Analysis date: 13 December 2026.</p>
+<h2>Question</h2>
+<p>Can enhanced financial indicators and a discrete-time survival model improve the early
+identification of closure and absorption-by-merger risk among U.S. private nonprofit four-year
+colleges, compared with the gradient-boosted classifier of Nischal (2026)? Regulatory indicators
+(E5) are left to future research.</p>
+<h2>Data and design</h2>
+<ul>
+<li><strong>Data:</strong> IPEDS FY2012–FY2024 finance, enrollment, completions and directory files, covering about
+  820–870 eligible institutions per year (250–5,000 students, decided point-in-time). There are 237
+  verified closures and absorptions, extended with public sources to 13 December 2026.</li>
+<li><strong>Outcome:</strong> a verified closure or absorption within two years of a forecast origin. Follow-up is
+  censored at 13 December 2026, so origins 2018–2024 have the full 730-day window and origin 2025 only
+  712 of 730 days. For origin 2025 a 0 means no event in 712 days, not a fully observed two-year
+  negative.</li>
+<li><strong>Evaluation:</strong> a rolling-origin test (origins 2018–2025):</li>
+<li>each origin (1 January two years after the fiscal year) is an approximate publication-lag
+    convention, close to the first, provisional NCES release where documented; it is not a
+    guaranteed availability date;</li>
+<li>models train only on outcomes observed before the origin;</li>
+<li>covariate values are mostly later final releases, so this is a <strong>publication-lag-adjusted
+    retrospective evaluation</strong>, not an exact real-time simulation.</li>
+<li><strong>Models:</strong></li>
+<li>E1: the prior study's classifier, with its ten features;</li>
+<li>E4: a discrete-time logistic hazard model with 21 features;</li>
+<li>E2 and E3 cross the two dimensions.</li>
+</ul>
+<h2>Main results</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>E1 (replication)</th>
+<th>E4 (proposed)</th>
+<th>Paired gain, E4 − E1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average precision, complete two-year follow-up (origins 2018–2024; 5,784 rows)</td>
+<td>0.121 (0.071–0.205)</td>
+<td><strong>0.197 (0.128–0.293)</strong></td>
+<td><strong>+0.076 (0.001–0.163)</strong></td>
+</tr>
+<tr>
+<td>Average precision, pooled with the truncated 2025 cohort (6,583 rows; primary specification)</td>
+<td>0.110 (0.070–0.174)</td>
+<td><strong>0.177 (0.116–0.269)</strong></td>
+<td><strong>+0.067 (0.008–0.140)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>95% institution-cluster bootstrap intervals. Both cohorts are reported with equal prominence; in
+both, the lower bound of the gain is close to zero. Remaining rows are for the pooled cohort (base
+rate 2.1%):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>E1 (replication)</th>
+<th>E4 (proposed)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event institutions flagged in a yearly top-10% list whose two-year window contains the event</td>
+<td>40 of 75</td>
+<td><strong>56 of 75</strong></td>
+</tr>
+<tr>
+<td>… flagged at any earlier origin</td>
+<td>47 of 75</td>
+<td>60 of 75 (median 3.3 years before the event)</td>
+</tr>
+<tr>
+<td>Precision of the top-10% list</td>
+<td>0.09</td>
+<td>0.12</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>The enhanced features help; the change of model alone does not.</strong>
+   - E4 − E3 (features, same hazard model): +0.056 (0.008–0.111).
+   - E3 − E1 and E4 − E2 (model, same features): intervals include zero.
+   - The hazard model is better calibrated.</li>
+<li><strong>The gain is concentrated in balance-sheet position relative to spending (exploratory).</strong> In a
+   feature-group ablation used for explanation only, leverage, unrestricted net assets / expenses and
+   endowment / expenses together add +0.050 AP (0.021–0.088) to the baseline. This is statistically
+   indistinguishable from all 21 features. Profitability, growth/pricing and demand groups add little
+   beyond the baseline. The ablation does not separate reserves from leverage, and the 13-feature
+   configuration is not adopted, because that would select features on test results.</li>
+<li><strong>The evaluation design matters.</strong>
+   - In the prior study's rolling design, the latest training rows' outcome windows overlap the test
+     window.
+   - Reproducing that cutoff on identical test rows raises AP by +0.071 (0.041–0.105) and brings the
+     mean per-origin AP to 0.241, close to the prior study's reported 0.2385.
+   - Whether the overlap amounts to look-ahead depends on the assumed prediction date. Results from
+     designs with and without it should not be compared directly.</li>
+<li><strong>Robustness.</strong>
+   - Complete-follow-up cohort: shown in the main table above.
+   - Results are robust to alternative winsorizing, to coding missing endowments as zero, and to
+     treating the prior study's revenue ratios as missing when total revenue is nonpositive (E4 − E1
+     +0.071, 0.011–0.146).
+   - The lag-0 design agrees in direction, though its E4 − E1 interval includes zero.</li>
+</ol>
+<h2>Weak spots</h2>
+<ul>
+<li>Absorptions are missed more often than closures: 8 of 14 vs 11 of 61 in-window, and 6 of 14 vs
+  9 of 61 at any prior origin. Absorbed institutions often had mid-range or higher reserves.</li>
+<li>Accuracy is lowest for the most recent origins (2024–2025).</li>
+<li>Most top-decile flags are false alarms.</li>
+</ul>
+<h2>Integrity and reproducibility</h2>
+<ul>
+<li><strong>Pre-submission audit</strong> (<code>final_audit_report.md</code>): no critical findings. Six major findings were
+  corrected: censoring date, mixed capture definitions, "real-time" wording, characterization of the
+  prior study, attribution of the feature gain, and one citation that could not be located. None
+  changed a reported metric.</li>
+<li><strong>Data-quality audit</strong> (<code>final_data_quality_audit.md</code>): no implementation error. Sampled features
+  recomputed from raw IPEDS files match exactly.</li>
+<li><strong>Final methodological verification</strong> (<code>final_methodological_verification.md</code>): PASS/FLAG/FAIL
+  review of censoring, publication timing, negative revenue, accounting consistency, interpretation,
+  wording and reproducibility.</li>
+<li>Every metric was recomputed independently from the saved predictions (455 checks passed).</li>
+<li>A clean-environment rerun reproduced the predictions bit for bit. All automated tests pass.</li>
+</ul>
+<h2>Use and limits</h2>
+<p>A top-decile score is a prompt for review, not a forecast that an institution will fail. No
+operating institution is named as at risk.</p>
+<p><strong>Limitations:</strong>
+- no cash or liquidity data in IPEDS;
+- FY2025 and FY2026 data not yet released;
+- few events and wide intervals;
+- possible under-count of mergers;
+- regulatory indicators not integrated; whether they would improve accuracy is a hypothesis for
+  future research;
+- F2A04 reported as "net assets without donor restrictions" after ASU 2016-14 (no visible break).</p></body></html>

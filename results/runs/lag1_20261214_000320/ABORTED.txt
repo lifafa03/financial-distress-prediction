@@ -1,0 +1,1 @@
+ABORTED 2026-12-14: run stopped before completion because the D-25 label correction marked origin-2026 rows as known negatives (fixed; see decision_log D-25 and final_audit_report.md). Not used for any result.

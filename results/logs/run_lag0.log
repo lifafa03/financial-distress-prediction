@@ -1,0 +1,44 @@
+                    model            design  n_rows  n_pos  average_precision  pr_auc_trapezoid  roc_auc   brier  recall_top10  inst_capture_top10  mean_per_origin_ap  cv_fold_ap_mean  cv_fold_ap_sd
+0         E1_HGB_baseline    rolling_origin    7456    145             0.1362            0.1321   0.8267  0.0183        0.5379              0.6543              0.1654              NaN            NaN
+1         E2_HGB_enhanced    rolling_origin    7456    145             0.1844            0.1819   0.8788  0.0179        0.5862              0.7407              0.2336              NaN            NaN
+2      E3_Hazard_baseline    rolling_origin    7456    145             0.1369            0.1327   0.8394  0.0188        0.5310              0.6667              0.1884              NaN            NaN
+3      E4_Hazard_enhanced    rolling_origin    7456    145             0.1966            0.1921   0.8835  0.0186        0.6828              0.8148              0.2602              NaN            NaN
+4   E3b_HazardL2_baseline    rolling_origin    7456    145             0.1092            0.1057   0.8267  0.0185        0.5379              0.6543              0.1872              NaN            NaN
+5   E4b_HazardL2_enhanced    rolling_origin    7456    145             0.1799            0.1753   0.8857  0.0179        0.6552              0.7778              0.2812              NaN            NaN
+6         E1_HGB_baseline  grouped_cv_5fold   10875    181             0.1612            0.1570   0.8468  0.0152        0.5691              0.6495                 NaN           0.1905         0.0532
+7         E2_HGB_enhanced  grouped_cv_5fold   10875    181             0.1902            0.1872   0.8836  0.0151        0.6077              0.7216                 NaN           0.2385         0.0943
+8      E3_Hazard_baseline  grouped_cv_5fold   10875    181             0.1513            0.1491   0.8413  0.0154        0.5414              0.6495                 NaN           0.1826         0.0627
+9      E4_Hazard_enhanced  grouped_cv_5fold   10875    181             0.2083            0.2059   0.8757  0.0149        0.6354              0.7526                 NaN           0.2439         0.0752
+10  E3b_HazardL2_baseline  grouped_cv_5fold   10875    181             0.1514            0.1492   0.8469  0.0153        0.5414              0.6495                 NaN           0.1796         0.0586
+11  E4b_HazardL2_enhanced  grouped_cv_5fold   10875    181             0.2033            0.2009   0.8757  0.0148        0.6464              0.7629                 NaN           0.2365         0.0533
+                                             model                   metric      lo      hi      sd  share_positive
+0                                  E1_HGB_baseline        average_precision  0.0925  0.1984  0.0275             NaN
+1                                  E1_HGB_baseline                  roc_auc  0.7767  0.8698  0.0234             NaN
+2                                  E2_HGB_enhanced        average_precision  0.1250  0.2592  0.0344             NaN
+3                                  E2_HGB_enhanced                  roc_auc  0.8428  0.9105  0.0173             NaN
+4                               E3_Hazard_baseline        average_precision  0.0897  0.2184  0.0336             NaN
+5                               E3_Hazard_baseline                  roc_auc  0.7997  0.8752  0.0191             NaN
+6                               E4_Hazard_enhanced        average_precision  0.1341  0.2746  0.0358             NaN
+7                               E4_Hazard_enhanced                  roc_auc  0.8532  0.9102  0.0148             NaN
+8                            E4b_HazardL2_enhanced        average_precision  0.1269  0.2528  0.0331             NaN
+9                            E4b_HazardL2_enhanced                  roc_auc  0.8526  0.9132  0.0154             NaN
+10           E2_HGB_enhanced minus E1_HGB_baseline  delta_average_precision  0.0007  0.0979  0.0245           0.977
+11        E3_Hazard_baseline minus E1_HGB_baseline  delta_average_precision -0.0477  0.0616  0.0284           0.525
+12        E4_Hazard_enhanced minus E1_HGB_baseline  delta_average_precision -0.0032  0.1201  0.0324           0.968
+13     E4b_HazardL2_enhanced minus E1_HGB_baseline  delta_average_precision -0.0132  0.0976  0.0294           0.930
+14        E3_Hazard_baseline minus E2_HGB_enhanced  delta_average_precision -0.1033  0.0248  0.0320           0.088
+15        E4_Hazard_enhanced minus E2_HGB_enhanced  delta_average_precision -0.0424  0.0688  0.0281           0.680
+16     E4b_HazardL2_enhanced minus E2_HGB_enhanced  delta_average_precision -0.0556  0.0484  0.0262           0.455
+17     E4_Hazard_enhanced minus E3_Hazard_baseline  delta_average_precision  0.0038  0.1083  0.0258           0.983
+18  E4b_HazardL2_enhanced minus E3_Hazard_baseline  delta_average_precision -0.0103  0.0874  0.0241           0.947
+19  E4b_HazardL2_enhanced minus E4_Hazard_enhanced  delta_average_precision -0.0379  0.0053  0.0111           0.073
+   test_origin  hgb_train_rows  hgb_train_pos hgb_train_origins  hazard_train_intervals  hazard_train_events hazard_train_years  test_rows  test_pos
+0         2017            2570             25         2013-2015                    3422                   16          2013-2016        848        12
+1         2018            3419             36         2013-2016                    4271                   20          2013-2017        846        17
+2         2019            4267             48         2013-2017                    5117                   28          2013-2018        837        14
+3         2020            5113             65         2013-2018                    5954                   36          2013-2019        827         9
+4         2021            5950             79         2013-2019                    6781                   41          2013-2020        824        13
+5         2022            6777             88         2013-2020                    7605                   46          2013-2021        825        17
+6         2023            7601            101         2013-2021                    8430                   52          2013-2022        828        25
+7         2024            8426            118         2013-2022                    9258                   63          2013-2023        817        24
+8         2025            9254            143         2013-2023                   10077                   79          2013-2024        804        14

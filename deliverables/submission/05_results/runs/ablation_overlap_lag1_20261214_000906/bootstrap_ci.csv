@@ -1,0 +1,6 @@
+model,metric,lo,hi,sd,share_positive
+E1_cutoff_O-2_(this_study),average_precision,0.07035043325525786,0.17429757541335222,0.026500564543101447,
+E1_cutoff_O-2_(this_study),roc_auc,0.7448037784202357,0.842408900820429,0.02388461367557039,
+"E1_cutoff_O-1_(prior_study,_overlapping_labels)",average_precision,0.12089043425964119,0.26770867047231084,0.03750203533712259,
+"E1_cutoff_O-1_(prior_study,_overlapping_labels)",roc_auc,0.8069554257338294,0.8886169206973548,0.01993056598778215,
+"E1_cutoff_O-1_(prior_study,_overlapping_labels) minus E1_cutoff_O-2_(this_study)",delta_average_precision,0.041125473666724296,0.11090149332842517,0.018080015295972782,1.0
