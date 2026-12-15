@@ -5,6 +5,10 @@ plotly==7.2.0
 pandas==3.1.2
 numpy==2.5.5
 pyarrow==26.0.1
+# PDF reports (fpdf2; charts and the DejaVu Sans font come from matplotlib) and Excel exports
+openpyxl==3.1.5
+fpdf2==2.9.0
+matplotlib==3.11.2
 # needed only to rebuild the data mart (it imports the frozen research code) and to run the tests
 scipy==1.18.1
 scikit-learn==1.10.0
