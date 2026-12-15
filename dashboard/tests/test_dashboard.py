@@ -237,8 +237,10 @@ def test_13_no_research_artifact_modified():
 
 
 # 14
-@pytest.mark.parametrize("page", ["pages/1_risk_explorer.py", "pages/2_financial_intelligence.py", "pages/3_explainable_risk.py",
-                                  "pages/4_sector_overview.py", "pages/5_methodology.py"])
+@pytest.mark.parametrize("page", ["pages/0_home.py", "pages/0b_how_to_use.py", "pages/1a_assessment.py",
+                                  "pages/1_risk_explorer.py", "pages/2_financial_intelligence.py", "pages/3_explainable_risk.py",
+                                  "pages/6_compare.py", "pages/4_sector_overview.py", "pages/7_data_resources.py",
+                                  "pages/5_methodology.py"])
 def test_14_all_pages_load(page):
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(DASH / "app.py"), default_timeout=180)
@@ -253,6 +255,7 @@ def test_15_download_matches_displayed_institution(pred, con, reg):
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(DASH / "app.py"), default_timeout=180)
     at.run()
+    at.switch_page("pages/1_risk_explorer.py").run()
     shown = [m.value for m in at.markdown if m.value.startswith("#### ")][0]
     u = at.session_state["unitid"]
     mode, o = at.session_state["mode"], at.session_state["origin"]

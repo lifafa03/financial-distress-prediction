@@ -11,6 +11,7 @@ duckdb==2.0.1
 et-xmlfile==2.0.0
 fonttools==4.69.1
 formulaic==1.2.2
+fpdf2==2.9.0
 greenlet==3.5.6
 h11==0.16.0
 idna==3.22
@@ -42,6 +43,7 @@ pydeck==0.9.4
 pygments==2.21.0
 pyparsing==3.3.3
 pypdf==7.3.1
+pypdfium2==5.15.2
 pytest==9.2.0
 python-dateutil==4.0.0
 python-docx==1.2.0

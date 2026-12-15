@@ -55,8 +55,13 @@ def sidebar_selection():
     reg = da.registry()
     with st.sidebar:
         st.markdown("### Institution")
-        q = st.text_input("Search by name, former name, state code or UNITID", key="query",
-                          value=st.session_state.get("query", DEFAULT_QUERY))
+        # a selection made elsewhere (landing page, compare page) is applied before the widgets are drawn
+        if "pending_unitid" in st.session_state:
+            u = st.session_state.pop("pending_unitid")
+            st.session_state["query"] = str(u)
+            st.session_state["unitid"] = u
+        st.session_state.setdefault("query", DEFAULT_QUERY)
+        q = st.text_input("Search by name, former name, state code or UNITID", key="query")
         res = search(reg, q, limit=60)
         if res.empty:
             st.info("No institution in the IPEDS directory (2012–2025) matches this search.")
@@ -124,3 +129,46 @@ def fmt_pct(x, d=1):
 
 def fmt_money(x):
     return "—" if pd.isna(x) else ("−" if x < 0 else "") + f"${abs(x) / 1e6:,.1f}M"
+
+
+def select_institution(unitid: int, page: str | None = None):
+    """Select an institution from any page and optionally open another page."""
+    st.session_state["pending_unitid"] = int(unitid)
+    st.session_state.pop("origin_key", None)
+    if page:
+        st.switch_page(page)
+    st.rerun()
+
+
+def freshness_box():
+    m = da.manifest()
+    st.info(
+        "**About the data.** The dashboard is interactive, but its data and predictions are precomputed: there is nothing "
+        "to upload and no model is trained while you use it. Financial and enrollment data come from IPEDS (FY2012–FY2024, "
+        "final releases). The latest application forecast uses **FY2024** financial predictors (the most recent IPEDS "
+        "release) and covers **1 January 2026 – 31 December 2027**; it has **not** been prospectively validated. Historical "
+        f"estimates are the saved research predictions for 2018–2025. Institution status is as of {m['status_date']}. "
+        "Updating the data requires a separate, controlled research pipeline; the dashboard never retrains or ingests "
+        "data automatically.")
+
+
+def share_below(fc) -> float:
+    """Plain-language position: % of the same-origin cohort with a strictly lower estimate is approximated by the
+    share at or below minus the institution itself (ties are negligible for continuous estimates)."""
+    n = float(fc.cohort_size)
+    return max(0.0, (fc.percentile / 100.0 * n - 1.0) / n * 100.0)
+
+
+def report_downloads(inst, fc, cols, primary: bool = False):
+    """The two PDF reports, generated on click (deferred) so pages stay fast."""
+    from services.report_pdf import detailed_assessment_pdf, executive_brief_pdf
+    mode, origin = (fc["mode"], int(fc.origin_year)) if fc is not None else (None, None)
+    tag = f"{inst.unitid}_{origin}" if fc is not None else f"{inst.unitid}"
+    cols[0].download_button("Executive Brief (PDF, 1 page)",
+                            lambda: executive_brief_pdf(da.report_context(int(inst.unitid), mode, origin)),
+                            file_name=f"executive_brief_{tag}.pdf", mime="application/pdf", width="stretch",
+                            type="primary" if primary else "secondary", on_click="ignore")
+    cols[1].download_button("Detailed Financial Health Assessment (PDF)",
+                            lambda: detailed_assessment_pdf(da.report_context(int(inst.unitid), mode, origin)),
+                            file_name=f"financial_health_assessment_{tag}.pdf", mime="application/pdf",
+                            width="stretch", on_click="ignore")

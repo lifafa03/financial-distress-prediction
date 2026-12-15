@@ -1,0 +1,5 @@
+Report layout sweep: 7425 institution-forecasts (6583 historical, 792 2026 application, 50 out-of-scope), 3293 s
+Executive Brief pages: {1: 7425}
+Detailed Assessment pages (scored): {6: 2, 7: 7255, 8: 118}
+Smallest page text in a scored detailed report: 570 characters
+Reports with problems: 0

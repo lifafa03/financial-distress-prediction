@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/solipuram.rohanreddy/Documents/financial_distress_research/dashboard/.venv/bin/python
+rootdir: /Users/solipuram.rohanreddy/Documents/financial_distress_research
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+dashboard/tests/test_e2e_browser.py::test_w1_landing_search_opens_assessment PASSED [  7%]
+dashboard/tests/test_e2e_browser.py::test_w2_assessment_pdf_downloads PASSED [ 15%]
+dashboard/tests/test_e2e_browser.py::test_w3_researcher_example_comparison_and_csv PASSED [ 23%]
+dashboard/tests/test_e2e_browser.py::test_w4_data_resources_downloads PASSED [ 30%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[How to Use This Dashboard-Terms in plain words] PASSED [ 38%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Institution Assessment-1. Overview] PASSED [ 46%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Institutional Risk Explorer-Key model contributions] PASSED [ 53%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Financial Intelligence-Revenue and expenses] PASSED [ 61%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Explainable Risk Analysis-Full factor table] PASSED [ 69%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Compare Institutions-Choose up to 5] PASSED [ 76%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Sector Overview-State-level coverage] PASSED [ 84%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Data and Resources-Data-sharing policy] PASSED [ 92%]
+dashboard/tests/test_e2e_browser.py::test_w5_sidebar_navigation[Research Methodology and Scope-Dashboard coverage (exact counts)] PASSED [100%]
+
+======================== 13 passed in 96.98s (0:01:36) =========================

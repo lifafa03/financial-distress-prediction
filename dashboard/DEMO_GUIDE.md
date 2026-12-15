@@ -3,6 +3,19 @@
 **Start:** from `~/Documents/financial_distress_research`, run
 `dashboard/.venv/bin/streamlit run dashboard/app.py`, then open http://localhost:8501.
 
+## 0. Start from Home and the Institution Assessment (new)
+
+1. **Home** shows the four objectives (explore, compare, sector, research data), coverage counts and the
+   data-freshness note (FY2024 predictors; the 2026–27 forecast has not been prospectively validated).
+2. Type "Wells College" in the Home search and choose **Open institution assessment**. Then pick forecast origin
+   "2024 · historical (FY2022)" in the sidebar. The assessment shows the verified May 2024 closure, separately from the
+   model estimate (about the 89th percentile, not on the top-10% watch list). This is an honest miss.
+3. Scroll through sections 4–6: what raises or lowers the estimate, each indicator in plain language against similar
+   colleges, and suggested areas for investigation. These are questions, not recommendations. Download the **Executive Brief** (one page) and the **Detailed Financial Health Assessment**. In the detailed report, section 10 ("After the forecast date") is the only place the closure appears.
+4. **How to Use This Dashboard → example 3** loads a comparison of four Pennsylvania colleges on the 2024 watch list
+   in **Compare Institutions**. Point out the reference-population note and the CSV/Excel downloads.
+5. **Data and Resources** has per-institution downloads, aggregate sector statistics (no names) and definitions.
+
 ## 1. Look up a university by name (Institutional Risk Explorer)
 
 1. The sidebar search starts at "Birmingham": 9 matches, each shown with its state and UNITID to tell apart institutions

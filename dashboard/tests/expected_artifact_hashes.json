@@ -1,0 +1,14 @@
+{
+ "build_manifest.json": "af28bd96ee0a45c14a03d63ba4b81312165597ee1f8cd33a79656154bf7f42bd",
+ "contributions.parquet": "34d828fa437ad8fe2aecf56987ce180fa1e3bcd646388fc3d96039835db8270c",
+ "coverage_summary.csv": "4136c927ae5f6a5493f42333bba3e672cb81df822054a5c4ccbf7fe4a59a339e",
+ "financials.parquet": "4507e57bec6120a4c38861f97d559789450da29f068ad5cebd1ae8c5f8b67fcd",
+ "latest_forecast_exclusions.csv": "16d1bd63b0523fed47ed134706046f30019482894b97da943e318db8f6350ac6",
+ "model_feature_params.parquet": "0591cad21735717a5c381d5f55ff10a89394ba764776869a536bbb3041d1a8f0",
+ "model_fit_checks.csv": "9fa8892db0ccfd3819dea7adecceddc56b610b6b24181457654dad1988d61e85",
+ "model_fits.csv": "a9d9b74142193c3f9a1372227fc58e828595a2b9ce5ae7f9af89b319417031ea",
+ "predictions.parquet": "0c4502c520b1403ba9ad4a8b49ec25ea7463d0568808d7836efeb48cae3d0987",
+ "registry.parquet": "b8f468f9f9779d6e682e28cf7675b4f4a5a459ab805d3aadfc3c2d1bab0d4313",
+ "research_metrics.json": "f04e06efa5e1faaadfe210bb3de609182f6f99ab7f816da84e4bf5c7d5dc4ab6",
+ "research_sha256_baseline.txt": "9c519b9d3dca6a309fbe5d16ed3288b38d169a4c94568dc96d594abea4339b0c"
+}

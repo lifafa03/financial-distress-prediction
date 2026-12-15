@@ -11,7 +11,8 @@ PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
 EXE = sys.argv[2] if len(sys.argv) > 2 else None
 OUT = Path(__file__).resolve().parents[1] / "screenshots"
 OUT.mkdir(exist_ok=True)
-PAGES = [("01_risk_explorer", ""), ("02_financial_intelligence", "financial_intelligence"),
+PAGES = [("00_home", ""), ("07_how_to_use", "how_to_use"), ("08_institution_assessment", "assessment"),
+         ("10_data_resources", "data_resources"), ("01_risk_explorer", "risk_explorer"), ("02_financial_intelligence", "financial_intelligence"),
          ("03_explainable_risk", "explainable_risk"), ("04_sector_overview", "sector_overview"),
          ("05_methodology", "methodology")]
 
@@ -37,13 +38,23 @@ with sync_playwright() as p:
     for name, slug in PAGES:
         pg.goto(f"http://localhost:{PORT}/{slug}")
         settle(pg)
-        if name == "01_risk_explorer":
+        pg.set_viewport_size({"width": 1440, "height": 4600 if name == "08_institution_assessment" else 2700})
+        if name in ("01_risk_explorer", "02_financial_intelligence", "03_explainable_risk", "08_institution_assessment",
+                    "10_data_resources"):
             # Birmingham-Southern College: verified closure; show the historical origin-2024 forecast
-            pick_origin(pg, "2024 · historical (FY2022)")
-        elif name in ("02_financial_intelligence", "03_explainable_risk"):
             pick_origin(pg, "2024 · historical (FY2022)")
         pg.screenshot(path=str(OUT / f"{name}.png"), full_page=True)
         print("saved", name)
+    # researcher workflow: the verified Pennsylvania comparison loaded from How to Use
+    pg.set_viewport_size({"width": 1440, "height": 2700})
+    pg.goto(f"http://localhost:{PORT}/how_to_use")
+    settle(pg)
+    pg.get_by_text("3 · A researcher comparing institutions").click()
+    pg.get_by_role("button", name="Load this comparison").click()
+    pg.wait_for_selector("text=Comparison group vs reference population", timeout=60000)
+    settle(pg)
+    pg.screenshot(path=str(OUT / "09_compare_institutions.png"), full_page=True)
+    print("saved 09_compare_institutions")
     # out-of-scope example: a public university
     pg.goto(f"http://localhost:{PORT}/")
     settle(pg)
