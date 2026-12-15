@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/solipuram.rohanreddy/Documents/financial_distress_research/dashboard/.venv/bin/python
+rootdir: /Users/solipuram.rohanreddy/Documents/financial_distress_research
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+dashboard/tests/test_dashboard.py::test_01_search_returns_correct_unitid PASSED [  5%]
+dashboard/tests/test_dashboard.py::test_02_duplicate_names_are_disambiguated PASSED [ 10%]
+dashboard/tests/test_dashboard.py::test_03_unsupported_institutions_get_no_score PASSED [ 15%]
+dashboard/tests/test_dashboard.py::test_04_historical_scores_equal_saved_predictions PASSED [ 21%]
+dashboard/tests/test_dashboard.py::test_05_annual_hazards_reconstruct_two_year_probability PASSED [ 26%]
+dashboard/tests/test_dashboard.py::test_06_contributions_reconstruct_linear_predictor PASSED [ 31%]
+dashboard/tests/test_dashboard.py::test_07_explanations_use_origin_specific_coefficients PASSED [ 36%]
+dashboard/tests/test_dashboard.py::test_08_percentile_uses_same_origin_population PASSED [ 42%]
+dashboard/tests/test_dashboard.py::test_09_top_decile_reproduces_research_convention PASSED [ 47%]
+dashboard/tests/test_dashboard.py::test_10_no_closed_institution_gets_active_forecast PASSED [ 52%]
+dashboard/tests/test_dashboard.py::test_11_missing_and_imputed_features_flagged PASSED [ 57%]
+dashboard/tests/test_dashboard.py::test_12_coverage_counts_match_artifacts PASSED [ 63%]
+dashboard/tests/test_dashboard.py::test_13_no_research_artifact_modified PASSED [ 68%]
+dashboard/tests/test_dashboard.py::test_14_all_pages_load[pages/1_risk_explorer.py] PASSED [ 73%]
+dashboard/tests/test_dashboard.py::test_14_all_pages_load[pages/2_financial_intelligence.py] PASSED [ 78%]
+dashboard/tests/test_dashboard.py::test_14_all_pages_load[pages/3_explainable_risk.py] PASSED [ 84%]
+dashboard/tests/test_dashboard.py::test_14_all_pages_load[pages/4_sector_overview.py] PASSED [ 89%]
+dashboard/tests/test_dashboard.py::test_14_all_pages_load[pages/5_methodology.py] PASSED [ 94%]
+dashboard/tests/test_dashboard.py::test_15_download_matches_displayed_institution PASSED [100%]
+
+============================== 19 passed in 7.45s ==============================

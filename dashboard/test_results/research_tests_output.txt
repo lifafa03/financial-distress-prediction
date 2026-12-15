@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/solipuram.rohanreddy/Documents/financial_distress_research/.venv/bin/python
+rootdir: /Users/solipuram.rohanreddy/Documents/financial_distress_research
+configfile: pyproject.toml
+collecting ... collected 39 items
+
+tests/test_pipeline.py::test_year_extraction[F2324_F2.zip-F2-2024-data] PASSED [  2%]
+tests/test_pipeline.py::test_year_extraction[F1112_F2_Dict.zip-F2-2012-dictionary] PASSED [  5%]
+tests/test_pipeline.py::test_year_extraction[EF2022A.zip-EF_A-2022-data] PASSED [  7%]
+tests/test_pipeline.py::test_year_extraction[C2025_A.zip-C_A-2025-data] PASSED [ 10%]
+tests/test_pipeline.py::test_year_extraction[DRVEF122025.zip-DRVEF12-2025-data] PASSED [ 12%]
+tests/test_pipeline.py::test_year_extraction[EFFY2025.zip-EFFY-2025-data] PASSED [ 15%]
+tests/test_pipeline.py::test_year_extraction[HD2014 (1).zip-HD-2014-data] PASSED [ 17%]
+tests/test_pipeline.py::test_year_extraction[ef2012a_rv.csv-EF_A-2012-data] PASSED [ 20%]
+tests/test_pipeline.py::test_year_extraction[FLAGS2025_Dict.zip-FLAGS-2025-dictionary] PASSED [ 23%]
+tests/test_pipeline.py::test_year_extraction[IC2025.zip-IC-2025-data] PASSED [ 25%]
+tests/test_pipeline.py::test_non_ipeds_and_bad_span_rejected PASSED      [ 28%]
+tests/test_pipeline.py::test_duplicate_detection_by_hash PASSED          [ 30%]
+tests/test_pipeline.py::test_profile_table_unitid_duplicates PASSED      [ 33%]
+tests/test_pipeline.py::test_checked_merge_rejects_many_to_many PASSED   [ 35%]
+tests/test_pipeline.py::test_checked_merge_reports_unmatched PASSED      [ 38%]
+tests/test_pipeline.py::test_cip_parsing_and_classification PASSED       [ 41%]
+tests/test_pipeline.py::test_enrollment_total_uses_level_1_not_sum PASSED [ 43%]
+tests/test_pipeline.py::test_safe_division_and_missing PASSED            [ 46%]
+tests/test_pipeline.py::test_ratio_and_streak_features PASSED            [ 48%]
+tests/test_pipeline.py::test_rolling_features_do_not_use_future PASSED   [ 51%]
+tests/test_pipeline.py::test_gap_breaks_lags PASSED                      [ 53%]
+tests/test_pipeline.py::test_trailing_median_point_in_time PASSED        [ 56%]
+tests/test_pipeline.py::test_event_labels_and_post_event_exclusion PASSED [ 58%]
+tests/test_pipeline.py::test_right_censoring_unknown_not_negative PASSED [ 61%]
+tests/test_pipeline.py::test_survival_intervals_exclude_censored PASSED  [ 64%]
+tests/test_pipeline.py::test_two_year_cumulative_risk PASSED             [ 66%]
+tests/test_pipeline.py::test_temporal_split_integrity_and_no_target_features PASSED [ 69%]
+tests/test_pipeline.py::test_prep_fitted_on_train_only PASSED            [ 71%]
+tests/test_pipeline.py::test_hazard_model_two_year_risk_exceeds_one_year PASSED [ 74%]
+tests/test_pipeline.py::test_censoring_at_analysis_date_truncates_last_window PASSED [ 76%]
+tests/test_pipeline.py::test_pending_event_window_past_analysis_date_unknown PASSED [ 79%]
+tests/test_pipeline.py::test_event_after_analysis_date_not_counted PASSED [ 82%]
+tests/test_pipeline.py::test_capture_definitions_differ_as_documented PASSED [ 84%]
+tests/test_pipeline.py::test_bootstrap_requires_identical_cohorts PASSED [ 87%]
+tests/test_pipeline.py::test_window_beyond_analysis_year_not_known_negative PASSED [ 89%]
+tests/test_pipeline.py::test_variant_prep_matches_primary_and_disables_winsor PASSED [ 92%]
+tests/test_pipeline.py::test_feature_groups_partition_enhanced_additions PASSED [ 94%]
+tests/test_pipeline.py::test_nonpositive_revenue_treatment_changes_only_the_two_ratios PASSED [ 97%]
+tests/test_pipeline.py::test_core_margin_missing_when_core_revenue_nonpositive PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_pipeline.py::test_ratio_and_streak_features
+tests/test_pipeline.py::test_rolling_features_do_not_use_future
+tests/test_pipeline.py::test_rolling_features_do_not_use_future
+tests/test_pipeline.py::test_gap_breaks_lags
+  /Users/solipuram.rohanreddy/Documents/financial_distress_research/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+    var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 39 passed, 4 warnings in 2.63s ========================

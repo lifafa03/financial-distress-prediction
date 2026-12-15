@@ -1,0 +1,20 @@
+measure,count
+"Searchable institutions (UNITIDs in the IPEDS HD directory, 2012–2025)",9447
+Private not-for-profit four-year institutions in the research panel,1963
+Historically eligible institutions (any eligible year FY2012–FY2024),990
+Eligible institution-years (FY2012–FY2024),10972
+Institutions with saved historical out-of-time E4 estimates (origins 2018–2025),913
+Historical institution-origin estimates,6583
+Historical estimates with verified local explanations,6583
+"Institutions eligible for the latest forecast (origin 2026, FY2024 predictors)",800
+  excluded: verified event between origin and status date,6
+"  excluded: absent from 2025 directory, status unverified",2
+  excluded: control changed from private not-for-profit in the 2025 directory,0
+Institutions scored for the latest forecast (origin 2026),792
+  of which top decile (relative screening flag),80
+"  of which with an announced but not completed event (scored, flagged)",2
+Historically eligible institutions not scored at origin 2026,198
+  with a verified event before 2026-01-01,101
+  excluded from the origin-2026 cohort (see the three exclusion lines above),8
+"  not eligible in FY2024 (no event; e.g. size band, exclusions or no FY2024 record)",89
+Searchable institutions outside the validated population (never eligible),8457

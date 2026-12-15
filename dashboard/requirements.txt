@@ -1,0 +1,13 @@
+# College Financial Distress Monitor: runtime dependencies.
+# Exact, tested versions are in requirements.lock.txt (it includes the research project's locked stack).
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+# needed only to rebuild the data mart (it imports the frozen research code) and to run the tests
+scipy==1.18.1
+scikit-learn==1.10.0
+pytest==9.2.0
+# optional: screenshots (tools/screenshots.py)
+playwright==1.66.0

@@ -1,0 +1,68 @@
+{
+ "built": "2026-12-14T04:06:52",
+ "primary_run": "lag1_20261214_000632",
+ "latest_origin": 2026,
+ "status_date": "2026-12-13",
+ "serving_model": "E4-serve-O2026 (frozen E4 specification; intervals <= 2025)",
+ "features": [
+  "operating_margin",
+  "tuition_dependence",
+  "log_endowment",
+  "stem_share",
+  "business_share",
+  "health_share",
+  "log_enrollment",
+  "enroll_decline_streak",
+  "deficit_streak",
+  "net_tuition_per_student",
+  "core_operating_margin",
+  "core_margin_volatility_3y",
+  "cumulative_core_deficit_3y",
+  "liabilities_to_assets",
+  "unrestricted_na_to_expenses",
+  "endowment_to_expenses",
+  "revenue_expense_growth_gap",
+  "tuition_discount_rate",
+  "enroll_change_3y",
+  "first_time_change_1y",
+  "annual_enrollment_change_1y"
+ ],
+ "baseline_features": [
+  "operating_margin",
+  "tuition_dependence",
+  "log_endowment",
+  "stem_share",
+  "business_share",
+  "health_share",
+  "log_enrollment",
+  "enroll_decline_streak",
+  "deficit_streak",
+  "net_tuition_per_student"
+ ],
+ "sources": {
+  "risk_rows": {
+   "path": "data/processed/risk_rows_lag1.parquet",
+   "sha256": "907f44fa54fd9c4fa571e991fefdc7aca999bd50ba700c4ca0c8c7578217f32b"
+  },
+  "e4_predictions": {
+   "path": "results/runs/lag1_20261214_000632/oot_predictions_E4_Hazard_enhanced.parquet",
+   "sha256": "38e4f7c0b733ef47edfe4324ed23eb45ae6b8a953a9bcf05a5fefe80754a9b9a"
+  },
+  "panel": {
+   "path": "data/processed/institution_year_panel.parquet",
+   "sha256": "cb86191617a972d93751e08f946e7b7f38532b7bb3415fa9a599302d5f2f2ef9"
+  },
+  "directory": {
+   "path": "data/interim/hd.parquet",
+   "sha256": "a8a5d318aadc7559d5190a9cd850a24c668dabea49bbb02ea4c31ca239071768"
+  },
+  "events": {
+   "path": "data/processed/verified_events.csv",
+   "sha256": "25f8e9572f86d7f71a69e9c6393086c267309ada001edd5a99e0764252008c43"
+  },
+  "candidates": {
+   "path": "data/processed/unverified_event_candidates.csv",
+   "sha256": "1681214f635ce780ff18975fb91b46bc35a3267c42850c2b53b77c0930877a18"
+  }
+ }
+}
